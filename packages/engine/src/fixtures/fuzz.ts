@@ -217,6 +217,7 @@ export function zoneUids(state: GameState): string[] {
     ];
   });
   if (state.stadium !== null) uids.push(state.stadium.uid);
+  if (state.stadium?.partnerUid !== undefined) uids.push(state.stadium.partnerUid);
   return uids.sort();
 }
 

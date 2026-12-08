@@ -121,6 +121,8 @@ export type RedactedSide = z.infer<typeof redactedSideSchema>;
 export const redactedBoardSchema = z.object({
   /** §7.3 — the one shared Stadium, public to both viewers. */
   stadium: redactedCardSchema.nullable(),
+  /** A Legendary Stadium's second card, the other half of the one Stadium in play. */
+  stadiumPartner: redactedCardSchema.optional(),
   you: redactedSideSchema,
   opponent: redactedSideSchema,
 });

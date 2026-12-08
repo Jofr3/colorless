@@ -2618,10 +2618,11 @@ const RANDOM_DISCARD_OPPONENT_HAND_DOWN_TO =
 const MILL_TOP_KEEP_ONE =
   /^Discard the top (\d+) cards of your deck and put 1 of them into your hand\.$/;
 
-// Shaymin "Send Flowers": `attachFromDeck` of ANY Energy card onto a typed Benched body; Raikou ex
-// "Thunder-Clad" attaches it to this Pokémon (group 2).
+// Shaymin "Send Flowers": `attachFromDeck` of ANY Energy card onto a Benched body, typed when group
+// 1 is set (Azurill "Bouncy-Bounce Charge" prints no type); Raikou ex "Thunder-Clad" attaches it to
+// this Pokémon (group 2).
 const SEARCH_ENERGY_ATTACH_BENCHED_TYPED =
-  /^Search your deck for an Energy card and attach it to (?:1 of your Benched \{([A-Z])\}|(this)) Pokémon\. Then, shuffle your deck\.$/;
+  /^Search your deck for an Energy card and attach it to (?:1 of your Benched(?: \{([A-Z])\})?|(this)) Pokémon\. Then, shuffle your deck\.$/;
 
 // Fletchling "Chirp": a revealed hand search over the NEW `pokemonWithResistance` filter.
 const SEARCH_POKEMON_WITH_RESISTANCE =
@@ -3921,15 +3922,15 @@ export function deriveAttackEffect(text: string): EffectOp[] | null {
     ];
   }
   if (match !== null) {
-    const benchedType = POKEMON_TYPE_BY_CODE[match[1] ?? ""];
-    if (benchedType !== undefined) {
+    const benchedType = match[1] === undefined ? undefined : POKEMON_TYPE_BY_CODE[match[1]];
+    if (match[1] === undefined || benchedType !== undefined) {
       return [
         {
           op: "attachFromDeck",
           filter: { kind: "anyEnergy" },
           max: 1,
           benchOnly: true,
-          targetType: benchedType,
+          ...(benchedType === undefined ? {} : { targetType: benchedType }),
         },
         { op: "shuffleDeck" },
       ];

@@ -147,6 +147,7 @@ export const OP_TRAITS = {
   searchDeck: { parks: true, recordSlot: "recordAs" },
   shuffleDeck: { parks: false },
   shufflePlayedCardIntoDeck: { parks: false },
+  returnPlayedCardToHand: { parks: false },
   spreadDamage: { parks: false },
   swapTurnedPrizeWithRevealed: { parks: false },
   switchActive: { parks: true, recordSlot: "recordAs", playable: true },

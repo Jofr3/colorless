@@ -568,6 +568,8 @@ export function attachTargetNoun(riders: AttachTargetRiders): string {
   // it with a type or owner.
   if (riders.stage2Only === true) return `${zone}Stage 2 Pokémon`;
   if (riders.targetNames !== undefined) return `${zone}${riders.targetNames.join(" and ")}`;
+  if (riders.targetToolNamed !== undefined)
+    return `${zone}Pokémon that has a ${riders.targetToolNamed} attached`;
   // No type: the bare noun.
   if (types.length === 0) return `${zone}${owner}Pokémon`;
   // Multiple types repeat the noun as the card does ("your {P} Pokémon and {M} Pokémon").

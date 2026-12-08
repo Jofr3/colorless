@@ -15,6 +15,7 @@ import { turnGate, isBenchIndex, isPokemonTarget } from "./turn";
 import type { GameState, InPlayPokemon, PlayerSide, PokemonTarget, Seat } from "./types";
 import {
   clearedAttackEffects,
+  discardStadiumPartner,
   evolveOnto,
   makeInPlay,
   noConditions,
@@ -320,7 +321,9 @@ function discardOpponentStadium(
     return err("EDIT_NOT_YOURS", "the opponent's Stadium can only be discarded or removed");
   }
   const side = state.players[owner];
-  const next = withSide(state, owner, { ...side, discard: [...side.discard, uid] });
+  const stadium = state.stadium;
+  const placed = withSide(state, owner, { ...side, discard: [...side.discard, uid] });
+  const next = stadium === null ? placed : discardStadiumPartner(placed, stadium);
   return ok({ ...next, stadium: null }, [
     {
       type: "SANDBOX_EDIT",
@@ -352,8 +355,11 @@ function takeLoose(
         }),
         from: where.zone,
       };
-    case "stadium":
-      return { state: { ...state, stadium: null }, from: "stadium" };
+    case "stadium": {
+      const stadium = state.stadium;
+      const freed = stadium === null ? state : discardStadiumPartner(state, stadium);
+      return { state: { ...freed, stadium: null }, from: "stadium" };
+    }
     case "attached": {
       const body = bodyAtTarget(side, where.target);
       const stripped = { ...body, [where.slot]: without(body[where.slot], uid) };
@@ -428,6 +434,7 @@ function placeLoose(
           uid: old.uid,
           cause: "replaced",
         });
+        next = discardStadiumPartner(next, old);
       }
       return { state: { ...next, stadium: { uid, owner: seat } }, to: { to: "stadium" } };
     }

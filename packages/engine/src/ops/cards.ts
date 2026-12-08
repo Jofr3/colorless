@@ -63,6 +63,29 @@ export function shufflePlayedCardIntoDeck(
   };
 }
 
+/** Tate & Liza's Training: the played card goes from the discard pile into the hand instead. */
+export function returnPlayedCardToHand(
+  state: GameState,
+  ctx: EffectContext,
+  events: GameEvent[],
+): GameState {
+  const uid = ctx.playedUid;
+  const side = state.players[ctx.seat];
+  if (uid === undefined || !side.discard.includes(uid)) return state;
+  events.push({
+    type: "DISCARD_RETRIEVED",
+    seat: ctx.seat,
+    dest: "hand",
+    uids: [uid],
+    played: true,
+  });
+  return withSide(state, ctx.seat, {
+    ...side,
+    discard: without(side.discard, uid),
+    hand: [...side.hand, uid],
+  });
+}
+
 /**
  * Discard `ctx.seat`'s whole hand, filing `HAND_DISCARDED` (nothing on an empty hand). Exported for
  * flow.ts's end-of-turn discard (Amarys).

@@ -1832,6 +1832,13 @@ function formatDeckEvent(
     case "DISCARD_RETRIEVED": {
       // The §7.1 recovery Items; fires only with at least one card. Each destination gets its own
       // wording. Caretaker shuffles itself in instead of being discarded, so the row names it.
+      if (event.played === true && event.dest === "hand") {
+        return row(event.seat, [
+          plain("put "),
+          strong(countedNames(event.uids.map((uid) => cardName(state, uid)))),
+          plain(" into their hand instead of discarding it"),
+        ]);
+      }
       if (event.played === true) {
         return row(event.seat, [
           plain("shuffled "),

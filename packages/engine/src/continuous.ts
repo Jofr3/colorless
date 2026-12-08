@@ -581,6 +581,7 @@ function auraSuppresses(
   if (aura.side === "opponent" && targetSeat === sourceSeat) return false;
   if (aura.stage === "Basic" && !isBasicPokemon(top)) return false;
   if (aura.stage === "Stage2" && !isStage2Pokemon(top)) return false;
+  if (aura.stage === "Evolution" && !isEvolutionPokemon(top)) return false;
   if (aura.targetZone === "active" && !isActive) return false;
   if (aura.targetZone === "bench" && isActive) return false;
   if (aura.suffix !== undefined && pokemonSuffixOf(top) !== aura.suffix) return false;
@@ -1253,7 +1254,8 @@ function foldDamageModifiers(
   if (
     fromAttacker !== undefined &&
     (fromAttacker.holderType === undefined || holder.types.includes(fromAttacker.holderType)) &&
-    (fromAttacker.holderAtFullHp !== true || holder.pokemon.damage === 0)
+    (fromAttacker.holderAtFullHp !== true || holder.pokemon.damage === 0) &&
+    (fromAttacker.holderNot === undefined || !matchesFilter(holder.card, fromAttacker.holderNot))
   )
     out.damageReductionsFromAttacker.push({
       amount: fromAttacker.amount,

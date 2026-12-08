@@ -28,6 +28,7 @@ import {
   passivesOf,
   remainingHpWithin,
   seatRemovesWeakness,
+  stadiumEffectsOf,
   seatWeaknessRewrite,
   sideAttackBonusThisTurn,
   weaknessAmountOverride,
@@ -836,6 +837,16 @@ function healedBody(pokemon: InPlayPokemon, healed: number, turn: number): InPla
 }
 
 /**
+ * Legendary Trench: "Whenever a Pokémon (yours or your opponent's) is healed, double the amount of
+ * damage healed." The printed amount doubles before each body's clamp, so "heal 30" heals up to 60;
+ * "heal all" stays all.
+ */
+function trenchDoubled<A extends number | "all">(state: GameState, amount: A): A {
+  if (amount === "all" || stadiumEffectsOf(state)?.doubleHealing !== true) return amount;
+  return ((amount as number) * 2) as A;
+}
+
+/**
  * Heal `amount` from each of the controller's own in-play Pokémon, Active then Bench. Each heal is
  * clamped and emits its own HEALED (0 emits nothing). Never parks. `pokemonType`, `basicOnly` and
  * similar filters skip non-matching bodies, reading the in-play top card; an unresolvable card is
@@ -848,7 +859,8 @@ export function healEach(
   events: GameEvent[],
 ): GameState {
   // The op is passed whole because the set is narrowed on several independent axes.
-  const { amount, pokemonType } = op;
+  const { pokemonType } = op;
+  const amount = trenchDoubled(state, op.amount);
   const side = state.players[ctx.seat];
   const healOne = (pokemon: InPlayPokemon): InPlayPokemon => {
     // "Basic" via `matchesFilter`, so board-side Basic is one predicate; an unresolvable top card
@@ -891,7 +903,8 @@ export function healEach(
     and emits its own HEALED tagged with that Pokémon's own seat (an undamaged
     Pokémon heals 0 and emits nothing). Active then bench per seat, p1 then p2.
     Never parks. */
-export function healEachAll(state: GameState, amount: number, events: GameEvent[]): GameState {
+export function healEachAll(state: GameState, printed: number, events: GameEvent[]): GameState {
+  const amount = trenchDoubled(state, printed);
   let next = state;
   for (const seat of SEATS) {
     const side = next.players[seat];
@@ -1115,10 +1128,11 @@ export function damageSubject(
  */
 export function healSubject(
   state: GameState,
-  amount: number,
+  printed: number,
   ctx: EffectContext,
   events: GameEvent[],
 ): GameState {
+  const amount = trenchDoubled(state, printed);
   const uid = ctx.subjectUid;
   if (amount <= 0 || uid === undefined) return state;
   const seat = ctx.seat;
@@ -1584,10 +1598,11 @@ export function damageSourceBody(
 export function healSelf(
   state: GameState,
   // `"all"` is "heal all damage": this body's own damage.
-  amount: number | "all",
+  printed: number | "all",
   ctx: EffectContext,
   events: GameEvent[],
 ): GameState {
+  const amount = trenchDoubled(state, printed);
   const active = state.players[ctx.seat].active;
   if (active === null) return state;
   const uid = topUid(active);
@@ -1639,10 +1654,11 @@ export function healChosenTargets(
 export function healChosen(
   state: GameState,
   ref: PokemonRef,
-  amount: number | "all",
+  printed: number | "all",
   ctx: EffectContext,
   events: GameEvent[],
 ): GameState {
+  const amount = trenchDoubled(state, printed);
   if (ref.seat !== ctx.seat) return state;
   const side = state.players[ctx.seat];
   const pokemon = bodyAt(side, ref.spot);

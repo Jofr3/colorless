@@ -49,6 +49,7 @@ import {
   clearedAttackEffects,
   damageCountersOn,
   discardFromStack,
+  discardStadiumPartner,
   koByEffectMarker,
   noConditions,
   otherSeat,
@@ -1118,10 +1119,13 @@ export function discardStadium(state: GameState, events: GameEvent[]): GameState
   const stadium = state.stadium;
   if (stadium === null) return state;
   const ownerSide = state.players[stadium.owner];
-  const next = withSide(state, stadium.owner, {
-    ...ownerSide,
-    discard: [...ownerSide.discard, stadium.uid],
-  });
+  const next = discardStadiumPartner(
+    withSide(state, stadium.owner, {
+      ...ownerSide,
+      discard: [...ownerSide.discard, stadium.uid],
+    }),
+    stadium,
+  );
   // `cause: "effect"`: nothing replaced it, so the zone is left empty.
   events.push({
     type: "STADIUM_DISCARDED",

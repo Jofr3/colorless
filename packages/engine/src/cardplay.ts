@@ -89,6 +89,7 @@ import {
   spendAbilityUse,
   SEATS,
   answererOf,
+  discardStadiumPartner,
   isFirstTurnOf,
   isSeat,
   makeInPlay,
@@ -341,11 +342,29 @@ function playStadium(state: GameState, action: PlayTrainerAction, card: Card): A
     );
   }
 
+  const pair = programFor(card.id)?.stadium?.playedAsPair === true;
+  const partnerUid = pair ? legendaryPartnerUid(state, action.seat, action.uid) : undefined;
+  if (pair && partnerUid === undefined) {
+    return err(
+      "PLAY_CONDITION_NOT_MET",
+      `${card.name} is played only by combining 2 different ${card.name} cards from your hand`,
+    );
+  }
+
   // Quaking Fist: tails discards the Stadium and spends the turn's Stadium play.
   const flip = trainerFlipFails(state, action.seat, action.uid);
   if (flip?.failed === true) {
+    const flipSide = flip.state.players[action.seat];
+    const failed =
+      partnerUid === undefined
+        ? flip.state
+        : withSide(flip.state, action.seat, {
+            ...flipSide,
+            hand: without(flipSide.hand, partnerUid),
+            discard: [...flipSide.discard, partnerUid],
+          });
     return ok(
-      { ...flip.state, allowances: { ...flip.state.allowances, stadiumPlayed: true } },
+      { ...failed, allowances: { ...failed.allowances, stadiumPlayed: true } },
       flip.events,
     );
   }
@@ -356,7 +375,10 @@ function playStadium(state: GameState, action: PlayTrainerAction, card: Card): A
   const side = state.players[action.seat];
   let next: GameState = withSide(flip?.state ?? state, action.seat, {
     ...side,
-    hand: without(side.hand, action.uid),
+    hand: without(
+      side.hand.filter((uid) => uid !== partnerUid),
+      action.uid,
+    ),
   });
   if (current !== null) {
     // The replaced Stadium goes to its OWNER's discard pile — read off `next`
@@ -372,10 +394,14 @@ function playStadium(state: GameState, action: PlayTrainerAction, card: Card): A
       uid: current.uid,
       cause: "replaced",
     });
+    next = discardStadiumPartner(next, current);
   }
   next = {
     ...next,
-    stadium: { uid: action.uid, owner: action.seat },
+    stadium:
+      partnerUid === undefined
+        ? { uid: action.uid, owner: action.seat }
+        : { uid: action.uid, owner: action.seat, partnerUid },
     // The new Stadium's "once during each player's turn" is its own: the replaced card's use does
     // not carry over.
     allowances: { ...next.allowances, stadiumPlayed: true, stadiumAbilityUsed: false },
@@ -386,6 +412,30 @@ function playStadium(state: GameState, action: PlayTrainerAction, card: Card): A
   // STATUS_CLEARED then KO. The replaced Stadium's owner trims first (Area Zero Underdepths).
   next = recoverStatuses(next, events);
   return resolveMidTurnKnockOuts(next, action.seat, SEATS, undefined, current?.owner, events);
+}
+
+/**
+ * The Legendary pair's second card: the first card in `seat`'s hand with the played card's name and
+ * a different card id ("2 different Legendary <Name>": the two printings of the name, the halves of
+ * one picture). Every copy of that printing is interchangeable, so the engine picks it.
+ */
+export function legendaryPartnerUid(state: GameState, seat: Seat, uid: string): string | undefined {
+  const card = cardOfUid(state, uid);
+  if (card === undefined) return undefined;
+  return state.players[seat].hand.find((other) => {
+    const candidate = cardOfUid(state, other);
+    return other !== uid && candidate?.name === card.name && candidate.id !== card.id;
+  });
+}
+
+/** A Legendary Stadium in hand with no second card to combine it with. */
+export function legendaryPartnerMissing(state: GameState, seat: Seat, uid: string): boolean {
+  const card = cardOfUid(state, uid);
+  return (
+    card !== undefined &&
+    programFor(card.id)?.stadium?.playedAsPair === true &&
+    legendaryPartnerUid(state, seat, uid) === undefined
+  );
 }
 
 /** Is the Stadium in play the one `card`'s `playOnlyOverStadium` names? By name, either owner's. */
