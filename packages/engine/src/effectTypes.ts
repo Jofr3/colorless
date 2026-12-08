@@ -606,6 +606,8 @@ export interface AttachTargetRiders {
   targetNames?: readonly [string, ...string[]];
   /** Only Pokémon whose top card has this banner. */
   targetBanner?: Banner;
+  /** Only Pokémon with a Tool of this exact name attached ("that has a Mega Rayquaza Cap attached"). */
+  targetToolNamed?: string;
   /** Only BENCHED Pokémon — the Active is not a target (Electric Generator's
       "your **Benched** {L} Pokémon", where the attach is the whole point of
       putting Energy somewhere the turn's manual attach cannot reach). */
@@ -908,6 +910,12 @@ export type EffectOp =
        * discarded only when this heal actually healed something.
        */
       discardEnergyFromHealed?: true;
+      /**
+       * Tasty Rice Ball: "For each Tasty Rice Ball card (not including this card) in your discard
+       * pile, heal 30 more damage." This much more per card in the controller's discard pile named
+       * like the played card, the played card itself excluded. Read with a numeric `amount` only.
+       */
+      morePerOtherCopyInDiscard?: number;
     }
   /**
    * Heal `amount` from each of the controller's in-play Pokémon, Active and Bench, each clamped to
@@ -1390,6 +1398,12 @@ export type EffectOp =
    * when there is no played card or it has left the discard.
    */
   | { op: "shufflePlayedCardIntoDeck" }
+  /**
+   * Tate & Liza's Training: "put this Tate & Liza's Training into your hand instead of the discard
+   * pile." Moves the played card from the discard pile to the hand; a no-op when there is no played
+   * card or it has left the discard.
+   */
+  | { op: "returnPlayedCardToHand" }
   /**
    * Shuffle a deck (the tail of every search). Absent `whose` is the controller's own deck;
    * `"opponent"` shuffles the other seat's deck (Inkay: "You may have your opponent shuffle their
@@ -1984,6 +1998,7 @@ export type EffectOp =
        * per-body count. A short answer stands, since the deck is hidden.
        */
       each?: true;
+      targetToolNamed?: string;
       recordAs?: EffectSlot;
     }
   /**
@@ -2171,6 +2186,11 @@ export type EffectOp =
        * Switch: "from the Pokémon you moved to your Bench").
        */
       sourceRecorded?: EffectSlot;
+      /**
+       * The printed "move an Energy" with no "may": the answer must carry `max` Energy when the
+       * offer allows. Absent, a numeric `max` is declinable.
+       */
+      exact?: true;
     }
   /**
    * Put the affected players' hands back into their decks, then draw (Iono/Judge family). `draw` is

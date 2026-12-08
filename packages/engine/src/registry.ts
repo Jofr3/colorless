@@ -8073,6 +8073,157 @@ const LUMINOUS_WING: CardProgram = {
   passive: { preventAbilityEffects: true },
 };
 
+/**
+ * Aarune (Supporter) — "Search your deck for up to 3 in any combination of Supporter and Stadium
+ * cards, reveal them, and put them into your hand. Then, shuffle your deck."
+ */
+const AARUNE: CardProgram = {
+  trainer: searchThenShuffle({
+    filter: { kind: "anyOf", filters: [{ kind: "supporter" }, { kind: "stadium" }] },
+    dest: "hand",
+    max: 3,
+    reveal: true,
+  }),
+};
+
+/**
+ * Adventure Lantern — "Search your deck for a Basic {R} Energy card and a Basic {L} Energy card,
+ * reveal them, and put them into your hand. Then, shuffle your deck."
+ */
+const ADVENTURE_LANTERN: CardProgram = {
+  trainer: searchThenShuffle({
+    filter: { kind: "basicEnergy", energyType: "Fire" },
+    max: 1,
+    also: [{ filter: { kind: "basicEnergy", energyType: "Lightning" }, max: 1 }],
+    dest: "hand",
+    reveal: true,
+  }),
+};
+
+/**
+ * Custom Vest — "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, it takes
+ * 60 less damage from attacks from your opponent's Mega Evolution Pokémon ex (after applying
+ * Weakness and Resistance)."
+ */
+const CUSTOM_VEST: CardProgram = {
+  passive: {
+    damageReductionAfterWRFromAttacker: {
+      amount: 60,
+      attacker: { kind: "megaEvolutionEx" },
+      holderNot: { kind: "megaEvolutionEx" },
+    },
+  },
+};
+
+/** Grisham (Supporter) — "Heal 50 damage from each Pokémon (both yours and your opponent's)." */
+const GRISHAM: CardProgram = {
+  trainer: [{ op: "healEachAll", amount: 50 }],
+};
+
+/**
+ * Legendary Pyroduct — "Evolution Pokémon in play (both yours and your opponent's) have no
+ * Abilities." Played as a pair of its two printings.
+ */
+const LEGENDARY_PYRODUCT: CardProgram = {
+  stadium: { playedAsPair: true, disableAbilities: { side: "both", stage: "Evolution" } },
+};
+
+/**
+ * Legendary Summit — "Whenever a {C} Pokémon (yours or your opponent's) is Knocked Out by damage
+ * from an attack from the opponent's Pokémon, that player takes 1 fewer Prize card." Played as a
+ * pair of its two printings.
+ */
+const LEGENDARY_SUMMIT: CardProgram = {
+  stadium: {
+    playedAsPair: true,
+    koPrizeReduction: { by: 1, koTarget: { kind: "typedPokemon", pokemonType: "Colorless" } },
+  },
+};
+
+/**
+ * Legendary Trench — "Whenever a Pokémon (yours or your opponent's) is healed, double the amount of
+ * damage healed." Played as a pair of its two printings.
+ */
+const LEGENDARY_TRENCH: CardProgram = {
+  stadium: { playedAsPair: true, doubleHealing: true },
+};
+
+/**
+ * Mega Rayquaza Cap — "The Pokémon this card is attached to can use the attack on this card. (You
+ * still need the necessary Energy to use this attack.)" Delta Gift: "For each of your Pokémon that
+ * has a Mega Rayquaza Cap attached, search your deck for a Basic Energy card and attach it to that
+ * Pokémon. Then, shuffle your deck."
+ */
+const MEGA_RAYQUAZA_CAP: CardProgram = {
+  toolAttacks: true,
+  attack: {
+    0: [
+      {
+        op: "attachFromDeck",
+        filter: { kind: "basicEnergy" },
+        max: 1,
+        each: true,
+        targetToolNamed: "Mega Rayquaza Cap",
+      },
+      { op: "shuffleDeck" },
+    ],
+  },
+};
+
+/**
+ * Tasty Rice Ball — "Heal 30 damage from your Active Pokémon. For each Tasty Rice Ball card (not
+ * including this card) in your discard pile, heal 30 more damage."
+ */
+const TASTY_RICE_BALL: CardProgram = {
+  trainer: [{ op: "heal", target: "self", amount: 30, morePerOtherCopyInDiscard: 30 }],
+};
+
+/**
+ * Tate & Liza's Training (Supporter) — "Draw 2 cards. If you drew any cards in this way, and if a
+ * Stadium that has "Legendary" in its name is in play, put this Tate & Liza's Training into your
+ * hand instead of the discard pile."
+ */
+const TATE_AND_LIZAS_TRAINING: CardProgram = {
+  trainer: [
+    { op: "drawCards", count: 2, recordAs: "moved" },
+    {
+      op: "recordGate",
+      slot: "moved",
+      ops: [
+        {
+          op: "conditionGate",
+          cond: { kind: "stadiumInPlayNameContains", fragment: "Legendary" },
+          ops: [{ op: "returnPlayedCardToHand" }],
+        },
+      ],
+    },
+  ],
+};
+
+/**
+ * Zinnia's Trust (Supporter) — "Switch your Active Pokémon with 1 of your Benched Pokémon. If you
+ * do, move an Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+ */
+const ZINNIAS_TRUST: CardProgram = {
+  trainer: [
+    { op: "switchActive", recordAs: "moved", recordDemoted: true },
+    {
+      op: "recordGate",
+      slot: "moved",
+      ops: [
+        {
+          op: "moveEnergy",
+          filter: { kind: "anyEnergy" },
+          max: 1,
+          exact: true,
+          route: "benchToActive",
+          sourceRecorded: "moved",
+        },
+      ],
+    },
+  ],
+};
+
 const REGISTRY: Readonly<Record<string, CardProgram>> = {
   // Professor's Research (SV base prints)
   "sv01-189": PROFESSORS_RESEARCH,
@@ -8561,6 +8712,17 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me06-079": ENERGIZING_PRESENT, // Delibird "Energizing Present"
   "me06-084": RULERS_ROAR, // Mega Rayquaza ex "Ruler's Roar" — Metal Maker's window onto this Pokémon
   "me06-088": EXCITED_DIVE, // Talonflame ex "Excited Dive" — Emergency Rotation's in-hand bench
+  "me06-089": AARUNE, // Aarune — up to 3 Supporters and Stadiums to hand
+  "me06-090": ADVENTURE_LANTERN, // Adventure Lantern — a Basic {R} and a Basic {L} to hand
+  "me06-091": CUSTOM_VEST, // Custom Vest — a non-Mega holder takes 60 less from a Mega ex
+  "me06-093": GRISHAM, // Grisham — heal 50 from every Pokémon in play
+  "me06-094": LEGENDARY_PYRODUCT, // Legendary Pyroduct — Evolution Pokémon have no Abilities (pair)
+  "me06-096": LEGENDARY_SUMMIT, // Legendary Summit — a {C} KO'd by an opposing attack gives 1 fewer Prize (pair)
+  "me06-098": LEGENDARY_TRENCH, // Legendary Trench — every heal doubled (pair)
+  "me06-100": MEGA_RAYQUAZA_CAP, // Mega Rayquaza Cap — grants Delta Gift
+  "me06-101": TASTY_RICE_BALL, // Tasty Rice Ball — heal 30 from the Active, 30 more per other copy discarded
+  "me06-102": TATE_AND_LIZAS_TRAINING, // Tate & Liza's Training — draw 2; back to hand under a Legendary Stadium
+  "me06-103": ZINNIAS_TRUST, // Zinnia's Trust — switch, then an Energy from the old Active to the new
   "me03-027": FIGHTING_ROAR, // Luxio "Fighting Roar" — evolve early if the opponent's Active is a Pokémon ex
   "me04-007": NEEDLY_ARMOR, // Chesnaught "Needly Armor" — 3 counters per {G} Energy on the Attacking Pokémon
   "me02-056": SHADOWY_CONCEALMENT, // Mega Gengar ex — 1 fewer Prize for a {D} body KO'd by an ex's attack

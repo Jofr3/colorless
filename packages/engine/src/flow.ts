@@ -537,12 +537,41 @@ function seatPrizeReduction(
 }
 
 /**
+ * Legendary Summit: "Whenever a {C} Pokémon (yours or your opponent's) is Knocked Out by damage from
+ * an attack from the opponent's Pokémon, that player takes 1 fewer Prize card." The KO'd body's
+ * in-play types are read on the pre-batch board. A Stadium has no uid of a Pokémon to trigger, so
+ * only PRIZE_REDUCED is written; nothing left to reduce writes nothing.
+ */
+function stadiumPrizeReduction(
+  reduced: { state: GameState; count: number; events: GameEvent[] },
+  ref: { seat: Seat; uid: string },
+  attackerSeat: Seat | undefined,
+): { state: GameState; count: number; events: GameEvent[] } {
+  const { state, count } = reduced;
+  const rule = stadiumEffectsOf(state)?.koPrizeReduction;
+  if (rule === undefined || count === 0 || !koByOpponentAttack(state, ref, attackerSeat))
+    return reduced;
+  const body = preBatchBody(state, ref);
+  const card = body === undefined ? undefined : inPlayCardOf(state, body);
+  if (!matchesFilter(card, rule.koTarget)) return reduced;
+  const next = Math.max(0, count - rule.by);
+  return {
+    state,
+    count: next,
+    events: [
+      ...reduced.events,
+      { type: "PRIZE_REDUCED", seat: ref.seat, uid: ref.uid, by: count - next, count: next },
+    ],
+  };
+}
+
+/**
  * The same Prize reduction borne by an attached card (Lillie's Pearl, gated on a Lillie's Pokémon
  * holder; Legacy Energy, once per game). Uses the same attack-cause clauses as `koPrizeReduction`.
  * Reductions compound and the running total is clamped at 0. Returns the reduced count, latch
  * writes and one PRIZE_REDUCED per applied entry.
  */
-function attachedPrizeReductions(
+function attachedCardPrizeReductions(
   state: GameState,
   ref: { seat: Seat; uid: string },
   attackerSeat: Seat | undefined,
@@ -599,6 +628,20 @@ function attachedPrizeReductions(
     count = reduced;
   }
   return { state: next, count, events };
+}
+
+/** The attached cards' reductions, then Legendary Summit's. */
+function attachedPrizeReductions(
+  state: GameState,
+  ref: { seat: Seat; uid: string },
+  attackerSeat: Seat | undefined,
+  baseCount: number,
+): { state: GameState; count: number; events: GameEvent[] } {
+  return stadiumPrizeReduction(
+    attachedCardPrizeReductions(state, ref, attackerSeat, baseCount),
+    ref,
+    attackerSeat,
+  );
 }
 
 /**

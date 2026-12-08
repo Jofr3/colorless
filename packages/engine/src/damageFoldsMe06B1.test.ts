@@ -172,7 +172,7 @@ const REPRINTS: readonly (readonly [string, Card])[] = [
   ["sv04.5-191", SCIZOR],
 ];
 
-/** The catalog's Legendary Summit row has no effect text, so it sits in the zone by surgery. */
+/** A Legendary Summit seated in the zone by surgery, without its pair partner. */
 const LEGENDARY_SUMMIT = "me06-096";
 const BEACH_COURT = "sv01-167";
 const WATCHTOWER = "sv10-180";

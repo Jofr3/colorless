@@ -32,6 +32,7 @@ import {
   abilityBodyGateClause,
   abilityBodyGateMet,
   fossilPlayable,
+  legendaryPartnerMissing,
   programPlayable,
   rareCandyOptions,
   stadiumPlayOverUnmet,
@@ -116,6 +117,10 @@ export function redactGame(state: GameState, viewerSeat: Seat, spectating = fals
     board: {
       // §7.3 — the one shared Stadium, public to both viewers.
       stadium: state.stadium === null ? null : redactedCardOf(state, state.stadium.uid),
+      // A Legendary Stadium's second card, public like the first.
+      ...(state.stadium?.partnerUid === undefined
+        ? {}
+        : { stadiumPartner: redactedCardOf(state, state.stadium.partnerUid) }),
       you: redactedSideOf(state, viewerSeat, {
         faceUpHand: !spectating,
         faceUpInPlay: spectating ? !setup : true,
@@ -745,11 +750,13 @@ function redactedTrainersOf(
       // The full catalog card is passed so the ACE SPEC rule is checked server-side without adding
       // `rarity` to `RedactedCard`.
       handPlayBarred(state, viewerSeat, klass, card);
+    const unpaired = isStadium && legendaryPartnerMissing(state, viewerSeat, uid);
     const disabled =
       gateUnmet ||
       costUnmet !== null ||
       noTarget ||
       barred ||
+      unpaired ||
       (isRareCandy
         ? !rareCandyPlayable()
         : isSupporter
@@ -775,7 +782,9 @@ function redactedTrainersOf(
             ? `Only if you ${handCostAction(costUnmet, true)}`
             : noTarget
               ? "No legal target"
-              : null,
+              : unpaired
+                ? `Only with a second, different ${card.name}`
+                : null,
       rareCandy: isRareCandy,
     });
   }

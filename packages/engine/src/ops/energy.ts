@@ -246,6 +246,12 @@ export function attachEnergyTargets(
         return false;
       }
     }
+    const toolName = riders.targetToolNamed;
+    if (
+      toolName !== undefined &&
+      !pokemon.tools.some((uid) => cardOfUid(state, uid)?.name === toolName)
+    )
+      return false;
     if (riders.notIfKO === true && riders.bonusCounters !== undefined) {
       const hp = effectiveMaxHp(state, pokemon);
       if (hp !== null && pokemon.damage + riders.bonusCounters >= hp) return false;

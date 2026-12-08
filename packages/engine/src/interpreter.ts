@@ -135,6 +135,7 @@ import {
   searchDeckOrElse,
   searchMove,
   selfDiscardDownTo,
+  returnPlayedCardToHand,
   shuffleDeck,
   shufflePlayedCardIntoDeck,
 } from "./ops/cards";
@@ -737,6 +738,16 @@ function carriedRecord(record: EffectRecord): { record?: EffectRecord } {
   return Object.keys(record).length === 0 ? {} : { record: { ...record } };
 }
 
+/** Cards in the controller's discard pile named like the played card, the played card excluded. */
+function otherPlayedCopiesInDiscard(state: GameState, ctx: EffectContext): number {
+  const played = ctx.playedUid;
+  const name = played === undefined ? undefined : cardOfUid(state, played)?.name;
+  if (name === undefined) return 0;
+  return state.players[ctx.seat].discard.filter(
+    (uid) => uid !== played && cardOfUid(state, uid)?.name === name,
+  ).length;
+}
+
 /**
  * The chosen-destination counter move's first answer: returns the same op with the source now
  * known, so its second question can be asked. Shared by the forced and parked endings so both
@@ -1173,6 +1184,10 @@ function stepOp(
       // opponent's next turn, unknown here.
       return { done: installRecoil(state, op.amount, ctx, events) };
     case "heal": {
+      if (op.morePerOtherCopyInDiscard !== undefined && typeof op.amount === "number") {
+        const more = op.morePerOtherCopyInDiscard * otherPlayedCopiesInDiscard(state, ctx);
+        return { done: healSelf(state, op.amount + more, ctx, events) };
+      }
       // `"dealt"` is the damage this attack did to the opponent's Active. Runners that dealt no
       // damage (Trainers, Abilities, triggers) have no `dealt`, so 0 makes the heal whiff.
       const healed = healSelf(
@@ -1706,6 +1721,8 @@ function stepOp(
       return { done: scheduleEndOfTurnHandDiscard(state, op, ctx, events) };
     case "shufflePlayedCardIntoDeck":
       return { done: shufflePlayedCardIntoDeck(state, ctx, events) };
+    case "returnPlayedCardToHand":
+      return { done: returnPlayedCardToHand(state, ctx, events) };
     case "shuffleDeck":
       return { done: shuffleDeck(state, ctx, op, events) };
     case "bottomDeckTop":
@@ -2332,10 +2349,11 @@ function stepOp(
       if (movable.length === 0 || destinations.length < needed || cap <= 0) {
         return { done: state };
       }
-      const floor = moveFloor(op, cap);
+      const floor = op.exact === true ? cap : moveFloor(op, cap);
       // Forced arm: with a mandatory take of the whole movable set and one destination there is a
-      // single legal answer. Gated on the floor so declinable printings still park.
-      if (floor > 0 && destinations.length === 1) {
+      // single legal answer. Gated on the floor so declinable printings still park, and on the floor
+      // covering every movable Energy so "move an Energy" still asks which one.
+      if (floor > 0 && floor === movable.length && destinations.length === 1) {
         const dest = destinations[0] as PokemonRef;
         return {
           done: moveEnergyApply(

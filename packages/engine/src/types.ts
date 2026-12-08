@@ -799,6 +799,12 @@ export type PokemonTarget = { spot: "active" } | { spot: "bench"; index: number 
 export interface StadiumInPlay {
   uid: string;
   owner: Seat;
+  /**
+   * A Legendary Stadium's second card ("combine 2 different Legendary <Name> from your hand to play
+   * as 1 Stadium card"). It is in no other zone while the Stadium is in play, and goes to the
+   * owner's discard pile with `uid` when the Stadium leaves play.
+   */
+  partnerUid?: string;
 }
 
 /**
@@ -1167,6 +1173,17 @@ export function answererOf(phase: Extract<Phase, { kind: "effect:choose" }>): Se
 
 export function withSide(state: GameState, seat: Seat, side: PlayerSide): GameState {
   return { ...state, players: { ...state.players, [seat]: side } };
+}
+
+/**
+ * A Legendary Stadium leaving play: its second card goes to the owner's discard pile beside the
+ * first. A Stadium of one card returns `state` unchanged; the caller moves `stadium.uid` itself.
+ */
+export function discardStadiumPartner(state: GameState, stadium: StadiumInPlay): GameState {
+  const partner = stadium.partnerUid;
+  if (partner === undefined) return state;
+  const side = state.players[stadium.owner];
+  return withSide(state, stadium.owner, { ...side, discard: [...side.discard, partner] });
 }
 
 /** withSide, one level deeper: replace a seat's Active Pokémon — the shape

@@ -188,6 +188,8 @@ export interface PassiveEffects {
     attacker: CardFilter;
     holderType?: PokemonType;
     holderAtFullHp?: true;
+    /** Custom Vest: a holder whose top card matches this filter takes the full damage. */
+    holderNot?: CardFilter;
   };
   /**
    * §8.1 Survival Brace: at full HP, survives a Knock Out from an opponent's attack with 10 HP,
@@ -392,7 +394,7 @@ export interface PassiveEffects {
    */
   disableAbilities?: {
     /** Target must be this stage; omitted means any stage. */
-    stage?: "Basic" | "Stage2";
+    stage?: "Basic" | "Stage2" | "Evolution";
     /** Target must carry this printed rule-box suffix (Spiritomb: "V"). */
     suffix?: PokemonSuffix;
     /** Which side the lock reaches: "both" (Klefki/Spiritomb — "both yours and
@@ -921,6 +923,19 @@ export interface StadiumEffects {
    * and may be played the same turn that Stadium was played.
    */
   playOnlyOverStadium?: string;
+  /**
+   * The Legendary Stadiums: "You must combine 2 different Legendary <Name> from your hand to play as
+   * 1 Stadium card." A second card of the same name with a different card id leaves the hand with
+   * it, and both are discarded when the Stadium leaves play.
+   */
+  playedAsPair?: true;
+  /**
+   * Legendary Summit: when a Pokémon matching `koTarget` (either side) is Knocked Out by damage from
+   * an attack from the opponent's Pokémon, that player takes `by` fewer Prize cards.
+   */
+  koPrizeReduction?: { by: number; koTarget: CardFilter };
+  /** Legendary Trench: every heal on either side heals twice the amount. */
+  doubleHealing?: true;
 }
 
 /** A Special Energy's on-attach effect (§6.1) — runs the moment it is attached
