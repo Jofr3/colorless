@@ -169,8 +169,11 @@ that adds or changes printings, from the repo root:
    (`apps/api/src/ingest/evolutionSupplement.ts`) and ingest again, or, when no
    printing can supply them, list it in `UNPLAYABLE_EVOLUTIONS` there and give it
    a simulation gap. An Energy with no `energyType` (it plays as {C}) is named
-   too: fix the mapping, or list it in `TYPELESS_ENERGY_GAPS`
-   (`apps/api/src/ingest/map.ts`) with a simulation gap. So is a legal Pokémon
+   too: fix the mapping, or give it a row in `TEXT_SUPPLEMENT`
+   (`apps/api/src/ingest/textSupplement.ts`). That table also holds printed text
+   tcgdex does not send (a Trainer's or Energy's `effect`, an attack sent as an
+   Ability), each row naming its source (Limitless TCG, or the catalog reprint
+   whose text it copies); a field tcgdex sends wins. So is a legal Pokémon
    whose Prize value, suffix or Rule Box in the engine, or whose catalog suffix,
    is not what its printed name family has (`apps/api/src/ingest/ruleBoxes.ts`): fix
    the engine's rule, or list a catalog tag the name contradicts in

@@ -1,7 +1,7 @@
 # Status — start here
 
 A Pokémon TCG deck builder and simulator: build decks from the real catalog, play them locally in
-a sandbox, or play them online against another account. Updated 2026-11-12.
+a sandbox, or play them online against another account. Updated 2026-12-08.
 
 ## Where things are
 
@@ -32,7 +32,7 @@ a sandbox, or play them online against another account. Updated 2026-11-12.
 
 Each names where it is written up (`decisions.md` entries by date and title).
 
-- **`me06` cards waiting on tcgdex data:** every `me06` card simulates (engine 0.557.0) except 17 print groups (29 printings) whose text or Energy type is missing or garbled: twelve text-less Trainers, three Special Energies with neither type nor text (-132 / -133 / -134), Mega Rayquaza Cap and Azurill. `me06` is Expanded-only, so Standard is unaffected (`reference/card-revision.md` "Deferred" item 12; 2026-11-12 "Delta Reign (me06) card programs (ME06-REG, ME06-B1..B5)").
+- **`me06` text from Limitless:** Delta Reign became Standard-legal on 2026-12-08 with 27 printings still text-less at tcgdex; their text comes from Limitless TCG through `TEXT_SUPPLEMENT` (`apps/api/src/ingest/textSupplement.ts`) until tcgdex sends it. When it does, its text wins; compare it with the supplement and drop the rows that match (2026-12-08 "Delta Reign is Standard: text from Limitless, the last me06 cards (ME06-B6)"). The table shows one half of a Legendary Stadium pair (`board.stadiumPartner` is sent but not drawn) and the log does not name the partner card.
 - **2026-12-01, Cloudflare's Workers Logs pricing change:** recheck the free Workers Logs allowance, and whether Workers Issues stays free (2026-11-09 "Backend and API audit safety nets, and what production says"; 2026-11-10 "Observability audit Phase 1"; 2026-11-11 "No email alert for a new Workers issue").
 - **Latency SLO:** revisit after a month of `prod:report` runs (2026-11-10 "Observability audit Phase 3", "For the user"; "Observability audit released").
 - **The old `agents` Cloudflare token:** revoke or narrow it when the user says so (2026-11-10 "The web Worker's 404 script, a web rollback rehearsal, …", "Still open").
