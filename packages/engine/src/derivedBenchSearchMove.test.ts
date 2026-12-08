@@ -687,7 +687,7 @@ describe("§6 — the describer and the log rows, RENDERED", () => {
     }
     const searches = all.filter((o) => o.op === "searchDeck");
     const recording = searches.filter((o) => o.recordAs !== undefined);
-    expect(searches.length).toBe(151);
+    expect(searches.length).toBe(156);
     const gatedOrBench = recording.filter((o) => o.dest === "bench");
     expect(gatedOrBench).toHaveLength(1);
     expect(gatedOrBench[0]?.dest).toBe("bench");

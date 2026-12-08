@@ -370,6 +370,12 @@ const KEYED_AT_ME06_B4 = [
 ];
 
 const KEYED_AT_ME06_B5 = ["me06-084", "me06-138", "me06-141", "me06-088", "me06-124"];
+
+const KEYED_AT_ME06_B6 = [
+  ...["me06-089", "me06-125", "me06-139", "me06-090", "me06-126", "me06-091", "me06-127"],
+  ...["me06-093", "me06-094", "me06-095", "me06-096", "me06-097", "me06-098", "me06-099"],
+  ...["me06-100", "me06-101", "me06-102", "me06-130", "me06-103", "me06-131", "me06-140"],
+];
 const KEYED_AT_REINGEST = [
   ...["me06-092", "me06-128", "me06-129", "me06-132", "me06-133", "me06-134"],
   ...["mep-112", "mep-113", "mep-114"],
@@ -543,7 +549,7 @@ describe("D582 — the `me` reprint-alias tier: 99 printings on 66 existing prog
     expect(new Set(ALIASES.map(([, twin]) => programFor(twin))).size).toBe(66);
   });
 
-  it("the registry's `me` keys are EXACTLY this table — nothing keyed outside it ( D583: plus Team Rocket's Energy `me02.5-217`; D584: plus the 18 tier-2 keys; D585: plus the 19 WP19 keys; D586: plus Carbink ×2; D587: plus the 19 WP04 Trainer keys; D588: plus the 17 WP22 Trainer keys; D589: plus Mega Greninja ex ×5; D590: plus the 13 WP05 on-evolve keys; D591: plus the 19 WP20a activated Ability keys; D593: plus the 5 WP07 Fade Out keys; D594: plus the 2 WP33a Ability keys; D597: plus the 2 WP29 Inferno X keys; D598: plus the 13 WP32 Ability keys; D599: plus the 4 WP24a Supporter keys; D602: plus the 9 WP20b activated Ability keys; D603: plus the 11 WP11 Mega-gated keys; D604: plus the 8 WP18 typed Special Energy keys; D606: plus the 9 WP25a Stadium keys; D608: plus the 5 WP30 `30th` attack keys; D610: plus the 16 WP37a keys; D611: plus the 17 WP21 keys; D612: minus the 4 retired attack keys; D614: plus the 4 WP37b keys; D617: plus the 11 WP24b Supporter keys; D618: plus the 8 WP25b Stadium keys; D619: plus the 7 WP12 / WP15 keys; D620: plus the 7 WP26 Tool keys; D621: plus the 16 WP24c + WP23 Trainer keys; D625: plus the 13 T1 Trainer keys; D626: plus the 8 K1 keys; D627: plus the 4 H1 keys; D628: plus the 2 new A1 keys; D630: plus the 2 M1 Trainer keys; D631: plus the 9 P1 keys; D632: plus the 5 D1 Damp keys; D635: plus the F1 Fossil Quarry key; D636: plus the 2 Clawitzer keys; D637: plus the 4 `me` Antique Fossil keys; D638: plus the 3 X1 Memory Helix keys; D641: plus the 3 Y1b Lt. Surge's Bargain keys; D642: plus the 6 Z1 + K2 keys; D643: plus the 3 Y1a Rotom ex keys; D644: plus the 5 Y1e keys; Catalog re-ingest 2026-12-08: plus the 9 reprints it made)", () => {
+  it("the registry's `me` keys are EXACTLY this table — nothing keyed outside it ( D583: plus Team Rocket's Energy `me02.5-217`; D584: plus the 18 tier-2 keys; D585: plus the 19 WP19 keys; D586: plus Carbink ×2; D587: plus the 19 WP04 Trainer keys; D588: plus the 17 WP22 Trainer keys; D589: plus Mega Greninja ex ×5; D590: plus the 13 WP05 on-evolve keys; D591: plus the 19 WP20a activated Ability keys; D593: plus the 5 WP07 Fade Out keys; D594: plus the 2 WP33a Ability keys; D597: plus the 2 WP29 Inferno X keys; D598: plus the 13 WP32 Ability keys; D599: plus the 4 WP24a Supporter keys; D602: plus the 9 WP20b activated Ability keys; D603: plus the 11 WP11 Mega-gated keys; D604: plus the 8 WP18 typed Special Energy keys; D606: plus the 9 WP25a Stadium keys; D608: plus the 5 WP30 `30th` attack keys; D610: plus the 16 WP37a keys; D611: plus the 17 WP21 keys; D612: minus the 4 retired attack keys; D614: plus the 4 WP37b keys; D617: plus the 11 WP24b Supporter keys; D618: plus the 8 WP25b Stadium keys; D619: plus the 7 WP12 / WP15 keys; D620: plus the 7 WP26 Tool keys; D621: plus the 16 WP24c + WP23 Trainer keys; D625: plus the 13 T1 Trainer keys; D626: plus the 8 K1 keys; D627: plus the 4 H1 keys; D628: plus the 2 new A1 keys; D630: plus the 2 M1 Trainer keys; D631: plus the 9 P1 keys; D632: plus the 5 D1 Damp keys; D635: plus the F1 Fossil Quarry key; D636: plus the 2 Clawitzer keys; D637: plus the 4 `me` Antique Fossil keys; D638: plus the 3 X1 Memory Helix keys; D641: plus the 3 Y1b Lt. Surge's Bargain keys; D642: plus the 6 Z1 + K2 keys; D643: plus the 3 Y1a Rotom ex keys; D644: plus the 5 Y1e keys; Catalog re-ingest 2026-12-08: plus the 9 reprints it made; ME06-B6: plus the 21 Delta Reign keys)", () => {
     const me = programmedCardIds().filter((id) => /^(me|30th)/.test(id));
     expect(KEYED_AT_D584).toHaveLength(18);
     expect(KEYED_AT_D585).toHaveLength(19);
@@ -594,6 +600,7 @@ describe("D582 — the `me` reprint-alias tier: 99 printings on 66 existing prog
     expect(KEYED_AT_ME06_B3).toHaveLength(13);
     expect(KEYED_AT_ME06_B4).toHaveLength(10);
     expect(KEYED_AT_ME06_B5).toHaveLength(5);
+    expect(KEYED_AT_ME06_B6).toHaveLength(21);
     expect(KEYED_AT_REINGEST).toHaveLength(9);
     expect(me.sort()).toEqual(
       [
@@ -647,6 +654,7 @@ describe("D582 — the `me` reprint-alias tier: 99 printings on 66 existing prog
         ...KEYED_AT_ME06_B3,
         ...KEYED_AT_ME06_B4,
         ...KEYED_AT_ME06_B5,
+        ...KEYED_AT_ME06_B6,
         ...KEYED_AT_REINGEST,
       ]
         .filter((id) => !RETIRED_AT_D612.includes(id))

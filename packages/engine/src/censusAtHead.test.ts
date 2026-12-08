@@ -1064,6 +1064,7 @@ describe("the non-attack columns, partitioned over the live registry (D273)", ()
       ...CENSUS_ME_POKEMON_ME06_B3,
       ...CENSUS_ME_POKEMON_ME06_B4,
       ...CENSUS_ME_POKEMON_ME06_B5,
+      ...CENSUS_ME_TRAINER_ME06_B6,
     ];
     // No id classified twice — otherwise a column could borrow from another and
     // the sizes would still add up.
@@ -2044,6 +2045,15 @@ const CENSUS_ME_POKEMON_ME06_B5: readonly string[] = [
   ...["me06-084", "me06-138", "me06-141", "me06-088", "me06-124"],
 ];
 
+/** The me06 Trainer keys: Aarune ×3, Adventure Lantern ×2, Custom Vest ×2, Grisham, the Legendary
+    Pyroduct / Summit / Trench pairs, Mega Rayquaza Cap, Tasty Rice Ball, Tate & Liza's Training ×2 and
+    Zinnia's Trust ×3. */
+const CENSUS_ME_TRAINER_ME06_B6: readonly string[] = [
+  ...["me06-089", "me06-125", "me06-139", "me06-090", "me06-126", "me06-091", "me06-127"],
+  ...["me06-093", "me06-094", "me06-095", "me06-096", "me06-097", "me06-098", "me06-099"],
+  ...["me06-100", "me06-101", "me06-102", "me06-130", "me06-103", "me06-131", "me06-140"],
+];
+
 /** The `me` printings that play a built program as reprints once the ingest gave them their text or
     a shared print_key: Emcee's Hype ×2, Pokémon Catcher, Bubbly Water / Growing Grass / Nitro Fire
     Energy, and the Magmortar, Enamorus and Kommo-o promos. */
@@ -2193,7 +2203,7 @@ describe("the census at HEAD", () => {
       "swsh10.5-079",
       "swsh10.5-086",
     ]);
-    const trainerGranted = ["sv08-188"];
+    const trainerGranted = ["sv08-188", "me06-100"];
     const meAlias = ME_REGISTRY_ATTACKS.map(([id]) => id);
     const legalKeys = [...new Set(REGISTRY_ATTACKS.map(([id]) => id))];
     expect(attackRegistryIds().sort()).toEqual(
@@ -2282,6 +2292,7 @@ describe("the census at HEAD", () => {
         ...CENSUS_ME_POKEMON_ME06_B3,
         ...CENSUS_ME_POKEMON_ME06_B4,
         ...CENSUS_ME_POKEMON_ME06_B5,
+        ...CENSUS_ME_TRAINER_ME06_B6,
         ...CENSUS_ME_REPRINTS_REINGEST,
       ]
         .filter((id) => !RETIRED_ATTACK_KEYS_D612.includes(id))
@@ -2383,12 +2394,13 @@ const CENSUS_HISTORY: readonly {
     trainer: 453,
     specialEnergy: 24,
   },
+  { decision: "ME06-B6", attack: 2894, ability: 641, trainer: 474, specialEnergy: 24 },
 ];
 
 describe("CENSUS_HISTORY", () => {
   it("the last recorded slice is the census at HEAD", () => {
     expect(CENSUS_HISTORY.at(-1)).toEqual({
-      decision: "Catalog re-ingest 2026-12-08",
+      decision: "ME06-B6",
       attack: liveAttackBuilt(),
       ability: POPULATION_D581.abilityUnits,
       trainer: POPULATION_D581.trainerUnits,

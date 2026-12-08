@@ -369,6 +369,14 @@ const REVEALING: readonly [id: string, printed: string][] = [
     "me03-062",
     "Meowth ex 'Last-Ditch Catch' (Ability) — 'a Supporter card, reveal it, and put it into your hand'",
   ],
+  [
+    "me06-089",
+    "Aarune (Supporter) — 'up to 3 in any combination of Supporter and Stadium cards, reveal them'",
+  ],
+  [
+    "me06-090",
+    "Adventure Lantern (Item) — 'a Basic {R} Energy card and a Basic {L} Energy card, reveal them'",
+  ],
 ];
 
 const NOT_REVEALING: readonly [id: string, why: string][] = [
@@ -479,7 +487,7 @@ describe("D225 — which registry rows carry the rider", () => {
       expect(ops, `${id} (${printed}) has no search op`).toHaveLength(1);
       expect(ops[0], `${id} (${printed}) lost its printed reveal`).toMatchObject({ reveal: true });
     }
-    expect(REVEALING).toHaveLength(63);
+    expect(REVEALING).toHaveLength(65);
   });
 
   it("D556 — Team Rocket's Great Ball's TAILS arm (the `otherwise` `searchOps` does not descend) reveals too", () => {
@@ -512,7 +520,7 @@ describe("D225 — which registry rows carry the rider", () => {
       if (!classified.has(program)) unclassified.add(id);
     }
     expect([...unclassified].sort(), "a deck search nobody decided the reveal for").toEqual([]);
-    expect(classified.size).toBe(95);
-    expect(swept.size).toBe(227);
+    expect(classified.size).toBe(97);
+    expect(swept.size).toBe(232);
   });
 });
