@@ -126,7 +126,7 @@ describe("consistency checks", () => {
     for (const check of CONSISTENCY_CHECKS) expect(await rows(check.name), check.name).toEqual([]);
   });
 
-  it("finds nothing in the evolutions listed as unplayable, nor in a resolved one, nor in the Energies listed as typeless gaps", async () => {
+  it("finds nothing in the evolutions listed as unplayable, nor in a resolved one", async () => {
     const { db } = getDb();
     await db.batch(
       [
@@ -136,9 +136,6 @@ describe("consistency checks", () => {
         pokemon("sv01-202", "Wimpod", "Basic", null),
         pokemon("sv01-203", "Mega Golisopod ex", "Stage1", "Wimpod"),
         pokemon("sv01-205", "Omanyte", "Stage1", "Nest Ball"),
-        energy("me06-132", null),
-        energy("me06-133", null),
-        energy("me06-134", null),
         energy("sv01-231", "Special"),
       ].map((sql) => db.prepare(sql)),
     );

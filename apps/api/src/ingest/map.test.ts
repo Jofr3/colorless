@@ -18,7 +18,6 @@ import {
   mapSet,
   printKey,
   suffixOf,
-  TYPELESS_ENERGY_GAPS,
   tidyWhitespace,
   typelessEnergies,
   unresolvedEvolutions,
@@ -27,6 +26,7 @@ import {
 import { EVOLUTION_SUPPLEMENT, UNPLAYABLE_EVOLUTIONS } from "./evolutionSupplement";
 import { mapCardRow } from "../catalog/map";
 import { simulationGaps } from "@colorless/engine";
+import { TEXT_SUPPLEMENT } from "./textSupplement";
 import { WEAK_RES_SUPPLEMENT } from "./weakResSupplement";
 
 describe("mapSerie", () => {
@@ -614,15 +614,6 @@ describe("typelessEnergies (COR-P4)", () => {
     const trainer = mapCard(tcgdexCardSchema.parse(cardTrainer));
     expect(typelessEnergies([typeless("me07-140"), special, basic, trainer])).toEqual(["me07-140"]);
   });
-
-  it("lets through the three me06 Energies listed as gaps, each one the engine marks", () => {
-    const listed = ["me06-132", "me06-133", "me06-134"];
-    expect(Object.keys(TYPELESS_ENERGY_GAPS)).toEqual(listed);
-    expect(typelessEnergies(listed.map(typeless))).toEqual([]);
-    for (const id of listed) {
-      expect(simulationGaps(mapCardRow(typeless(id))), id).toContain("specialEnergy");
-    }
-  });
 });
 
 describe("tidyWhitespace", () => {
@@ -645,4 +636,78 @@ describe("tidyWhitespace", () => {
     );
     expect(row.abilitiesJson?.[0]?.effect).toBe("use this Ability. Draw a card.");
   });
+});
+
+describe("TEXT_SUPPLEMENT", () => {
+  const raw = (fixture: unknown, patch: Record<string, unknown>) => {
+    const card = { ...(fixture as Record<string, unknown>), ...patch };
+    for (const [key, value] of Object.entries(patch)) if (value === undefined) delete card[key];
+    return mapCard(tcgdexCardSchema.parse(card));
+  };
+  const at = (id: string) => ({ id, set: { ...(cardTrainer as { set: object }).set, id: "me06" } });
+
+  it("gives a text-less Trainer its row's effect, and tcgdex text wins once sent", () => {
+    expect(raw(cardTrainer, { ...at("me06-093"), effect: undefined }).effect).toBe(
+      "Heal 50 damage from each Pokémon (both yours and your opponent's).",
+    );
+    expect(raw(cardTrainer, { ...at("me06-093"), effect: "Upstream text." }).effect).toBe(
+      "Upstream text.",
+    );
+  });
+
+  it("makes a typeless, text-less Energy a Special Energy with its row's text", () => {
+    const row = raw(cardEnergySpecial, {
+      ...at("me06-133"),
+      energyType: undefined,
+      effect: undefined,
+    });
+    expect(row.energyType).toBe("Special");
+    expect(row.effect).toContain("The {G} Pokémon this card is attached to gets +20 HP.");
+    expect(typelessEnergies([row])).toEqual([]);
+  });
+
+  it("turns Azurill's Ability block into its free attack", () => {
+    const row = raw(cardPokemonAbility, {
+      ...at("me06-080"),
+      attacks: undefined,
+      abilities: [{ type: "Ability", name: "Bouncy-Bounce Charge", effect: "<p>Search…</p>" }],
+    });
+    expect(row.abilitiesJson).toBeNull();
+    expect(row.attacksJson).toEqual([
+      {
+        name: "Bouncy-Bounce Charge",
+        effect:
+          "Search your deck for an Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck.",
+      },
+    ]);
+  });
+
+  it("names a source for every row", () => {
+    for (const [id, entry] of Object.entries(TEXT_SUPPLEMENT)) {
+      expect(entry.from, id).toMatch(/^(M [a-z0-9.]+-\d+; )?L [A-Z]+\/\d+$/);
+      expect(entry.effect !== undefined || entry.attacks !== undefined, id).toBe(true);
+    }
+  });
+});
+
+describe("Weakness and Resistance multipliers", () => {
+  it("writes tcgdex's x2 as ×2", () => {
+    const row = raw2({ weaknesses: [{ type: "Water", value: "x2" }] });
+    expect(row.weaknessesJson).toEqual([{ type: "Water", value: "×2" }]);
+  });
+
+  it("leaves ×2 and a -30 Resistance as sent", () => {
+    const row = raw2({
+      weaknesses: [{ type: "Water", value: "×2" }],
+      resistances: [{ type: "Fighting", value: "-30" }],
+    });
+    expect(row.weaknessesJson).toEqual([{ type: "Water", value: "×2" }]);
+    expect(row.resistancesJson).toEqual([{ type: "Fighting", value: "-30" }]);
+  });
+
+  function raw2(patch: Record<string, unknown>) {
+    return mapCard(
+      tcgdexCardSchema.parse({ ...(cardPokemonAbility as Record<string, unknown>), ...patch }),
+    );
+  }
 });

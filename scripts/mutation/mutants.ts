@@ -74823,16 +74823,6 @@ export const MUTANTS: Mutant[] = [
     expectKilledBy: ["apps/api/src/ingest/map.test.ts"],
   },
   {
-    id: "COR-P4-typeless-list-unread",
-    decision: "COR-P4",
-    what: "The three me06 Energies listed as gaps are flagged, so every full ingest exits 1.",
-    file: "apps/api/src/ingest/map.ts",
-    symbol: "typelessEnergies",
-    find: "        !Object.hasOwn(TYPELESS_ENERGY_GAPS, row.id),",
-    replace: "        true,",
-    expectKilledBy: ["apps/api/src/ingest/map.test.ts"],
-  },
-  {
     id: "COR-P4-exit-ignores-typeless",
     decision: "COR-P4",
     what: "The ingest exits 0 with an Energy that has no energyType.",
@@ -74841,16 +74831,6 @@ export const MUTANTS: Mutant[] = [
     find: "    summary.typelessEnergies.length > 0 ||\n",
     replace: "",
     expectKilledBy: ["apps/api/src/ingest/run.test.ts"],
-  },
-  {
-    id: "COR-P4-db-typeless-list-unread",
-    decision: "COR-P4",
-    what: "db-check flags the three me06 Energies listed as typeless gaps.",
-    file: "apps/api/src/db/consistency.ts",
-    symbol: "CONSISTENCY_CHECKS",
-    find: "\n            AND id NOT IN (${idList(TYPELESS_ENERGY_GAPS)})",
-    replace: "",
-    expectKilledBy: ["apps/api/src/db/consistency.d1.test.ts"],
   },
   {
     id: "COR-P4-names-run-only",

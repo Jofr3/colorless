@@ -9,6 +9,7 @@ import { isAssetOriginUrl } from "../assets/files";
 import type { cards, series, sets } from "../db/schema";
 import { normalizeSentinel } from "../sentinel";
 import { EVOLUTION_SUPPLEMENT, UNPLAYABLE_EVOLUTIONS } from "./evolutionSupplement";
+import { TEXT_SUPPLEMENT } from "./textSupplement";
 import { WEAK_RES_SUPPLEMENT } from "./weakResSupplement";
 
 export type SeriesRow = Required<typeof series.$inferInsert>;
@@ -140,6 +141,8 @@ function mapCardFields(card: TcgdexCard): CardRow {
     imageUrl: assetBase(card.image),
     updated: card.updated ?? null,
   };
+  // Upstream wins field by field over the text supplement (./textSupplement.ts).
+  const text = TEXT_SUPPLEMENT[card.id];
   switch (card.category) {
     case "Pokemon": {
       // A Pokémon tcgdex sends with neither field takes the supplement's
@@ -153,6 +156,10 @@ function mapCardFields(card: TcgdexCard): CardRow {
       // Upstream wins field by field once it sends an evolution or an evolving stage
       // (./evolutionSupplement.ts).
       const evolution = EVOLUTION_SUPPLEMENT[card.id];
+      const supplementAttacks = card.attacks === undefined ? text?.attacks : undefined;
+      const attacks = card.attacks ?? supplementAttacks;
+      const abilities =
+        supplementAttacks !== undefined && text?.noAbilities ? undefined : card.abilities;
       return {
         ...base,
         hp: card.hp ?? null,
@@ -161,13 +168,14 @@ function mapCardFields(card: TcgdexCard): CardRow {
         evolveFrom: evolveFrom ?? evolution?.evolveFrom ?? null,
         typesJson: card.types ?? null,
         retreat: card.retreat ?? null,
-        abilitiesJson: textBlocks(card.abilities),
-        attacksJson: textBlocks(card.attacks),
-        weaknessesJson: card.weaknesses ?? supplement?.weaknesses ?? null,
-        resistancesJson: card.resistances ?? supplement?.resistances ?? null,
+        abilitiesJson: textBlocks(abilities),
+        attacksJson: textBlocks(attacks),
+        weaknessesJson: multipliers(card.weaknesses) ?? supplement?.weaknesses ?? null,
+        resistancesJson: multipliers(card.resistances) ?? supplement?.resistances ?? null,
       };
     }
-    case "Trainer":
+    case "Trainer": {
+      const effect = card.effect ?? text?.effect;
       return {
         ...base,
         // The Pokémon face a Trainer prints, such as a fossil's HP or a Technical Machine's attack;
@@ -176,14 +184,17 @@ function mapCardFields(card: TcgdexCard): CardRow {
         abilitiesJson: textBlocks(card.abilities),
         attacksJson: textBlocks(card.attacks),
         trainerType: normalizeSentinel(card.trainerType),
-        effect: rulesText(card.effect),
+        effect: rulesText(effect),
       };
-    case "Energy":
+    }
+    case "Energy": {
+      const effect = card.effect ?? text?.effect;
       return {
         ...base,
-        energyType: energyTypeOf(card.energyType, card.effect),
-        effect: rulesText(card.effect),
+        energyType: energyTypeOf(card.energyType ?? text?.energyType, effect),
+        effect: rulesText(effect),
       };
+    }
   }
 }
 
@@ -249,23 +260,11 @@ export function unresolvedEvolutions(
 }
 
 /** Energies tcgdex sends with no `energyType`, each a known simulation gap, with why. */
-export const TYPELESS_ENERGY_GAPS: Readonly<Record<string, string>> = {
-  "me06-132": "Bubbly Water Energy: no energyType and no text upstream (card-revision Deferred 12)",
-  "me06-133":
-    "Growing Grass Energy: no energyType and no text upstream (card-revision Deferred 12)",
-  "me06-134": "Nitro Fire Energy: no energyType and no text upstream (card-revision Deferred 12)",
-};
-
-/** The Energies with no `energyType` that TYPELESS_ENERGY_GAPS does not list: the engine plays
-    them as plain {C}. Written anyway, and the ingest exits non-zero naming them. */
+/** The Energies with no `energyType`: the engine plays them as plain {C}. Written anyway, and the
+    ingest exits non-zero naming them. */
 export function typelessEnergies(rows: readonly CardRow[]): string[] {
   return rows
-    .filter(
-      (row) =>
-        row.category === "Energy" &&
-        row.energyType === null &&
-        !Object.hasOwn(TYPELESS_ENERGY_GAPS, row.id),
-    )
+    .filter((row) => row.category === "Energy" && row.energyType === null)
     .map((row) => row.id);
 }
 
@@ -273,6 +272,13 @@ export function typelessEnergies(rows: readonly CardRow[]): string[] {
     Pokémon-EX keeps "EX". */
 export function suffixOf(name: string, suffix: string | null): string | null {
   return suffix === "EX" && name.endsWith(" ex") ? "ex" : suffix;
+}
+
+/** tcgdex writes some promos' Weakness as "x2"; the catalog's multiplier sign is "×". */
+function multipliers<T extends { value?: string }>(entries: T[] | undefined): T[] | undefined {
+  return entries?.map((entry) =>
+    entry.value === undefined ? entry : { ...entry, value: entry.value.replace(/^[xX]/, "×") },
+  );
 }
 
 /** A tab run, with the spaces around it, is one space; before a comma, none. */

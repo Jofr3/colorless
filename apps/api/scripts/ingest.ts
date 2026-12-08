@@ -459,7 +459,7 @@ if (energiesTypeless.length > 0) {
   // Written anyway; see typelessEnergies.
   console.error(
     `${energiesTypeless.length} Energies have no energyType, so they play as {C}: fix the ` +
-      "mapping, or list them in TYPELESS_ENERGY_GAPS in src/ingest/map.ts with a simulation gap: " +
+      "mapping, or give them a row in src/ingest/textSupplement.ts: " +
       energiesTypeless.join(", "),
   );
 }

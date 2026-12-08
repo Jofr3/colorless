@@ -4,7 +4,7 @@
 
 import type { TcgdexCard } from "@colorless/schema";
 import { UNPLAYABLE_EVOLUTIONS } from "../ingest/evolutionSupplement";
-import { type CardRow, mapCard, TYPELESS_ENERGY_GAPS } from "../ingest/map";
+import { type CardRow, mapCard } from "../ingest/map";
 import { ruleBoxMismatches } from "../ingest/ruleBoxes";
 import { escapeSqlText } from "../ingest/sql";
 import { CARDS_COLUMNS } from "../ingest/upserts";
@@ -92,8 +92,7 @@ export const CONSISTENCY_CHECKS: readonly { name: string; sql: string }[] = [
   },
   {
     name: "Energy with no energy_type",
-    sql: `SELECT id, name FROM cards WHERE category = 'Energy' AND energy_type IS NULL
-            AND id NOT IN (${idList(TYPELESS_ENERGY_GAPS)})`,
+    sql: "SELECT id, name FROM cards WHERE category = 'Energy' AND energy_type IS NULL",
   },
 ];
 
