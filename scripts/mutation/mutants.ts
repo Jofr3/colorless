@@ -44301,8 +44301,8 @@ export const MUTANTS: Mutant[] = [
     what: "the D581 attack denominator is copied one short of `sv` + `me`. Killed by the census suite's D581 sum rung.",
     file: "packages/engine/src/censusAtHead.test.ts",
     symbol: "POPULATION_D581",
-    find: "  legalRows: 3287,\n  attackUnits: 2772,",
-    replace: "  legalRows: 3287,\n  attackUnits: 2771,",
+    find: "  legalRows: 3434,\n  attackUnits: 2894,",
+    replace: "  legalRows: 3434,\n  attackUnits: 2893,",
     expectKilledBy: ["packages/engine/src/censusAtHead.test.ts"],
   },
   {
@@ -45583,10 +45583,10 @@ export const MUTANTS: Mutant[] = [
   {
     id: "D589-greninja-unkeyed",
     decision: "D589",
-    what: "Mega Greninja ex `me04-022` loses its key, and with it the `me04-100` reprint: the printings keep an unbuilt Ability. Killed by optionalCostMeD589 §2's five-id loop and the census D589 block.",
+    what: "Mega Greninja ex `mep-081` loses its key, and with it the `me04-022` / `me04-100` reprints: the printings keep an unbuilt Ability. Killed by optionalCostMeD589 §2's five-id loop and the census D589 block.",
     file: "packages/engine/src/registry.ts",
     symbol: "REGISTRY",
-    find: '  "me04-022": MORTAL_SHURIKEN, // Mega Greninja ex\n',
+    find: '  "mep-081": MORTAL_SHURIKEN, // Mega Greninja ex — Meowscarada ex `sv02-015`\'s shape at {W}, 60, `opponentAny`, Active only\n',
     replace: "",
     expectKilledBy: [
       "packages/engine/src/optionalCostMeD589.test.ts",
@@ -45860,10 +45860,10 @@ export const MUTANTS: Mutant[] = [
   {
     id: "D590-alakazam-unkeyed",
     decision: "D590",
-    what: "Alakazam `mep-003` loses its key: one printing keeps an unbuilt Ability. Killed by onEvolveMeD590 §1's id loop and the census D590 block.",
+    what: "Alakazam `me01-056` loses its key, and with it the `mep-003` reprint: the printings keep an unbuilt Ability. Killed by onEvolveMeD590 §1's id loop and the census D590 block.",
     file: "packages/engine/src/registry.ts",
     symbol: "REGISTRY",
-    find: '  "mep-003": PSYCHIC_DRAW_3, // Alakazam\n',
+    find: '  "me01-056": PSYCHIC_DRAW_3, // Alakazam — draw 3 (confirm)\n',
     replace: "",
     expectKilledBy: [
       "packages/engine/src/onEvolveMeD590.test.ts",
@@ -46113,10 +46113,10 @@ export const MUTANTS: Mutant[] = [
   {
     id: "D591-kangaskhan-unkeyed",
     decision: "D591",
-    what: "Mega Kangaskhan ex `mep-025` loses its key: one printing keeps an unbuilt Ability. Killed by activatedMeD591 §1's id loop and the census D591 block.",
+    what: "Mega Kangaskhan ex `me01-104` loses its key, and with it the `mep-025` reprint: the printings keep an unbuilt Ability. Killed by activatedMeD591 §1's id loop and the census D591 block.",
     file: "packages/engine/src/registry.ts",
     symbol: "REGISTRY",
-    find: '  "mep-025": RUN_ERRAND, // Mega Kangaskhan ex\n',
+    find: '  "me01-104": RUN_ERRAND, // Mega Kangaskhan ex — draw 2, Active only, one Run Errand per turn\n',
     replace: "",
     expectKilledBy: [
       "packages/engine/src/activatedMeD591.test.ts",
@@ -48860,10 +48860,10 @@ export const MUTANTS: Mutant[] = [
   {
     id: "D603-key-oricorio-dropped",
     decision: "D603",
-    what: "Oricorio ex `me02-018` loses its key, and with it the `me02-110` reprint: Excited Turbo is unbuilt. Killed by megaGatedMeD603 §1, the census D603 block and reprintAliasMeD582's me-key table.",
+    what: "Oricorio ex `mep-024` loses its key, and with it the `me02-018` / `me02-110` reprints: Excited Turbo is unbuilt. Killed by megaGatedMeD603 §1, the census D603 block and reprintAliasMeD582's me-key table.",
     file: "packages/engine/src/registry.ts",
     symbol: "REGISTRY",
-    find: '  "me02-018": EXCITED_TURBO, // Oricorio ex\n',
+    find: '  "mep-024": EXCITED_TURBO, // Oricorio ex — any {R} Mega ex in play; a Basic {R} from hand to a Benched {R}\n',
     replace: "",
     expectKilledBy: [
       "packages/engine/src/megaGatedMeD603.test.ts",
@@ -51166,9 +51166,9 @@ export const MUTANTS: Mutant[] = [
     what: "the ingest writes a Pokémon's attacks as tcgdex sent them. Killed by map.test's D612 rung.",
     file: "apps/api/src/ingest/map.ts",
     symbol: "mapCardFields",
-    find: "        abilitiesJson: textBlocks(card.abilities),\n        attacksJson: textBlocks(card.attacks),\n        weaknessesJson",
+    find: "        abilitiesJson: textBlocks(abilities),\n        attacksJson: textBlocks(attacks),\n        weaknessesJson",
     replace:
-      "        abilitiesJson: textBlocks(card.abilities),\n        attacksJson: card.attacks ?? null,\n        weaknessesJson",
+      "        abilitiesJson: textBlocks(abilities),\n        attacksJson: attacks ?? null,\n        weaknessesJson",
     expectKilledBy: ["apps/api/src/ingest/map.test.ts"],
   },
   {
@@ -51177,9 +51177,9 @@ export const MUTANTS: Mutant[] = [
     what: "the ingest writes a Pokémon's Abilities as tcgdex sent them (\"ColorlessColorless\"). Killed by map.test's D612 rung.",
     file: "apps/api/src/ingest/map.ts",
     symbol: "mapCardFields",
-    find: "        abilitiesJson: textBlocks(card.abilities),\n        attacksJson: textBlocks(card.attacks),\n        weaknessesJson",
+    find: "        abilitiesJson: textBlocks(abilities),\n        attacksJson: textBlocks(attacks),\n        weaknessesJson",
     replace:
-      "        abilitiesJson: card.abilities ?? null,\n        attacksJson: textBlocks(card.attacks),\n        weaknessesJson",
+      "        abilitiesJson: abilities ?? null,\n        attacksJson: textBlocks(attacks),\n        weaknessesJson",
     expectKilledBy: ["apps/api/src/ingest/map.test.ts"],
   },
   {
@@ -51188,9 +51188,9 @@ export const MUTANTS: Mutant[] = [
     what: "the ingest writes a Trainer's rules text raw. Killed by map.test's D612 rung.",
     file: "apps/api/src/ingest/map.ts",
     symbol: "mapCardFields",
-    find: "        trainerType: normalizeSentinel(card.trainerType),\n        effect: rulesText(card.effect),\n",
+    find: "        trainerType: normalizeSentinel(card.trainerType),\n        effect: rulesText(effect),\n",
     replace:
-      "        trainerType: normalizeSentinel(card.trainerType),\n        effect: card.effect ?? null,\n",
+      "        trainerType: normalizeSentinel(card.trainerType),\n        effect: effect ?? null,\n",
     expectKilledBy: ["apps/api/src/ingest/map.test.ts"],
   },
   {
@@ -51199,9 +51199,9 @@ export const MUTANTS: Mutant[] = [
     what: "the ingest writes an Energy's rules text raw. Killed by map.test's D612 Energy / Technical Machine rung.",
     file: "apps/api/src/ingest/map.ts",
     symbol: "mapCardFields",
-    find: "        energyType: energyTypeOf(card.energyType, card.effect),\n        effect: rulesText(card.effect),\n",
+    find: "        energyType: energyTypeOf(card.energyType ?? text?.energyType, effect),\n        effect: rulesText(effect),\n",
     replace:
-      "        energyType: energyTypeOf(card.energyType, card.effect),\n        effect: card.effect ?? null,\n",
+      "        energyType: energyTypeOf(card.energyType ?? text?.energyType, effect),\n        effect: effect ?? null,\n",
     expectKilledBy: ["apps/api/src/ingest/map.test.ts"],
   },
   {
@@ -74818,8 +74818,8 @@ export const MUTANTS: Mutant[] = [
     what: "An Energy tcgdex sends with no energyType goes through the ingest unflagged and plays as {C}.",
     file: "apps/api/src/ingest/map.ts",
     symbol: "typelessEnergies",
-    find: "        row.energyType === null &&\n",
-    replace: '        row.energyType === "none" &&\n',
+    find: '.filter((row) => row.category === "Energy" && row.energyType === null)',
+    replace: '.filter((row) => row.category === "Energy" && row.energyType === "none")',
     expectKilledBy: ["apps/api/src/ingest/map.test.ts"],
   },
   {

@@ -54,10 +54,10 @@ const SENTENCES: readonly (readonly [string, readonly string[]])[] = [
   [FACADE, ["me02.5-170", "me02.5-249"]],
   [SPIKY_ROLLING, ["me02.5-149"]],
   [BRAIN_CRUSH, ["me05-052"]],
-  [FADE_OUT, ["mep-006", "me03-062", "me03-107", "me03-121", "me04-030"]],
+  [FADE_OUT, ["mep-006", "me03-062", "me03-107", "me03-121", "me04-030", "me06-006"]],
 ];
 
-describe("D593 §1 — the texts: 9 attack sentences / 15 printings", () => {
+describe("D593 §1 — the texts: 9 attack sentences / 16 printings (with me06 Standard-legal, Combee `me06-006` joins Fade Out)", () => {
   it("each sentence is a row of the committed `me` corpus at its printing count, and none is printed in legal `sv`", () => {
     const me = new Map(meAttackCorpus().map(([n, text]) => [text, n]));
     const sv = new Set(legalAttackCorpus().map(([, text]) => text));
@@ -65,8 +65,8 @@ describe("D593 §1 — the texts: 9 attack sentences / 15 printings", () => {
       expect([text, me.get(text)]).toEqual([text, ids.length]);
       expect(sv.has(text), text).toBe(text === FADE_OUT);
     }
-    expect(SENTENCES.flatMap(([, ids]) => ids)).toHaveLength(15);
-    expect(new Set(SENTENCES.flatMap(([, ids]) => ids)).size).toBe(15);
+    expect(SENTENCES.flatMap(([, ids]) => ids)).toHaveLength(16);
+    expect(new Set(SENTENCES.flatMap(([, ids]) => ids)).size).toBe(16);
   });
 
   it("the seven clause sentences resolve through a reader; Cutting Riposte through the gate splitter", () => {

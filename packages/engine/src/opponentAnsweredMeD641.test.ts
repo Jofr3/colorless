@@ -37,20 +37,24 @@ const BARGAIN =
 
 const SENTENCES: readonly (readonly [string, readonly string[]])[] = [
   [TRANSFORM, ["mep-106", "30th-115"]],
-  [BUG_OUT, ["me05-009"]],
+  [BUG_OUT, ["me05-009", "me06-003", "me06-006", "me06-058", "me06-104", "mep-111"]],
   [PRESENT, ["me04-018"]],
 ];
 const BARGAIN_IDS = ["me01-120", "me01-170", "me01-185"] as const;
 
 describe("D641 §1 — the texts", () => {
-  it("3 attack sentences / 4 printings, each a row of the committed `me` corpus, none printed in legal `sv`, each now read", () => {
+  it("3 attack sentences / 9 printings (Bug Out gains five once me06 is Standard-legal and the Masquerain promo lands), each a row of the committed `me` corpus, none printed in legal `sv`, each now read", () => {
     const me = new Map(meAttackCorpus().map(([n, text]) => [text, n]));
     const sv = new Set(legalAttackCorpus().map(([, text]) => text));
     for (const [text, ids] of SENTENCES) {
       expect([text, me.get(text)]).toEqual([text, ids.length]);
       expect(sv.has(text), text).toBe(false);
       expect(resolvedByAnyReader(text), text).toBe(true);
-      for (const id of ids) expect(programFor(id), id).toBeUndefined();
+      for (const id of ids) {
+        // Combee's registry program keys only its first attack, Fade Out.
+        if (id === "me06-006") expect(Object.keys(programFor(id)?.attack ?? {})).toEqual(["0"]);
+        else expect(programFor(id), id).toBeUndefined();
+      }
     }
   });
 

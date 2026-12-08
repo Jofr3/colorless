@@ -41,9 +41,9 @@ const DRIFT: readonly (readonly [string, number, string])[] = [
     "This Pokémon also does 30 damage to itself.",
   ],
   [
-    // Eternatus `me02-069` "Power Rush"
+    // Eternatus `me02-069`, Raikou ex `me06-033` / `-121` / `-136` "Power Rush"
     "Flip a coin. If tails, during your next turn, this Pokémon can't use attacks.",
-    1,
+    4,
     "Flip a coin. If tails, during your next turn, this Pokémon can't attack.",
   ],
   [
@@ -104,14 +104,14 @@ function fragments(text: string): string[] {
 }
 
 describe("D592 §1 — the synonym table: each `me` sentence reads as its `sv` wording", () => {
-  it("the ten sentences are the `me` corpus's rows at 15 printings, none printed in `sv`", () => {
+  it("the ten sentences are the `me` corpus's rows at 18 printings (Raikou ex ×3 with me06 Standard-legal), none printed in `sv`", () => {
     const me = new Map(meAttackCorpus().map(([n, text]) => [text, n]));
     const sv = new Set(legalAttackCorpus().map(([, text]) => text));
     for (const [text, n] of DRIFT) {
       expect([text, me.get(text)]).toEqual([text, n]);
       expect(sv.has(text), text).toBe(false);
     }
-    expect(DRIFT.reduce((sum, [, n]) => sum + n, 0)).toBe(15);
+    expect(DRIFT.reduce((sum, [, n]) => sum + n, 0)).toBe(18);
   });
 
   it("each rewrites to exactly its `sv` wording and derives that wording's program", () => {
@@ -165,14 +165,14 @@ describe("D592 §2 — the table cannot reach an `sv` sentence", () => {
     expect(checked).toBeGreaterThan(640);
   });
 
-  it("over the `me` corpus it rewrites the ten sentences above and five that stay unbuilt", () => {
+  it("over the `me` corpus it rewrites the ten sentences above and nine more, each read (two of them me06's, Standard-legal)", () => {
     const changed = meAttackCorpus()
       .map(([, text]) => text)
       .filter((text) => normaliseMeWording(text) !== text);
     const drift = new Set(DRIFT.map(([text]) => text));
     const unbuilt = changed.filter((text) => !drift.has(text));
     expect(changed.filter((text) => drift.has(text))).toHaveLength(10);
-    expect(unbuilt).toHaveLength(7);
+    expect(unbuilt).toHaveLength(9);
     const powerfulHand =
       "Place 2 damage counters on your opponent's Active Pokémon for each card in your hand.";
     expect(unbuilt).toContain(powerfulHand);
@@ -199,7 +199,17 @@ describe("D592 §2 — the table cannot reach an `sv` sentence", () => {
       "During your opponent's next turn, whenever they attach an Energy card from their hand to the Defending Pokémon, place 8 damage counters on that Pokémon.";
     expect(unbuilt).toContain(incisors);
     expect(deriveAttackEffect(incisors)).not.toBeNull();
-    const built = [powerfulHand, barrage, sneaky, furtive, matcha, assassin, incisors];
+    const ominousEyes = "Place 5 damage counters on 1 of your opponent's Pokémon.";
+    const tormentingPoison =
+      "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, place 4 damage counters on that Pokémon instead of 1.";
+    for (const text of [ominousEyes, tormentingPoison]) {
+      expect(unbuilt).toContain(text);
+      expect(deriveAttackEffect(text), text).not.toBeNull();
+    }
+    const built = [
+      ...[powerfulHand, barrage, sneaky, furtive, matcha, assassin, incisors],
+      ...[ominousEyes, tormentingPoison],
+    ];
     expect(unbuilt.filter((t) => !built.includes(t))).toHaveLength(0);
     for (const text of unbuilt.filter((t) => !built.includes(t))) {
       expect(deriveAttackEffect(text), text).toBeNull();

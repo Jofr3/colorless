@@ -1528,19 +1528,19 @@ describe("the `specialEnergy` column, by card (D308)", () => {
 
 /** The `me` serie's legal pool, per column (the statement above, `:serie = 'me'`). */
 const POPULATION_ME = {
-  legalRows: 1266,
-  attackUnits: 1040,
-  abilityUnits: 234,
-  trainerUnits: 183,
-  specialEnergyUnits: 11,
+  legalRows: 1413,
+  attackUnits: 1162,
+  abilityUnits: 265,
+  trainerUnits: 210,
+  specialEnergyUnits: 13,
 } as const;
 
 const POPULATION_D581 = {
-  legalRows: 3287,
-  attackUnits: 2772,
-  abilityUnits: 610,
-  trainerUnits: 447,
-  specialEnergyUnits: 22,
+  legalRows: 3434,
+  attackUnits: 2894,
+  abilityUnits: 641,
+  trainerUnits: 474,
+  specialEnergyUnits: 24,
 } as const;
 
 const ME_ID = /^(me\d|mep-|mee-|30th)/;
@@ -2044,6 +2044,14 @@ const CENSUS_ME_POKEMON_ME06_B5: readonly string[] = [
   ...["me06-084", "me06-138", "me06-141", "me06-088", "me06-124"],
 ];
 
+/** The `me` printings that play a built program as reprints once the ingest gave them their text or
+    a shared print_key: Emcee's Hype ×2, Pokémon Catcher, Bubbly Water / Growing Grass / Nitro Fire
+    Energy, and the Magmortar, Enamorus and Kommo-o promos. */
+const CENSUS_ME_REPRINTS_REINGEST: readonly string[] = [
+  ...["me06-092", "me06-128", "me06-129", "me06-132", "me06-133", "me06-134"],
+  ...["mep-112", "mep-113", "mep-114"],
+];
+
 /** The 3 text-less `30th` Item ids keyed below. */
 const CENSUS_ME_TRAINER_B04: readonly string[] = ["30th-126", "30th-127", "30th-128"];
 
@@ -2062,6 +2070,7 @@ const ME_REGISTRY_ATTACKS: readonly (readonly [string, string])[] = [
   ["me03-107", "Put this Pokémon and all attached cards into your hand."],
   ["me03-121", "Put this Pokémon and all attached cards into your hand."],
   ["me04-030", "Put this Pokémon and all attached cards into your hand."],
+  ["me06-006", "Put this Pokémon and all attached cards into your hand."],
   ["30th-073", "You may shuffle this Pokémon and all attached cards into your deck."],
   ["30th-136", "You may shuffle this Pokémon and all attached cards into your deck."],
   [
@@ -2122,16 +2131,16 @@ describe("the census at HEAD", () => {
     for (const { name, read } of ATTACK_READERS) expect(read.name).toBe(name);
   });
 
-  it("the committed corpora are the legal attack columns: sv 640 / 1,732, me 442 / 1,040", () => {
+  it("the committed corpora are the legal attack columns: sv 640 / 1,732, me 472 / 1,162", () => {
     const sv = legalAttackCorpus();
     expect(sv.length).toBe(640);
     expect(sv.reduce((sum, [units]) => sum + units, 0)).toBe(POPULATION.attackUnits);
     expect(sv.reduce((sum, [, text]) => sum + [...text].length, 0)).toBe(60467);
     expect(new Set(sv.map(([, text]) => text)).size).toBe(sv.length);
     const me = meAttackCorpus();
-    expect(me.length).toBe(442);
+    expect(me.length).toBe(472);
     expect(me.reduce((sum, [n]) => sum + n, 0)).toBe(POPULATION_ME.attackUnits);
-    expect(me.reduce((sum, [, text]) => sum + text.length, 0)).toBe(41838);
+    expect(me.reduce((sum, [, text]) => sum + text.length, 0)).toBe(45103);
     expect(POPULATION.attackUnits + POPULATION_ME.attackUnits).toBe(POPULATION_D581.attackUnits);
   });
 
@@ -2186,12 +2195,9 @@ describe("the census at HEAD", () => {
     ]);
     const trainerGranted = ["sv08-188"];
     const meAlias = ME_REGISTRY_ATTACKS.map(([id]) => id);
-    const expandedOnly = CENSUS_ME_POKEMON_ME06_B2;
     const legalKeys = [...new Set(REGISTRY_ATTACKS.map(([id]) => id))];
     expect(attackRegistryIds().sort()).toEqual(
-      [
-        ...withReprints([...legalKeys, ...rotated, ...trainerGranted, ...meAlias, ...expandedOnly]),
-      ].sort(),
+      [...withReprints([...legalKeys, ...rotated, ...trainerGranted, ...meAlias])].sort(),
     );
     expect(legalKeys).toHaveLength(27);
     expect(REGISTRY_ATTACKS).toHaveLength(28);
@@ -2276,6 +2282,7 @@ describe("the census at HEAD", () => {
         ...CENSUS_ME_POKEMON_ME06_B3,
         ...CENSUS_ME_POKEMON_ME06_B4,
         ...CENSUS_ME_POKEMON_ME06_B5,
+        ...CENSUS_ME_REPRINTS_REINGEST,
       ]
         .filter((id) => !RETIRED_ATTACK_KEYS_D612.includes(id))
         .sort(),
@@ -2369,12 +2376,19 @@ const CENSUS_HISTORY: readonly {
     trainer: 447,
     specialEnergy: 22,
   },
+  {
+    decision: "Catalog re-ingest 2026-12-08",
+    attack: 2892,
+    ability: 641,
+    trainer: 453,
+    specialEnergy: 24,
+  },
 ];
 
 describe("CENSUS_HISTORY", () => {
   it("the last recorded slice is the census at HEAD", () => {
     expect(CENSUS_HISTORY.at(-1)).toEqual({
-      decision: "Catalog re-ingest 2026-11-12",
+      decision: "Catalog re-ingest 2026-12-08",
       attack: liveAttackBuilt(),
       ability: POPULATION_D581.abilityUnits,
       trainer: POPULATION_D581.trainerUnits,

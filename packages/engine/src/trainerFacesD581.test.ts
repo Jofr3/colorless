@@ -31,7 +31,7 @@ describe("D581 §1 — the catalog's Trainer faces, measured", () => {
     expect(faces.filter((f) => (f.attacks ?? []).length > 0)).toHaveLength(8);
   });
 
-  it("the Standard-legal ones are the four BUILT fossils, TM Fluorite, and five UNBUILT `me` faces ( D620 (D539): four — Core Memory is built at D620) ( D637 (D539): none — the four `me` fossils are built at D637)", () => {
+  it("the Standard-legal ones are the four BUILT fossils, TM Fluorite, and five UNBUILT `me` faces ( D620 (D539): four — Core Memory is built at D620) ( D637 (D539): none — the four `me` fossils are built at D637) (me06 Standard-legal: plus Mega Rayquaza Cap `me06-100`)", () => {
     const legal = Object.entries(M.trainerFaces)
       .filter(([, f]) => f.legal)
       .map(([id]) => id)
@@ -42,6 +42,7 @@ describe("D581 §1 — the catalog's Trainer faces, measured", () => {
       "me03-070",
       "me05-072",
       "me05-073",
+      "me06-100",
       "sv07-129",
       "sv07-130",
       "sv08-188",

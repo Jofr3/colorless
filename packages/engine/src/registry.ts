@@ -8485,7 +8485,6 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me02.5-027": INCANDESCENT_BODY, // Numel "Incandescent Body" — twin `sv03-044` (Armarouge "Scorching Armor"), with Heatran `sv06-123`
   "me05-068": AERIAL_DRAW, // Toucannon "Aerial Draw" — twin `sv10-030` (Rapidash "Hurried Gait")
   "mep-101": SHARE_HAPPINESS, // Nidorina "Share Happiness" — twin `sv09-075` (Alcremie ex "Confectionary Gift")
-  "30th-088": SHARE_HAPPINESS, // Nidorina
   "me01-024": INTIMIDATING_FANG, // Pyroar "Intimidating Fang" — twin `sv03-030` (Entei "Pressure"), 30 for 20
   "mep-086": DOPEY_FACE, // Slowpoke "Dopey Face" — twin `sv01-068` (Pachirisu "Electricity Pouches"), Confused for Paralyzed
   "30th-073": FLOAT_UP, // Drifloon "Float Up" (attack 0) — twin `sv08-131` (Gholdengo "Surf Back", attack 1)
@@ -8494,11 +8493,9 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me01-084": POWERFUL_A_SALT, // Garganacl "Powerful a-Salt" — twin `sv08-021` (Victini "Victory Cheer"), {F} / 30
   "me02.5-135": COUNTERATTACKING_CREST, // Mega Scrafty ex "Counterattacking Crest" — twin `sv01-005` (Cacnea), 5 counters for 3
   "mep-065": STONE_ARMS, // Barbaracle "Stone Arms" — twin `sv01-054` (Quaquaval "Energy Carnival"), {F} card to an {F} target
-  "me03-043": STONE_ARMS, // Barbaracle
   "me03-036": SCENT_COLLECTION, // Aromatisse "Scent Collection" — twin `sv02-061` (Chien-Pao ex "Shivery Chill"), {P}, any spot
   "me02.5-152": SKY_TRANSPORT, // Mega Dragonite ex "Sky Transport" — twin `sv10.5w-023` (Samurott, first sentence)
   "me04-029": SYNCHRO_PULSE, // Ampharos "Synchro Pulse" — Okidogi's field at 80 on Noivern `sv09-128`'s `handSizesEqual`
-  "mep-075": SYNCHRO_PULSE, // Ampharos
   "me02.5-117": DOUBLE_TYPE_FP, // Carbink "Double Type" — twin `sv08-037` (Scovillain ex), {F}{P} for {G}{R}
   "me02-094": WONDROUS_PATCH, // Wondrous Patch — twin `sv09-153` (N's PP Up), {P} card to a Benched {P} body
   "me04-079": PHILIPPE, // Philippe — up to 2 Basic {M} from the discard to 1 {M} body (`count: 2`)
@@ -8525,9 +8522,7 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me05-078": GWYNN, // Gwynn — discard up to 2 non-Rule-Box Pokémon, draw 3 each (`per` recorded)
   "me03-079": NAVEEN, // Naveen — discard any number, draw to 5; a non-empty deck to play
   "mep-081": MORTAL_SHURIKEN, // Mega Greninja ex — Meowscarada ex `sv02-015`'s shape at {W}, 60, `opponentAny`, Active only
-  "me04-022": MORTAL_SHURIKEN, // Mega Greninja ex
   "me01-056": PSYCHIC_DRAW_3, // Alakazam — draw 3 (confirm)
-  "mep-003": PSYCHIC_DRAW_3, // Alakazam
   "me01-055": PSYCHIC_DRAW_2, // Kadabra — draw 2 (confirm)
   "me02-047": PRISON_PANIC, // Brambleghast — Confused (confirm)
   "me01-063": ENERGIZED_STEPS, // Grumpig — top 4, any Basic Energy
@@ -8537,18 +8532,12 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me02.5-012": MULTIPLYING_COCOON, // Silcoon — a Silcoon or a Cascoon onto the Bench
   "me01-097": HAPHAZARD_HAMMER, // Tinkatuff — coin, then an Energy off the opponent's Active
   "me01-104": RUN_ERRAND, // Mega Kangaskhan ex — draw 2, Active only, one Run Errand per turn
-  "mep-025": RUN_ERRAND, // Mega Kangaskhan ex
   "me02.5-053": ALLURING_WINGS, // Frosmoth — each player draws a card, Active only
   "mep-096": FIERY_FLAPPING, // Moltres — Articuno and Zapdos in play; a Basic {R} from hand to itself
-  "30th-011": FIERY_FLAPPING, // Moltres ("Basic Fire Energy card")
   "mep-098": FLASH_POP_FLAPPING, // Zapdos — Moltres and Articuno in play; a Basic {L}
-  "30th-055": FLASH_POP_FLAPPING, // Zapdos ("Basic Lightning Energy card")
   "mep-097": FROSTY_FLAPPING, // Articuno — Moltres and Zapdos in play; a Basic {W}
-  "30th-018": FROSTY_FLAPPING, // Articuno ("Basic Water Energy card")
   "me01-074": LUNAR_CYCLE, // Lunatone — Solrock in play; discard a Basic {F}, draw 3; one Lunar Cycle per turn
-  "mep-004": LUNAR_CYCLE, // Lunatone
   "me04-013": FLARING_MAGIC, // Delphox — discard a Basic {R}, draw until 7
-  "mep-074": FLARING_MAGIC, // Delphox ("Basic Fire Energy card")
   "mep-006": BALLOON_RETURN, // Drifblim "Balloon Return" (attack 1) — twin `sv09-068` (Lillie's Comfey "Fade Out", attack 1)
   "me03-062": TUCK_TAIL, // Meowth ex — "Tuck Tail" (attack 0) and the Ability "Last-Ditch Catch"
   "me04-030": SKY_RETURN, // Emolga "Sky Return" (attack 1)
@@ -8575,7 +8564,6 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me03-027": FIGHTING_ROAR, // Luxio "Fighting Roar" — evolve early if the opponent's Active is a Pokémon ex
   "me04-007": NEEDLY_ARMOR, // Chesnaught "Needly Armor" — 3 counters per {G} Energy on the Attacking Pokémon
   "me02-056": SHADOWY_CONCEALMENT, // Mega Gengar ex — 1 fewer Prize for a {D} body KO'd by an ex's attack
-  "mep-073": SHADOWY_CONCEALMENT, // Mega Gengar ex
   "me02.5-116": TENACIOUS_BODY, // Mega Hawlucha ex — coin-flip survival on 10 HP
   "me05-041": DURABLE_BODY, // Annihilape — Tenacious Body's sentence
   "me01-061": FRAGILE_HUSK, // Shedinja — no Prize for a KO by an ex's attack
@@ -8588,7 +8576,6 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me02.5-003": LOVELY_FRAGRANCE, // Erika's Vileplume ex — heal 30 from each of your Pokémon
   "30th-105": SUNRISE, // Solgaleo — on the Bench; up to 2 Basic {M} from the deck to itself
   "mep-024": EXCITED_TURBO, // Oricorio ex — any {R} Mega ex in play; a Basic {R} from hand to a Benched {R}
-  "me02-018": EXCITED_TURBO, // Oricorio ex
   "me02-007": EXCITED_HEAL, // Ludicolo — any {G} Mega ex in play; heal 60 from 1 of your Pokémon
   "me02-082": EXCITED_DASH, // Linoone — on the Bench, any Mega ex in play; switch with the Active
   "me02-062": EXCITED_POWER, // Seviper — any {D} Mega ex in play; its attacks +120 before W/R
@@ -8632,7 +8619,6 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me04-078": GREAT_HAUL_NET, // Great Haul Net — up to 3 {W} Pokémon and up to 3 Basic {W} Energy back, shuffle
   "me01-128": STRANGE_TIMEPIECE, // Strange Timepiece — devolve your evolved {P} Pokémon; it can't evolve this turn
   "mep-016": SANDY_FLAPPING, // Flygon — on evolve, or KO'd in the Active Spot by an attack: may mill the opponent 2
-  "me02-053": SANDY_FLAPPING, // Flygon
   "mep-082": PHOTON_CORD, // Miraidon — KO'd in the Active Spot by an attack: up to 2 Basic {L} to 1 Benched Pokémon
   "me05-028": PHOTON_CORD, // Miraidon
   "30th-090": FAINTING_SPELL, // Gengar ex — KO'd by an attack: flip, heads Knocks Out the Attacking Pokémon
@@ -8645,7 +8631,6 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me02.5-175": LETHARGIC_CHARGE, // Larry's Komala — from the Bench: an Energy card from hand to your Active Larry's Pokémon
   "me01-118": IRON_DEFENDER, // Iron Defender — opponent's next turn: your {M} Pokémon take 30 less (after W/R); stacks
   "mep-085": ANCIENT_BULWARK, // Bastiodon — on your Bench: no damage to your Pokémon from attackers with 2 or less Energy
-  "me05-062": ANCIENT_BULWARK, // Bastiodon
   "me03-012": SNIPERS_EYE, // Decidueye ex — opponent's hand exactly 4: ignore all {C} in this Pokémon's attack costs
   "me02.5-148": SUPREME_OVERLORD, // Kingambit — +30 before W/R per Prize the opponent has taken
   "me04-057": GLOOMY_GARBAGE, // Garbodor — the opponent's Tool-carrying Active's attacks do 20 less before W/R
@@ -8671,24 +8656,18 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me04-063": STARTLING_DROP, // Ferrothorn — milled by the opponent on their turn: their top 8 discarded
   "me04-083": TRANSFORMATION_TOME, // Transformation Tome — play 2 at once; switch a Basic in play with one in the discard
   "me01-010": WILD_GROWTH, // Meganium — each Basic {G} Energy on your Pokémon provides {G}{G}
-  "mep-001": WILD_GROWTH, // Meganium
   "me04-068": SLIMY_SLIDING, // Goodra — the opponent's retreat flips a coin; tails, it doesn't happen
   "me05-074": BACKTRACK_BADGE, // Backtrack Badge — once a turn, the {C} holder's attack coins may be flipped again
   "30th-064": PHOTON_BULLETS, // Mewtwo ex "Photon Bullets" (attack 0) — 50 to each of the opponent's Pokémon ex
   "me01-003": SOLAR_TRANSFER, // Mega Venusaur ex — as often as you like: a Basic {G} between your Pokémon
-  "mep-013": SOLAR_TRANSFER, // Mega Venusaur ex
   "me02.5-084": BUBBLE_GATHERING, // Azumarill ex — as often as you like: an Energy from another of yours to itself
   "me04-064": METAL_ROAD, // Cobalion ex — moved up this turn: any {M} from your other Pokémon to itself
   "me02-036": SWIRLING_PROSE, // Mismagius ex — Active: the opponent's new Active (after a bench move) is Confused
   "me02.5-101": HOLES, // Team Rocket's Dugtrio — 2 counters on the opponent's Active that moved to the Bench
   "mep-094": SCALE_UP, // Alolan Exeggutor — 6 or more {G} Energy attached: +250 HP
-  "30th-002": SCALE_UP, // Alolan Exeggutor ("Grass Energy")
   "mep-066": TYRANNICALLY_GUTSY, // Tyrantrum — any Special Energy attached: +150 HP
-  "me03-045": TYRANNICALLY_GUTSY, // Tyrantrum
   "me04-051": NIGHTTIME_MANEUVERS, // Crobat — Active: a card from the deck onto its top
-  "mep-076": NIGHTTIME_MANEUVERS, // Crobat
   "me02-068": SINISTER_SURGE, // Toxtricity — a Basic {D} to a Benched {D} body, 2 counters on it
-  "mep-017": SINISTER_SURGE, // Toxtricity
   "me02.5-015": BOISTEROUS_WIND, // Dustox — heads: an Energy off the opponent's Active into their hand
   "me05-045": DESTRUCTIVE_HEADBUTTING, // Rampardos ex — Active, heads: discard an Energy off the opponent's Active
   "me01-110": EVIDENCE_GATHERING, // Gumshoos — switch a hand card with the deck's top card
@@ -8697,7 +8676,6 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "me04-038": SPITEFUL_EVOLUTION, // Phantump — evolve from hand, 2 counters on the evolved body
   "me02.5-151": EVOLUTIONARY_GUIDANCE, // Dragonair — any Energy attached: an Evolution Pokémon from the deck
   "mep-072": LUMINOUS_WING, // Mega Clefable ex — prevent the opponent's Abilities' effects done to it
-  "me03-031": LUMINOUS_WING, // Mega Clefable ex
   "sv06-002": REDUCE_30_AFTER_WR, // Tangrowth — "Thicket Body" (mark H)
   "sv07-125": REDUCE_30_AFTER_WR, // Dubwool — "Soft Wool" (mark H)
   "sv08-054": REDUCE_30_AFTER_WR, // Cetitan — "Solid Body" (mark H)
@@ -8737,7 +8715,6 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "sv08-167": CLEMONTS_QUICK_WIT, // Clemont's Quick Wit (Supporter, mark I)
   "sv08-076": SKYLINER, // Latias ex — "Skyliner" (Ability)
   "svp-211": DISTORTED_FUTURE, // Gothitelle — "Distorted Future" (Ability, promo)
-  "sv10.5w-043": DISTORTED_FUTURE, // Gothitelle (set printing) — same sentence
   "svp-114": PICNICKER, // Picnicker (Supporter, mark H) — flip: draw 4, else draw 2
   "sv08-173": DRASNA, // Drasna (Supporter, mark I) — shuffle-and-draw 8, else 3
   "sv10.5w-083": HARLEQUIN, // Harlequin (Supporter, mark I) — 5/3 on heads, 3/5 on tails
@@ -8815,7 +8792,6 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "sv06-145": CARMINE,
   "sv10-177": TEAM_ROCKETS_PROTON,
   "sv10.5b-083": NS_PLAN,
-  "svp-205": POWER_SAVER, // Team Rocket's Mewtwo ex — "Power Saver" (promo)
   "svp-177": SEASONED_SKILL, // Bloodmoon Ursaluna ex — "Seasoned Skill" (promo)
   "sv10.5b-044": DEBUT_PERFORMANCE, // Meloetta ex — "Debut Performance"
   "sv08-143": BOOSTED_EVOLUTION, // Eevee — "Boosted Evolution"

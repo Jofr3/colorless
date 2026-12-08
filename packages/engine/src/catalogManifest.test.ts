@@ -222,13 +222,7 @@ describe("the manifest is internally consistent", () => {
     expect(attacksJson - trainerRowsWithAttacks + M.pokemonWithoutAttacks.length).toBe(
       M.categories.Pokemon,
     );
-    expect([...M.pokemonWithoutAttacks]).toEqual([
-      "30th-c-009",
-      "30th-c-019",
-      "me06-080",
-      "me06-115",
-      "swsh10.5-053",
-    ]);
+    expect([...M.pokemonWithoutAttacks]).toEqual(["30th-c-009", "30th-c-019", "swsh10.5-053"]);
     expect(M.sixSet.textColumns.attacksJson + 1).toBe(M.sixSet.categories.Pokemon);
   });
 

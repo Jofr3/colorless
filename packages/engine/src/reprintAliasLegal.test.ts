@@ -336,7 +336,7 @@ describe("D290 — the COMPLETE per-printing reprint census", () => {
     }
   });
 
-  it("plays every print_key twin in it through its authored twin's program, and leaves the one printing whose fields differ unauthored", () => {
+  it("plays every printing in it through its authored twin's program: each is a print_key twin", () => {
     const notTwins: string[] = [];
     for (const { card, authored, unauthored } of PRINTING_ALIAS_CENSUS) {
       for (const id of unauthored) {
@@ -348,7 +348,7 @@ describe("D290 — the COMPLETE per-printing reprint census", () => {
         }
       }
     }
-    expect(notTwins).toEqual(["svp-196"]);
+    expect(notTwins).toEqual([]);
   });
 
   it("every row's AUTHORED anchor really carries a non-attack registry program — the attribution control", () => {

@@ -725,7 +725,7 @@ describe("D360 §7 — no `anyWay` spread in EITHER producer is still an exact N
   });
 
   it("the REGISTRY half: every multi-op `anyWay` program is flagged, the `atLeastOne` pairs (Infernape, Magmortar) excepted", () => {
-    const AT_LEAST_ONE = ["svp-116", "sv06-033", "sv06-173", "me06-021", "me06-107"];
+    const AT_LEAST_ONE = ["svp-116", "sv06-033", "sv06-173", "me06-021", "me06-107", "mep-112"];
     for (const [id, ops] of attachOpsByCardId()) {
       if (ops.length <= 1) continue;
       expect(

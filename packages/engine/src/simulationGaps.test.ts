@@ -109,15 +109,14 @@ describe("simulationGaps — what a card prints that the engine cannot play", ()
   });
 
   it("flags an Energy the ingest left with no tag and no text, which plays as {C} (COR-P0E)", () => {
-    // me06-132/-133/-134 as the catalog stores them: energy_type and effect both NULL.
-    for (const [id, name] of [
-      ["me06-132", "Bubbly Water Energy"],
-      ["me06-133", "Growing Grass Energy"],
-      ["me06-134", "Nitro Fire Energy"],
-    ] as const) {
-      const card: Card = { ...basicEnergy(id), name, energyType: null, effect: null };
-      expect(simulationGaps(card), id).toEqual(["specialEnergy"]);
-    }
+    // A Special Energy as an ingest can store it: energy_type and effect both NULL.
+    const card: Card = {
+      ...basicEnergy("gap-typeless-energy"),
+      name: "Gap Typeless Energy",
+      energyType: null,
+      effect: null,
+    };
+    expect(simulationGaps(card)).toEqual(["specialEnergy"]);
   });
 
   it("flags a Pokémon the engine cannot put into play as printed (COR-P0E)", () => {
