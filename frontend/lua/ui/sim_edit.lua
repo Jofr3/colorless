@@ -412,7 +412,8 @@ function Simulator:editDropAt(x,y)
   end
   if Layout.inside(Z.you_active.well,x,y) then return {zone='active',well=Z.you_active.well} end
   if Layout.inside(Z.you_bench.well,x,y) then return {zone='bench',well=Z.you_bench.well} end
-  if Layout.inside(Z.stadium.well,x,y) then return {zone='stadium',well=Z.stadium.well} end
+  local stadium=self:stadiumWell()
+  if Layout.inside(stadium,x,y) then return {zone='stadium',well=stadium} end
   if Layout.inside(Z.you_deck.well,x,y) then return {zone='deck',well=Z.you_deck.well} end
   if Layout.inside(Z.you_discard.well,x,y) then return {zone='discard',well=Z.you_discard.well} end
   if Layout.inside(Z.you_prizes.well,x,y) then return {zone='prizes',well=Z.you_prizes.well} end

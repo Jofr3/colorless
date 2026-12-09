@@ -1,5 +1,6 @@
 -- A Legendary Stadium's two cards sit side by side on the Stadium slot, clear of the cards beside
--- it, on the desktop table (edit mode included) and upright; a Stadium of one card stays centred.
+-- it with a small gap, on the desktop table (edit mode included) and upright, inside a well that
+-- grows to hold both and keeps clear of the wells beside it; a Stadium of one card stays centred.
 package.path='frontend/lua/?.lua;'..package.path
 love={graphics=setmetatable({},{__index=function() return function() end end})}
 local D=require('ui.card_dimensions')
@@ -26,7 +27,17 @@ for name,L in pairs(tables) do
       check(right<=ol or left>=or_,name..': the pair keeps clear of '..key)
     end
   end
+  check(Layout.stadiumWell(z,1)==z.well,name..': one card keeps the slot\'s well')
+  local w=Layout.stadiumWell(z,2)
+  check(w.x<left and w.x+w.w>right and w.y==z.well.y and w.h==z.well.h,name..': the well holds both halves')
+  check(b-a>D.W*z.scale,name..': a gap between the halves')
+  for key,other in pairs(L.zones) do
+    local o=other.well
+    if key~='stadium' and key~='playmat' and o and not other.hidden and not other.tiny and o.y<w.y+w.h and w.y<o.y+o.h then
+      check(w.x+w.w<=o.x or w.x>=o.x+o.w,name..': the well keeps clear of '..key)
+    end
+  end
 end
 local desk=tables['desktop 1600'].zones.stadium
-check(math.abs(Layout.stadium(desk,2,1)-Layout.stadium(desk,2,0)-D.W*desk.scale)<1e-9,'desktop: the halves meet edge to edge, one picture')
+check(math.abs(Layout.stadium(desk,2,1)-Layout.stadium(desk,2,0)-D.W*desk.scale-desk.gap)<1e-9,'desktop: the halves sit a small gap apart')
 print('sim_stadium_pair ok')

@@ -4,6 +4,11 @@ local D=require('ui.card_dimensions')
 local Layout=require('ui.sim_layout')
 local Simulator={}
 local prefix=Layout.prefix
+function Simulator:stadiumWell()
+  local n=0
+  for _,c in ipairs(self.cards) do if c.item.zone=='stadium' then n=n+1 end end
+  return Layout.stadiumWell(self.L.zones.stadium,n)
+end
 function Simulator:rowCards(card)
   local row={}
   for _,c in ipairs(self.cards) do
@@ -139,7 +144,8 @@ function Simulator:dropZoneAt(x,y,card)
       local index=onto and onto.item.index or Layout.benchIndex(Z.you_bench,count,x)
       return {zone='bench',index=index,well=Z.you_bench.well,card=onto}
     end
-    if Layout.inside(Z.stadium.well,x,y) then return {zone='stadium',index=0,well=Z.stadium.well} end
+    local stadium=self:stadiumWell()
+    if Layout.inside(stadium,x,y) then return {zone='stadium',index=0,well=stadium} end
     if Layout.inside(Z.played.well,x,y) then return {zone='playmat',index=0,well=Z.played.well} end
     if Layout.inside(Z.playmat.well,x,y) or Layout.inside(Z.opp_active.well,x,y) then return {zone='playmat',index=0,well=Z.playmat.well} end
   elseif item.zone=='bench' then

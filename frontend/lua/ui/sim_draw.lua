@@ -261,7 +261,9 @@ function Simulator:draw(shaders)
   -- Wells (CardArea area_uibox: black 10%, r=0.1), unlabelled: the cards and
   -- the HUD counters say what each one is.
   for _,name in ipairs({'opp_bench','opp_prizes','opp_deck','opp_discard','stadium','opp_active','you_active','you_prizes','you_bench','you_deck','you_discard'}) do
-    local z=Z[name];if z and z.well and not z.tiny then well(z.well.x,z.well.y,z.well.w,z.well.h) end
+    local z=Z[name]
+    local w=name=='stadium' and self:stadiumWell() or z and z.well
+    if w and not z.tiny then well(w.x,w.y,w.w,w.h) end
   end
   -- Items and Supporters play without a drop-target outline or glow.
   local dragged=self.drag and self.drag.card.item

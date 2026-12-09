@@ -81,7 +81,7 @@ function Layout.desktop(width,height,edit,margin)
     opp_prizes=tight({x=rightC-pdx/2,y=oppPrizeTop+PAD+D.HALF_H*PRIZE,scale=PRIZE,cols=2,dx=pdx,dy=pdy}),
     opp_deck=tight({x=leftC,y=rowC(2),scale=CARD}),
     opp_active=tight({x=midC,y=rowC(2),scale=CARD}),
-    stadium=tight({x=tablePos(541),y=(rowC(2)+rowC(3))/2,scale=CARD,lead=20}),
+    stadium=tight({x=tablePos(541),y=(rowC(2)+rowC(3))/2,scale=CARD,lead=15,gap=4}),
     you_active=tight({x=midC,y=rowC(3),scale=CARD}),
     played=tight({x=tablePos(1000),y=rowC(3),scale=CARD,spacing=22},nil,176*tableScale),
     you_deck=tight({x=rightC,y=rowC(3),scale=CARD}),
@@ -126,7 +126,7 @@ function Layout.portrait()
     opp_prizes=tight({x=28,y=160,scale=0.135,cols=2,dx=24,dy=27}),
     opp_deck=tight({x=430,y=190,scale=CARD}),
     opp_discard={x=462,y=224,scale=CARD,well={x=446,y=190,w=32,h=50},tiny=true},
-    stadium=tight({x=56,y=334,scale=CARD,pair=50,lead=25}),
+    stadium=tight({x=56,y=334,scale=CARD,pair=60,lead=27}),
     you_active=tight({x=300,y=334,scale=CARD}),
     opp_active=tight({x=170,y=334,scale=CARD}),
     played=tight({x=422,y=334,scale=CARD,spacing=12},nil,96),
@@ -197,7 +197,15 @@ end
 function Layout.stadium(zone,n,index)
   if n<2 then return zone.x end
   local x=zone.x-(zone.lead or 0)
-  return index==0 and x or x+(zone.pair or D.W*zone.scale)
+  return index==0 and x or x+(zone.pair or D.W*zone.scale+zone.gap)
+end
+-- The Stadium slot's well grows to hold both halves of a Legendary Stadium.
+function Layout.stadiumWell(zone,n)
+  if n<2 then return zone.well end
+  local half=D.W*zone.scale/2
+  local left=Layout.stadium(zone,2,0)-half-PAD
+  local right=Layout.stadium(zone,2,1)+half+PAD
+  return {x=left,y=zone.well.y,w=right-left,h=zone.well.h}
 end
 -- Zone names carry the owner: 'you_bench', 'opp_bench', the shared 'stadium'.
 function Layout.prefix(owner) return owner=='opponent' and 'opp_' or owner=='global' and '' or 'you_' end
