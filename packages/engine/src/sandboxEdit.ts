@@ -11,8 +11,16 @@ import { cardOfUid, topUid } from "./cards";
 import { benchLimitOf } from "./continuous";
 import type { GameEvent, SandboxZone } from "./events";
 import { FOSSIL_IDS } from "./fossils";
+import { programFor } from "./registry";
 import { turnGate, isBenchIndex, isPokemonTarget } from "./turn";
-import type { GameState, InPlayPokemon, PlayerSide, PokemonTarget, Seat } from "./types";
+import type {
+  GameState,
+  InPlayPokemon,
+  PlayerSide,
+  PokemonTarget,
+  Seat,
+  StadiumInPlay,
+} from "./types";
 import {
   clearedAttackEffects,
   discardStadiumPartner,
@@ -438,6 +446,9 @@ function placeLoose(
       }
       let next = state;
       const old = state.stadium;
+      if (old !== null && completesLegendaryPair(state, old, seat, card)) {
+        return { state: { ...next, stadium: { ...old, partnerUid: uid } }, to: { to: "stadium" } };
+      }
       if (old !== null) {
         // §7.3: a replaced Stadium goes to its owner's discard pile.
         const owner = state.players[old.owner];
@@ -455,6 +466,19 @@ function placeLoose(
     case "onto":
       return placeOnto(state, seat, uid, card, to.target);
   }
+}
+
+/** A lone half of a Legendary Stadium takes its other printing as the second card. */
+function completesLegendaryPair(
+  state: GameState,
+  stadium: StadiumInPlay,
+  seat: Seat,
+  card: Card,
+): boolean {
+  if (stadium.partnerUid !== undefined || stadium.owner !== seat) return false;
+  if (programFor(card.id)?.stadium?.playedAsPair !== true) return false;
+  const half = cardOfUid(state, stadium.uid);
+  return half !== undefined && half.name === card.name && half.id !== card.id;
 }
 
 function placeOnto(

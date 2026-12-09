@@ -75188,6 +75188,17 @@ export const MUTANTS: Mutant[] = [
     expectKilledBy: ["packages/engine/src/legendaryStadiumsMe06B6.test.ts"],
   },
   {
+    id: "ME06-B6-edit-half-replaces-half",
+    decision: "ME06-B6",
+    what: "In edit mode, the other printing put on a lone Legendary half replaces it instead of completing the pair.",
+    file: "packages/engine/src/sandboxEdit.ts",
+    symbol: "placeLoose",
+    find: "      if (old !== null && completesLegendaryPair(state, old, seat, card)) {\n",
+    replace:
+      "      if (old !== null && completesLegendaryPair(state, old, seat, card) && false) {\n",
+    expectKilledBy: ["packages/engine/src/legendaryStadiumsMe06B6.test.ts"],
+  },
+  {
     id: "ME06-B6-pair-halves-unordered",
     decision: "ME06-B6",
     what: "The table draws a Legendary pair in play order, so playing the right half first splits the picture.",

@@ -306,6 +306,33 @@ describe("the Legendary pair: 2 different Legendary <Name> from your hand played
     });
     expect(moved.state.players.p1.discard).toEqual(expect.arrayContaining(pair));
   });
+
+  it("in edit mode, the other printing put on a lone half completes the pair; the same printing replaces it", () => {
+    const ready = hand(board(), "p1", [PYRO_A.id, PYRO_B.id, PYRO_A.id]);
+    const [a, b, again] = ready.players.p1.hand;
+    const move = (state: GameState, uid: string) =>
+      mustApply(state, {
+        type: "sandboxEdit",
+        seat: "p1",
+        edit: { kind: "move", uid, to: { zone: "stadium" } },
+      }).state;
+    const lone = move(ready, a ?? "");
+    expect(lone.stadium).toEqual({ uid: a, owner: "p1" });
+    const paired = move(lone, b ?? "");
+    expect(paired.stadium).toEqual({ uid: a, owner: "p1", partnerUid: b });
+    expect(paired.players.p1.discard).toEqual([]);
+    const replaced = move(lone, again ?? "");
+    expect(replaced.stadium).toEqual({ uid: again, owner: "p1" });
+    expect(replaced.players.p1.discard).toEqual([a]);
+    const added = mustApply(lone, {
+      type: "sandboxEdit",
+      seat: "p1",
+      edit: { kind: "add", card: PYRO_B, to: { zone: "stadium" } },
+    }).state;
+    expect(added.stadium?.uid).toBe(a);
+    expect(added.stadium?.partnerUid).toBeDefined();
+    expect(added.players.p1.discard).toEqual([]);
+  });
 });
 
 describe("Legendary Pyroduct me06-094 / -095", () => {
