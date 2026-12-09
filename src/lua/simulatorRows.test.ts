@@ -199,6 +199,71 @@ describe("LuaSimulator.emit", () => {
   });
 });
 
+describe("the Stadium rows", () => {
+  const stadiumRows = (pair: boolean, played: "left" | "right" = "left") => {
+    const src = new LocalTableSource(setup(4, MIXED_DECK));
+    const base = src.view();
+    const [first, second] = base.board.you.hand;
+    if (!first || !second) throw new Error("the opening hand has two cards");
+    const left = { ...first, cardId: "me06-094" };
+    const right = { ...second, cardId: "me06-095" };
+    const [stadium, partner] = played === "left" ? [left, right] : [right, left];
+    const view = {
+      ...base,
+      board: { ...base.board, stadium, ...(pair ? { stadiumPartner: partner } : {}) },
+    };
+    const f = new EmitFrame();
+    const s: EmitState = {
+      src,
+      view,
+      names: src.names(),
+      online: false,
+      turns: src.turns(),
+      message: "",
+      messageSerial: 0,
+      warning: "",
+      announce: "",
+      pendingRareCandy: null,
+      knockedOut: [],
+      menu: null,
+      menuId: 0,
+      cardOrder: new SimulatorOrder(104),
+      now: Date.now(),
+    };
+    boardRows(f, s, view, src, {
+      you: { played: [], discard: [] },
+      opponent: { played: [], discard: [] },
+    });
+    return {
+      ids: [left.id, right.id],
+      rows: parse(f.rows.join("\n"))
+        .filter((x) => x[0] === "C" && card(x, "zone") === "stadium")
+        .map((x) => [card(x, "uid"), card(x, "owner"), card(x, "index")]),
+    };
+  };
+
+  it("sends a Legendary Stadium's second card as index 1 beside the first", () => {
+    const { ids, rows } = stadiumRows(true);
+    expect(rows).toEqual([
+      [ids[0], "global", "0"],
+      [ids[1], "global", "1"],
+    ]);
+  });
+
+  it("keeps the lower card number on the left when the other half was played", () => {
+    const { ids, rows } = stadiumRows(true, "right");
+    expect(rows).toEqual([
+      [ids[0], "global", "0"],
+      [ids[1], "global", "1"],
+    ]);
+  });
+
+  it("sends a Stadium of one card alone", () => {
+    const { ids, rows } = stadiumRows(false);
+    expect(rows).toEqual([[ids[0], "global", "0"]]);
+  });
+});
+
 describe("announcement", () => {
   const names = { you: "Ash", opponent: "Brock" };
   const base = redactGame(driveSetup(4, { p1: MIXED_DECK, p2: MIXED_DECK }), "p1");

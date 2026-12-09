@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { driveSetup } from "@colorless/engine/testing";
 import { LuaSimulator } from "./simulator";
-import { editDestination, editFromCommand, SimulatorEdit } from "./simulatorEdit";
+import { editDestination, editFromCommand, editOnStadium, SimulatorEdit } from "./simulatorEdit";
 import { fetchCardPool } from "../game/cardPool";
 import { loadCardIndex, searchCards } from "../decks/catalog";
 import type { BuilderCard } from "../decks/cards";
@@ -58,6 +58,29 @@ describe("edit-mode commands", () => {
       add: "sv1-1",
       to: { zone: "bench" },
     });
+  });
+});
+
+describe("editOnStadium", () => {
+  const pair = { uid: "p1#20", partnerUid: "p1#21" };
+  it("moves or removes a Legendary Stadium by its first card when its second is dragged", () => {
+    expect(editOnStadium({ kind: "remove", uid: "p1#21" }, pair)).toEqual({
+      kind: "remove",
+      uid: "p1#20",
+    });
+    expect(editOnStadium({ kind: "move", uid: "p1#21", to: { zone: "discard" } }, pair)).toEqual({
+      kind: "move",
+      uid: "p1#20",
+      to: { zone: "discard" },
+    });
+  });
+
+  it("leaves any other card, and a Stadium of one card, as asked", () => {
+    const remove = { kind: "remove", uid: "p1#20" } as const;
+    expect(editOnStadium(remove, pair)).toBe(remove);
+    const other = { kind: "remove", uid: "p1#21" } as const;
+    expect(editOnStadium(other, { uid: "p1#20" })).toBe(other);
+    expect(editOnStadium(other, null)).toBe(other);
   });
 });
 

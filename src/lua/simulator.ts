@@ -17,7 +17,7 @@ import { effectMenu } from "./simulatorChoices";
 import { applyTrayView, defaultTrayView } from "./simulatorTray";
 import { usedTrainersForTurn } from "../game/usedTrainers";
 import { SimulatorOrder } from "./simulatorOrder";
-import { editFromCommand, SimulatorEdit } from "./simulatorEdit";
+import { editFromCommand, editOnStadium, SimulatorEdit } from "./simulatorEdit";
 import { attachSidebar, hotSeatSidebar, remoteSidebar, withHistory } from "./simulatorSidebar";
 import { LUA_ART_SLOTS } from "./artworkCache";
 import { LocalTableSource, type HistoryStep, type TableSource } from "./tableSource";
@@ -679,7 +679,7 @@ export class LuaSimulator {
         return;
       }
       if (!this.edit.on || this.view()?.seat !== seat) return;
-    } else edit = parsed.edit;
+    } else edit = editOnStadium(parsed.edit, host?.game.stadium);
     // The pile tray stays open across its edits, rebuilt from the new board under the same id.
     const pile = this.menu?.kind === "pile" ? this.editPile : null;
     this.dispatch({ type: "sandboxEdit", seat, edit }, !!pile);

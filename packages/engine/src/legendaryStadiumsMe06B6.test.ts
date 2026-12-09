@@ -285,6 +285,27 @@ describe("the Legendary pair: 2 different Legendary <Name> from your hand played
     expect(out.state.players.p1.discard).toEqual(expect.arrayContaining(pair));
     expect(zoneUids(out.state)).toEqual(zoneUids(state));
   });
+
+  it("removed in edit mode, both cards leave the game; moved to the discard pile, both go there", () => {
+    const state = playPair(board(), PYRO_A.id, PYRO_B.id).state;
+    const pair = [state.stadium?.uid ?? "", state.stadium?.partnerUid ?? ""];
+    const removed = mustApply(state, {
+      type: "sandboxEdit",
+      seat: "p1",
+      edit: { kind: "remove", uid: pair[0] ?? "" },
+    });
+    expect(removed.state.stadium).toBeNull();
+    expect(zoneUids(removed.state)).toEqual(zoneUids(state).filter((u) => !pair.includes(u)));
+    expect(removed.events).toContainEqual(
+      expect.objectContaining({ type: "SANDBOX_EDIT", edit: "remove", uids: pair }),
+    );
+    const moved = mustApply(state, {
+      type: "sandboxEdit",
+      seat: "p1",
+      edit: { kind: "move", uid: pair[0] ?? "", to: { zone: "discard" } },
+    });
+    expect(moved.state.players.p1.discard).toEqual(expect.arrayContaining(pair));
+  });
 });
 
 describe("Legendary Pyroduct me06-094 / -095", () => {

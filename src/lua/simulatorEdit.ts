@@ -201,6 +201,16 @@ export class SimulatorEdit {
   }
 }
 
+/** A Legendary Stadium's second card moves as the Stadium, which the engine finds by its first. */
+export function editOnStadium(
+  edit: SandboxEdit,
+  stadium: { uid: string; partnerUid?: string } | null | undefined,
+): SandboxEdit {
+  return (edit.kind === "move" || edit.kind === "remove") && stadium?.partnerUid === edit.uid
+    ? { ...edit, uid: stadium.uid }
+    : edit;
+}
+
 /** The edit an `edit` command asks for, or null for a malformed one. */
 export function editFromCommand(
   args: string[],

@@ -307,6 +307,7 @@ function Simulator:placeCards(resize,previous)
       elseif item.zone=='bench' then x,y=(benchX[item.owner] or {})[item.index] or Layout.bench(zone,n,item.index),zone.y
       elseif item.zone=='prize' then x,y=Layout.prize(zone,item.index)
       elseif item.zone=='played' then x,y=Layout.played(zone,n,item.index)
+      elseif item.zone=='stadium' then x=Layout.stadium(zone,n,item.index)
       end
       local key=item.owner..':'..item.id
       local c=takeOldCard(item)

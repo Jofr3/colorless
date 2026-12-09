@@ -551,15 +551,19 @@ export function boardRows(
       cardRow(c, "discard", i);
     });
   }
-  if (v.board.stadium) {
-    const c = v.board.stadium;
+  // A Legendary Stadium's two cards are the halves of one picture: the lower card number is its
+  // left half, index 0, whichever was played.
+  const stadium = [v.board.stadium, v.board.stadiumPartner]
+    .filter((c) => c != null)
+    .sort((a, b) => a.cardId.localeCompare(b.cardId, "en", { numeric: true }));
+  stadium.forEach((c, index) => {
     f.row(W.card, {
       uid: c.id,
       cardId: c.cardId,
       name: c.name,
       owner: "global",
       zone: "stadium",
-      index: 0,
+      index,
       hidden: false,
       category: c.category,
       trainerType: c.trainerType ?? "",
@@ -575,7 +579,7 @@ export function boardRows(
       displayIndex: 0,
     });
     f.noteArt(c);
-  }
+  });
 }
 
 /** `K`: the buttons attached to each card. */

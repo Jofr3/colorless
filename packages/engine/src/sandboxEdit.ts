@@ -262,6 +262,20 @@ function removeCard(state: GameState, seat: Seat, uid: string): ApplyResult {
       },
     ]);
   }
+  const partner = where.at === "stadium" ? state.stadium?.partnerUid : undefined;
+  if (partner !== undefined) {
+    return ok({ ...state, stadium: null }, [
+      {
+        type: "SANDBOX_EDIT",
+        seat,
+        edit: "remove",
+        uid,
+        uids: [uid, partner],
+        from: "stadium",
+        to: null,
+      },
+    ]);
+  }
   const taken = takeLoose(state, seat, uid, where);
   return ok(taken.state, [
     { type: "SANDBOX_EDIT", seat, edit: "remove", uid, uids: [uid], from: taken.from, to: null },
