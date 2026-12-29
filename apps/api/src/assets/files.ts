@@ -9,14 +9,22 @@
 export const CARD_ASSET_FILES = ["high.webp"] as const;
 export type CardAssetFile = (typeof CARD_ASSET_FILES)[number];
 
-/** The only origin the mirror fetches from, and the only asset URLs ingest keeps. */
+/** The origin of every tcgdex asset. The mirror fetches only from it and LOCAL_SET_ASSET_ORIGIN, and
+    ingest keeps no other asset URL. */
 export const ASSET_ORIGIN = "https://assets.tcgdex.net/";
 
-/** Whether `url` is an https URL on the asset origin's host. */
+/** Limitless's scans of Japanese cards, for the sets the repo carries before tcgdex does
+    (ingest/localSets.ts). Only this folder of the host counts. */
+export const LOCAL_SET_ASSET_ORIGIN = "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/";
+
+/** Whether `url` is an https URL on an asset origin. */
 export function isAssetOriginUrl(url: string): boolean {
   if (!URL.canParse(url)) return false;
   const parsed = new URL(url);
-  return parsed.protocol === "https:" && parsed.host === new URL(ASSET_ORIGIN).host;
+  return (
+    (parsed.protocol === "https:" && parsed.host === new URL(ASSET_ORIGIN).host) ||
+    parsed.href.startsWith(LOCAL_SET_ASSET_ORIGIN)
+  );
 }
 
 /** The origin's card scans are about 100 KB; a body past this is not one. */
@@ -44,9 +52,17 @@ export function cardAssetKey(cardId: string, file: CardAssetFile): string {
   return `cards/${cardId}/${file}`;
 }
 
-/** Card origin URL: `{base}/{quality}.{ext}` (§4.4). */
+/** Card origin URL: `{base}/{quality}.{ext}` (§4.4), or Limitless's one large PNG. */
 export function cardOriginUrl(imageBase: string, file: CardAssetFile): string {
-  return `${imageBase}/${file}`;
+  return imageBase.startsWith(LOCAL_SET_ASSET_ORIGIN)
+    ? `${imageBase}_LG.png`
+    : `${imageBase}/${file}`;
+}
+
+/** The type an origin's image must have: `fallback`, the requested file's, except that Limitless
+    has only PNGs, which are served as what they are under that file's name. */
+export function originImageType(originUrl: string, fallback: ImageType): ImageType {
+  return originUrl.startsWith(LOCAL_SET_ASSET_ORIGIN) ? "image/png" : fallback;
 }
 
 const CONTENT_TYPES: Record<string, ImageType> = { webp: "image/webp" };

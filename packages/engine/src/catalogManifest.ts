@@ -4,8 +4,8 @@
 // fixtures against it, since the sqlite is `.wrangler/` dev state and may be
 // absent or stale on other machines.
 //
-//   select set_id, count(*) from cards group by set_id;   -- 30th|161  30th-c|30  me01|188  me02|130  me02.5|295  me03|124  me04|122  me05|120  me06|141  mee|16  mep|119  mfb|34  sv01|258  sv02|279  sv03|230  sv03.5|207  sv04|266  sv04.5|245  sv05|218  sv06|226  sv06.5|99  sv07|175  sv08|252  sv08.5|180  sv09|190  sv10|244  sv10.5b|172  sv10.5w|173  sve|24  svp|226  swsh10.5|88
-//   select count(*) from cards;                           -- 5232
+//   select set_id, count(*) from cards group by set_id;   -- 30th|161  30th-c|30  M7|78  me01|188  me02|130  me02.5|295  me03|124  me04|122  me05|120  me06|141  mee|16  mep|119  mfb|34  sv01|258  sv02|279  sv03|230  sv03.5|207  sv04|266  sv04.5|245  sv05|218  sv06|226  sv06.5|99  sv07|175  sv08|252  sv08.5|180  sv09|190  sv10|244  sv10.5b|172  sv10.5w|173  sve|24  svp|226  swsh10.5|88
+//   select count(*) from cards;                           -- 5310
 //
 // Test-only: not exported from the package index, like `testFixtures.ts`.
 
@@ -15,16 +15,17 @@ export const CATALOG_MANIFEST = {
   /** The file measured. `mtime` is the sqlite's last write, not the generation date. */
   source: {
     path: "apps/api/.wrangler/state/v3/d1/miniflare-D1DatabaseObject/8d5f78350c10a9b5a03c32a89d7650715915d7d08c8432216859a4839915f2a8.sqlite",
-    mtime: "2026-12-08T10:26:02.101Z",
-    bytes: 4288512,
-    generated: "2026-12-08",
+    mtime: "2026-12-28T20:30:29.175Z",
+    bytes: 3940352,
+    generated: "2026-12-28",
   },
   /** `select count(*) from cards`. */
-  rows: 5232,
+  rows: 5310,
   /** `select set_id, count(*) from cards group by set_id`. */
   sets: {
     "30th": 161,
     "30th-c": 30,
+    M7: 78,
     me01: 188,
     me02: 130,
     "me02.5": 295,
@@ -58,21 +59,21 @@ export const CATALOG_MANIFEST = {
   /** `select category, count(*) from cards group by category`. */
   categories: {
     Energy: 84,
-    Pokemon: 4437,
-    Trainer: 711,
+    Pokemon: 4510,
+    Trainer: 716,
   } as Record<string, number>,
   /** `select count(distinct name) from cards`; below `rows` because a card is a printing. */
-  distinctNames: 1791,
+  distinctNames: 1811,
   /** Rows where each text column is present and non-empty. */
   textColumns: {
-    effect: 742,
-    attacksJson: 4442,
-    abilitiesJson: 1004,
+    effect: 747,
+    attacksJson: 4515,
+    abilitiesJson: 1018,
     /** Rows with text in at least one of the three columns. */
-    any: 5178,
+    any: 5256,
   },
   /** Rows whose `attacks_json` contains a straight apostrophe (U+0027). */
-  straightApostropheInAttacks: 1968,
+  straightApostropheInAttacks: 2004,
   /** Rows with a curly apostrophe (U+2019) in `effect`, `attacks_json`,
       `abilities_json` or `name`; the apostrophe fold guards against a re-ingest adding some. */
   curlyApostropheAnywhere: 1,
@@ -82,7 +83,7 @@ export const CATALOG_MANIFEST = {
       borrows attacks from elsewhere). */
   pokemonWithoutAttacks: ["30th-c-009", "30th-c-019", "swsh10.5-053"] as readonly string[],
   /** Rows in `sets` and `series`. */
-  setRows: 31,
+  setRows: 32,
   serieRows: 3,
   /** The same counts for the older six-set slice (`sv01`, `sv02`, `sv03`, `sv06.5`, `sve`, `swsh10.5`), which
       older counts in comments refer to. */

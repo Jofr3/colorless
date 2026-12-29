@@ -3,6 +3,7 @@
 
 import type {
   RedactedAbility,
+  RedactedHandAbility,
   RedactedAttack,
   RedactedCard,
   RedactedDiscardable,
@@ -177,6 +178,7 @@ function redactPhase(state: GameState, viewerSeat: Seat, spectating: boolean): R
         attacks: redactedAttacksOf(state, viewerSeat, actor),
         retreat: redactedRetreatOf(state, viewerSeat, mainPhase),
         abilities: redactedAbilitiesOf(state, viewerSeat, mainPhase),
+        ...redactedHandAbilitiesOf(state, viewerSeat, mainPhase),
         trainers: redactedTrainersOf(state, viewerSeat, mainPhase),
         rareCandy: redactedRareCandyOf(state, viewerSeat, mainPhase),
         stadiumAbility: redactedStadiumAbilityOf(state, viewerSeat, mainPhase),
@@ -677,6 +679,23 @@ function redactedAbilitiesOf(
     consider(pokemon, { spot: "bench", index });
   });
   return out;
+}
+
+/** The acting viewer's hand cards with an Ability used from the hand (Vibrava); no key when none. */
+function redactedHandAbilitiesOf(
+  state: GameState,
+  viewerSeat: Seat,
+  turnSeat: Seat | null,
+): { handAbilities?: RedactedHandAbility[] } {
+  if (viewerSeat !== turnSeat) return {};
+  const handAbilities = state.players[viewerSeat].hand.flatMap((uid) => {
+    const card = cardOfUid(state, uid);
+    const ability = card === undefined ? undefined : programFor(card.id)?.discardFromHandAbility;
+    if (ability === undefined) return [];
+    const usedKey = abilityUsedKey(uid, { ...ability, oncePerTurn: true });
+    return abilityUsedThisTurn(state, usedKey) ? [] : [{ uid, abilityName: ability.name }];
+  });
+  return handAbilities.length === 0 ? {} : { handAbilities };
 }
 
 /**

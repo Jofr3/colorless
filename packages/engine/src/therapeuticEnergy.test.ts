@@ -371,6 +371,7 @@ describe("passivesOf's THIRD SOURCE CLASS — an attached ENERGY", () => {
         "evolveEarlyExempt",
         "evolveAsNamed",
         "hpBonus",
+        "ignoresResistanceOnAttack",
         "koPrizeReductions",
         "preventDamageAndEffectsFromBanners",
         "preventDamageAndEffectsFromSpecialEnergy",

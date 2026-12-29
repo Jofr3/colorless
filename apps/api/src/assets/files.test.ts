@@ -6,6 +6,8 @@ import {
   cardOriginUrl,
   contentTypeFor,
   isAssetOriginUrl,
+  LOCAL_SET_ASSET_ORIGIN,
+  originImageType,
   isCardAssetFile,
   sniffImageType,
 } from "./files";
@@ -51,6 +53,13 @@ describe("origin URLs (§4.4)", () => {
       "https://assets.tcgdex.net/en/sv/sv01/081/high.webp",
     );
   });
+
+  it("a local set's cards name Limitless's large PNG", () => {
+    const url = cardOriginUrl(`${LOCAL_SET_ASSET_ORIGIN}M7/M7_1_R_JP`, "high.webp");
+    expect(url).toBe(`${LOCAL_SET_ASSET_ORIGIN}M7/M7_1_R_JP_LG.png`);
+    expect(originImageType(url, "image/webp")).toBe("image/png");
+    expect(originImageType(`${ASSET_ORIGIN}en/x/high.webp`, "image/webp")).toBe("image/webp");
+  });
 });
 
 describe("contentTypeFor", () => {
@@ -62,14 +71,18 @@ describe("contentTypeFor", () => {
 });
 
 describe("isAssetOriginUrl", () => {
-  it("accepts only https URLs on the asset origin's host", () => {
+  it("accepts only https URLs on tcgdex's host or in Limitless's card folder", () => {
     expect(isAssetOriginUrl(`${ASSET_ORIGIN}en/sv/sv01/081/high.webp`)).toBe(true);
+    expect(isAssetOriginUrl(`${LOCAL_SET_ASSET_ORIGIN}M7/M7_1_R_JP_LG.png`)).toBe(true);
     for (const url of [
       "http://assets.tcgdex.net/en/sv/sv01/081/high.webp",
       "https://evil.example/high.webp",
       "https://assets.tcgdex.net.evil.example/x.webp",
       "https://evil.example/https://assets.tcgdex.net/x.webp",
       "https://assets.tcgdex.net:8443/x.webp",
+      "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/other/x.png",
+      `${LOCAL_SET_ASSET_ORIGIN}../other/x.png`,
+      "https://other.nyc3.cdn.digitaloceanspaces.com/tpc/x.png",
       "data:image/webp;base64,AAAA",
       "/en/sv/sv01/081",
       "",

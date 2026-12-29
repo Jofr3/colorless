@@ -2,6 +2,7 @@
 // re-exported from ./index.ts: the Worker never runs an ingest.
 
 import { isTcgdexId } from "@colorless/schema";
+import { LOCAL_SET_IDS } from "./localSets";
 
 /** The series and loose sets an ingest fetches. */
 export interface IngestScope {
@@ -10,10 +11,13 @@ export interface IngestScope {
 }
 
 /**
- * The whole catalog: Scarlet & Violet, Mega Evolution, and the Pokémon GO set for its reprints. A
- * run with neither `--serie` nor `--sets` refreshes all of it. A new serie or loose set joins here.
+ * The whole catalog: Scarlet & Violet, Mega Evolution, the Pokémon GO set for its reprints, and the
+ * sets kept in ./localSets. A run with neither `--serie` nor `--sets` refreshes all of it. A new serie or loose set joins here.
  */
-export const CATALOG_SCOPE: IngestScope = { series: ["sv", "me"], sets: ["swsh10.5"] };
+export const CATALOG_SCOPE: IngestScope = {
+  series: ["sv", "me"],
+  sets: ["swsh10.5", ...LOCAL_SET_IDS],
+};
 
 /** The scope the `--serie` and `--sets` flags ask for, or a message saying why they are wrong. */
 export function ingestScope(flags: {

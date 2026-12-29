@@ -230,7 +230,8 @@ cards-database, under this licence:
 ${parts.tcgdex.trim()}
 
 Card images come from TCGdex's image server (assets.tcgdex.net), served through
-Colorless's API as a cached mirror. The card scans the screen wipe shows
+Colorless's API as a cached mirror; those of sets TCGdex does not carry yet come
+from Limitless TCG (https://limitlesstcg.com) the same way. The card scans the screen wipe shows
 (love/transition_cards/) are unmodified TCGdex downloads. Card artwork and card
 text are the work of their respective rights holders (Nintendo, Creatures Inc.,
 GAME FREAK inc., The Pokémon Company and the card illustrators); they are not

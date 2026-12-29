@@ -23,6 +23,7 @@ import {
   otherSeat,
   presentStatuses,
   relativeSeat,
+  takenPrizes,
   withActive,
   withSide,
 } from "../types";
@@ -380,10 +381,15 @@ export function boostSideAttacksThisTurn(
   events: GameEvent[],
 ): GameState {
   const attacker = op.attacker === undefined ? {} : { attacker: op.attacker };
+  // Korrina's Determination: per Prize card the opponent has taken, counted when it is played.
+  const amount =
+    op.perOpponentPrizeTaken === true
+      ? op.amount * takenPrizes(state, otherSeat(ctx.seat))
+      : op.amount;
   events.push({
     type: "SIDE_ATTACKS_BOOSTED",
     seat: ctx.seat,
-    amount: op.amount,
+    amount,
     target: op.target,
     ...attacker,
   });
@@ -393,7 +399,7 @@ export function boostSideAttacksThisTurn(
       ...state.allowances,
       sideAttackBonuses: [
         ...state.allowances.sideAttackBonuses,
-        { amount: op.amount, target: op.target, ...attacker },
+        { amount, target: op.target, ...attacker },
       ],
     },
   };

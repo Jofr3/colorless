@@ -307,6 +307,21 @@ export function switchWithDiscard(
   return withSide(state, seat, placed);
 }
 
+/** The own bodies a `returnBenched` with `includeActive` offers, Active first. */
+export function returnOwnTargets(
+  state: GameState,
+  seat: Seat,
+  op: OpOf<"returnBenched">,
+): PokemonRef[] {
+  const { filter } = op;
+  const refs = ownInPlayRefs(state, seat);
+  if (filter === undefined) return refs;
+  return refs.filter((ref) => {
+    const body = refPokemon(state, ref);
+    return body !== undefined && body !== null && matchesFilter(inPlayCardOf(state, body), filter);
+  });
+}
+
 /**
  * Take a benched `ref` (either board) with all attached cards into its owner's `dest`. The owner is
  * `ref.seat`, not `ctx.seat`. The Bench compacts. The deck arm shuffles the owner's deck and emits

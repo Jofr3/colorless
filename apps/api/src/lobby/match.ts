@@ -359,6 +359,7 @@ export const MATCH_ACTION_DISPOSITION = {
   attachTool: "supported",
   playTrainer: "supported",
   useAbility: "supported",
+  useHandAbility: "supported",
   useStadiumAbility: "supported",
   rareCandy: "supported",
   concede: "supported",

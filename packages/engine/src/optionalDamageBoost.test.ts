@@ -654,6 +654,7 @@ describe("D316 §7 — THE WIDENING, DRIVEN AT ITS PREMISE RATHER THAN ASSERTED"
       "me01-120",
       "me01-170",
       "me01-185",
+      "M7-034",
     ]);
     const parked = must(
       applyAction(board({ attacker: POLIWRATH, energy: WATER, count: 2 }), UPPERCUT),

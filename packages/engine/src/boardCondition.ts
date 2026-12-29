@@ -479,6 +479,12 @@ export function conditionHolds(state: GameState, seat: Seat, cond: BoardConditio
         (p) => p !== null && usedAttackOnYourLastTurn(state, p, cond.attack),
       );
     }
+    case "yourPokemonWithAttackInPlayAtLeast":
+      return (
+        inPlayOf(state.players[seat]).filter((body) =>
+          matchesFilter(topCardOf(state, body), { kind: "attackNamePokemon", attack: cond.attack }),
+        ).length >= cond.count
+      );
     case "yourBenchAtLeast":
       // Victini "V-Force": "4 or fewer Benched Pokémon" under a cancel is stored as a floor of 5
       // with `>=`. Bench only; `bench` is dense.
@@ -1065,6 +1071,8 @@ export function conditionNote(cond: BoardCondition): string {
       // The subject is "1 of your Pokémon", not "your Active Pokémon", since a benched body may be
       // the one that bars the attack.
       return `1 of your Pokémon used ${cond.attack} during your last turn`;
+    case "yourPokemonWithAttackInPlayAtLeast":
+      return `you have ${String(cond.count)} or more Pokémon in play that have the ${cond.attack} attack`;
     case "yourBenchAtLeast":
       // The POSITIVE fact, in the printed noun — a note is read off the board by a
       // person, so it says what the player must HAVE and never repeats the

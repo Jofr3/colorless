@@ -1,0 +1,3697 @@
+{
+  "set": {
+    "id": "M7",
+    "name": "Aura Seeker",
+    "cardCount": {
+      "official": 78,
+      "total": 78
+    },
+    "serie": {
+      "id": "me",
+      "name": "Mega Evolution"
+    },
+    "releaseDate": "2026-11-27",
+    "legal": {
+      "standard": true,
+      "expanded": true
+    },
+    "cards": [
+      {
+        "id": "M7-001",
+        "localId": "001",
+        "name": "Bellsprout"
+      },
+      {
+        "id": "M7-002",
+        "localId": "002",
+        "name": "Weepinbell"
+      },
+      {
+        "id": "M7-003",
+        "localId": "003",
+        "name": "Victreebel"
+      },
+      {
+        "id": "M7-004",
+        "localId": "004",
+        "name": "Yanma"
+      },
+      {
+        "id": "M7-005",
+        "localId": "005",
+        "name": "Yanmega"
+      },
+      {
+        "id": "M7-006",
+        "localId": "006",
+        "name": "Treecko"
+      },
+      {
+        "id": "M7-007",
+        "localId": "007",
+        "name": "Grovyle"
+      },
+      {
+        "id": "M7-008",
+        "localId": "008",
+        "name": "Sceptile ex"
+      },
+      {
+        "id": "M7-009",
+        "localId": "009",
+        "name": "Karrablast"
+      },
+      {
+        "id": "M7-010",
+        "localId": "010",
+        "name": "Shelmet"
+      },
+      {
+        "id": "M7-011",
+        "localId": "011",
+        "name": "Accelgor"
+      },
+      {
+        "id": "M7-012",
+        "localId": "012",
+        "name": "Vulpix"
+      },
+      {
+        "id": "M7-013",
+        "localId": "013",
+        "name": "Ninetales"
+      },
+      {
+        "id": "M7-014",
+        "localId": "014",
+        "name": "Squirtle"
+      },
+      {
+        "id": "M7-015",
+        "localId": "015",
+        "name": "Wartortle"
+      },
+      {
+        "id": "M7-016",
+        "localId": "016",
+        "name": "Blastoise"
+      },
+      {
+        "id": "M7-017",
+        "localId": "017",
+        "name": "Wooper"
+      },
+      {
+        "id": "M7-018",
+        "localId": "018",
+        "name": "Quagsire"
+      },
+      {
+        "id": "M7-019",
+        "localId": "019",
+        "name": "Buizel"
+      },
+      {
+        "id": "M7-020",
+        "localId": "020",
+        "name": "Floatzel ex"
+      },
+      {
+        "id": "M7-021",
+        "localId": "021",
+        "name": "Cryogonal"
+      },
+      {
+        "id": "M7-022",
+        "localId": "022",
+        "name": "Oricorio"
+      },
+      {
+        "id": "M7-023",
+        "localId": "023",
+        "name": "Pawmi"
+      },
+      {
+        "id": "M7-024",
+        "localId": "024",
+        "name": "Pawmo"
+      },
+      {
+        "id": "M7-025",
+        "localId": "025",
+        "name": "Pawmot"
+      },
+      {
+        "id": "M7-026",
+        "localId": "026",
+        "name": "Natu"
+      },
+      {
+        "id": "M7-027",
+        "localId": "027",
+        "name": "Xatu"
+      },
+      {
+        "id": "M7-028",
+        "localId": "028",
+        "name": "Meditite"
+      },
+      {
+        "id": "M7-029",
+        "localId": "029",
+        "name": "Medicham"
+      },
+      {
+        "id": "M7-030",
+        "localId": "030",
+        "name": "Mega Absol Z ex"
+      },
+      {
+        "id": "M7-031",
+        "localId": "031",
+        "name": "Sigilyph ex"
+      },
+      {
+        "id": "M7-032",
+        "localId": "032",
+        "name": "Meloetta"
+      },
+      {
+        "id": "M7-033",
+        "localId": "033",
+        "name": "Oranguru"
+      },
+      {
+        "id": "M7-034",
+        "localId": "034",
+        "name": "Hatenna"
+      },
+      {
+        "id": "M7-035",
+        "localId": "035",
+        "name": "Hattrem"
+      },
+      {
+        "id": "M7-036",
+        "localId": "036",
+        "name": "Hatterene"
+      },
+      {
+        "id": "M7-037",
+        "localId": "037",
+        "name": "Machop"
+      },
+      {
+        "id": "M7-038",
+        "localId": "038",
+        "name": "Machoke"
+      },
+      {
+        "id": "M7-039",
+        "localId": "039",
+        "name": "Machamp"
+      },
+      {
+        "id": "M7-040",
+        "localId": "040",
+        "name": "Hitmontop"
+      },
+      {
+        "id": "M7-041",
+        "localId": "041",
+        "name": "Trapinch"
+      },
+      {
+        "id": "M7-042",
+        "localId": "042",
+        "name": "Barboach"
+      },
+      {
+        "id": "M7-043",
+        "localId": "043",
+        "name": "Whiscash"
+      },
+      {
+        "id": "M7-044",
+        "localId": "044",
+        "name": "Riolu"
+      },
+      {
+        "id": "M7-045",
+        "localId": "045",
+        "name": "Throh"
+      },
+      {
+        "id": "M7-046",
+        "localId": "046",
+        "name": "Hawlucha"
+      },
+      {
+        "id": "M7-047",
+        "localId": "047",
+        "name": "Falinks"
+      },
+      {
+        "id": "M7-048",
+        "localId": "048",
+        "name": "Kubfu"
+      },
+      {
+        "id": "M7-049",
+        "localId": "049",
+        "name": "Single Strike Urshifu"
+      },
+      {
+        "id": "M7-050",
+        "localId": "050",
+        "name": "Rapid Strike Urshifu"
+      },
+      {
+        "id": "M7-051",
+        "localId": "051",
+        "name": "Inkay"
+      },
+      {
+        "id": "M7-052",
+        "localId": "052",
+        "name": "Malamar"
+      },
+      {
+        "id": "M7-053",
+        "localId": "053",
+        "name": "Glimmet"
+      },
+      {
+        "id": "M7-054",
+        "localId": "054",
+        "name": "Mega Glimmora ex"
+      },
+      {
+        "id": "M7-055",
+        "localId": "055",
+        "name": "Ting-Lu"
+      },
+      {
+        "id": "M7-056",
+        "localId": "056",
+        "name": "Mawile"
+      },
+      {
+        "id": "M7-057",
+        "localId": "057",
+        "name": "Mega Lucario Z ex"
+      },
+      {
+        "id": "M7-058",
+        "localId": "058",
+        "name": "Escavalier"
+      },
+      {
+        "id": "M7-059",
+        "localId": "059",
+        "name": "Togedemaru ex"
+      },
+      {
+        "id": "M7-060",
+        "localId": "060",
+        "name": "Varoom"
+      },
+      {
+        "id": "M7-061",
+        "localId": "061",
+        "name": "Revavroom"
+      },
+      {
+        "id": "M7-062",
+        "localId": "062",
+        "name": "Orthworm"
+      },
+      {
+        "id": "M7-063",
+        "localId": "063",
+        "name": "Vibrava"
+      },
+      {
+        "id": "M7-064",
+        "localId": "064",
+        "name": "Flygon"
+      },
+      {
+        "id": "M7-065",
+        "localId": "065",
+        "name": "Gible"
+      },
+      {
+        "id": "M7-066",
+        "localId": "066",
+        "name": "Gabite"
+      },
+      {
+        "id": "M7-067",
+        "localId": "067",
+        "name": "Mega Garchomp Z ex"
+      },
+      {
+        "id": "M7-068",
+        "localId": "068",
+        "name": "Drampa"
+      },
+      {
+        "id": "M7-069",
+        "localId": "069",
+        "name": "Meowth"
+      },
+      {
+        "id": "M7-070",
+        "localId": "070",
+        "name": "Persian"
+      },
+      {
+        "id": "M7-071",
+        "localId": "071",
+        "name": "Kecleon"
+      },
+      {
+        "id": "M7-072",
+        "localId": "072",
+        "name": "Munchlax"
+      },
+      {
+        "id": "M7-073",
+        "localId": "073",
+        "name": "Regigigas"
+      },
+      {
+        "id": "M7-074",
+        "localId": "074",
+        "name": "Bonding Sash"
+      },
+      {
+        "id": "M7-075",
+        "localId": "075",
+        "name": "Korrina's Determination"
+      },
+      {
+        "id": "M7-076",
+        "localId": "076",
+        "name": "Crasher Wake's Passion"
+      },
+      {
+        "id": "M7-077",
+        "localId": "077",
+        "name": "Reporter"
+      },
+      {
+        "id": "M7-078",
+        "localId": "078",
+        "name": "Fighting Arena"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "M7-001",
+      "localId": "001",
+      "name": "Bellsprout",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_1_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 60,
+      "types": ["Grass"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Grass"],
+          "name": "Find a Friend",
+          "effect": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-002",
+      "localId": "002",
+      "name": "Weepinbell",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_2_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Grass"],
+      "stage": "Stage1",
+      "evolveFrom": "Bellsprout",
+      "attacks": [
+        {
+          "cost": ["Grass", "Grass"],
+          "name": "Razor Leaf",
+          "damage": 60
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-003",
+      "localId": "003",
+      "name": "Victreebel",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_3_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 150,
+      "types": ["Grass"],
+      "stage": "Stage2",
+      "evolveFrom": "Weepinbell",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Acid Trap",
+          "effect": "Once during your turn, if you have a Stadium in play, you may use this Ability. Your opponent's Active Pokémon is now Burned and Poisoned."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Grass", "Grass", "Colorless"],
+          "name": "Leaf Drain",
+          "effect": "Heal 30 damage from this Pokémon.",
+          "damage": 120
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-004",
+      "localId": "004",
+      "name": "Yanma",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_4_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 60,
+      "types": ["Grass"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Grass"],
+          "name": "Ram",
+          "damage": 10
+        },
+        {
+          "cost": ["Grass", "Colorless", "Colorless"],
+          "name": "Gust",
+          "damage": 40
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 0
+    },
+    {
+      "id": "M7-005",
+      "localId": "005",
+      "name": "Yanmega",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_5_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 130,
+      "types": ["Grass"],
+      "stage": "Stage1",
+      "evolveFrom": "Yanma",
+      "attacks": [
+        {
+          "cost": ["Grass"],
+          "name": "Damage Beat",
+          "effect": "This attack does 20 damage for each damage counter on your opponent's Active Pokémon.",
+          "damage": "20×"
+        },
+        {
+          "cost": ["Grass", "Colorless", "Colorless", "Colorless"],
+          "name": "Bug Buzz",
+          "damage": 140
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 0
+    },
+    {
+      "id": "M7-006",
+      "localId": "006",
+      "name": "Treecko",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_6_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Grass"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Grass"],
+          "name": "Hide",
+          "effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+        },
+        {
+          "cost": ["Grass"],
+          "name": "Cut",
+          "damage": 10
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-007",
+      "localId": "007",
+      "name": "Grovyle",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_7_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Grass"],
+      "stage": "Stage1",
+      "evolveFrom": "Treecko",
+      "attacks": [
+        {
+          "cost": ["Grass"],
+          "name": "Solar Cutter",
+          "damage": 40
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-008",
+      "localId": "008",
+      "name": "Sceptile ex",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_8_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 310,
+      "types": ["Grass"],
+      "stage": "Stage2",
+      "evolveFrom": "Grovyle",
+      "suffix": "ex",
+      "attacks": [
+        {
+          "cost": ["Grass"],
+          "name": "Poison Claws",
+          "effect": "Your opponent's Active Pokémon is now Poisoned.",
+          "damage": 40
+        },
+        {
+          "cost": ["Grass", "Grass"],
+          "name": "Assassin Blade",
+          "effect": "This attack does 50 more damage for each Special Condition affecting your opponent's Active Pokémon.",
+          "damage": "160+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-009",
+      "localId": "009",
+      "name": "Karrablast",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_9_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Grass"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless", "Colorless"],
+          "name": "Gnaw",
+          "damage": 20
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-010",
+      "localId": "010",
+      "name": "Shelmet",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_10_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Grass"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless"],
+          "name": "Surprise Attack",
+          "effect": "Flip a coin. If tails, this attack does nothing.",
+          "damage": 30
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-011",
+      "localId": "011",
+      "name": "Accelgor",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_11_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 100,
+      "types": ["Grass"],
+      "stage": "Stage1",
+      "evolveFrom": "Shelmet",
+      "attacks": [
+        {
+          "cost": ["Colorless", "Colorless"],
+          "name": "Shinobi Slash",
+          "effect": "This attack does 50 damage for each of your opponent's Evolution Pokémon in play.",
+          "damage": "50×"
+        },
+        {
+          "cost": ["Grass", "Grass"],
+          "name": "Invade",
+          "damage": 70
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-012",
+      "localId": "012",
+      "name": "Vulpix",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_12_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Fire"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Fire"],
+          "name": "Continuous Steps",
+          "effect": "Flip a coin until you get tails. This attack does 20 damage for each heads.",
+          "damage": "20×"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Water",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-013",
+      "localId": "013",
+      "name": "Ninetales",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_13_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 110,
+      "types": ["Fire"],
+      "stage": "Stage1",
+      "evolveFrom": "Vulpix",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Illusion",
+          "effect": "If this Pokémon is Knocked Out while you have exactly 5 cards in your hand, your opponent can't take any Prize cards for it."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Fire"],
+          "name": "Searing Flame",
+          "effect": "Your opponent's Active Pokémon is now Burned.",
+          "damage": 40
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Water",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-014",
+      "localId": "014",
+      "name": "Squirtle",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_14_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 80,
+      "types": ["Water"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Water"],
+          "name": "Splatter",
+          "effect": "This attack does 10 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-015",
+      "localId": "015",
+      "name": "Wartortle",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_15_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 110,
+      "types": ["Water"],
+      "stage": "Stage1",
+      "evolveFrom": "Squirtle",
+      "attacks": [
+        {
+          "cost": ["Water", "Water"],
+          "name": "Bubble Beam",
+          "effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+          "damage": 50
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-016",
+      "localId": "016",
+      "name": "Blastoise",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_16_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 170,
+      "types": ["Water"],
+      "stage": "Stage2",
+      "evolveFrom": "Wartortle",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Gushing Pump",
+          "effect": "Attacks used by your {W} Pokémon do 30 more damage to your opponent's Benched Pokémon. The effect of Gushing Pump doesn't stack."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Water", "Water", "Water"],
+          "name": "Heavy Splash",
+          "damage": 140
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-017",
+      "localId": "017",
+      "name": "Wooper",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_17_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Water"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Water"],
+          "name": "Headbutt",
+          "damage": 20
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-018",
+      "localId": "018",
+      "name": "Quagsire",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_18_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 130,
+      "types": ["Water"],
+      "stage": "Stage1",
+      "evolveFrom": "Wooper",
+      "attacks": [
+        {
+          "cost": ["Water"],
+          "name": "Hot-Blooded Head",
+          "effect": "You may reveal a Crasher Wake's Passion card from your hand. If you do, this attack does 120 more damage.",
+          "damage": "20+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-019",
+      "localId": "019",
+      "name": "Buizel",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_19_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Water"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless"],
+          "name": "Lead",
+          "effect": "Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck."
+        },
+        {
+          "cost": ["Water"],
+          "name": "Bite",
+          "damage": 10
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-020",
+      "localId": "020",
+      "name": "Floatzel ex",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_20_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 260,
+      "types": ["Water"],
+      "stage": "Stage1",
+      "evolveFrom": "Buizel",
+      "suffix": "ex",
+      "attacks": [
+        {
+          "cost": ["Water", "Colorless"],
+          "name": "Hustle Screw",
+          "effect": "You may reveal any number of Crasher Wake's Passion cards from your hand. This attack does 100 more damage for each card you revealed in this way. Then, shuffle the revealed cards into your deck.",
+          "damage": "40+"
+        },
+        {
+          "cost": ["Water", "Colorless", "Colorless"],
+          "name": "Waterfall",
+          "damage": 150
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Lightning",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-021",
+      "localId": "021",
+      "name": "Cryogonal",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_21_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Water"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Water", "Water"],
+          "name": "Hail",
+          "effect": "This attack does 20 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Metal",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-022",
+      "localId": "022",
+      "name": "Oricorio",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_22_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Lightning"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless"],
+          "name": "Welcome Dance",
+          "effect": "Your opponent reveals their hand. Put up to 3 Basic Pokémon you find there onto your opponent's Bench."
+        },
+        {
+          "cost": ["Lightning"],
+          "name": "Static Shock",
+          "damage": 30
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-023",
+      "localId": "023",
+      "name": "Pawmi",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_23_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 50,
+      "types": ["Lightning"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Lightning", "Lightning"],
+          "name": "Rapid Draw",
+          "effect": "Draw a card.",
+          "damage": 30
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-024",
+      "localId": "024",
+      "name": "Pawmo",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_24_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Lightning"],
+      "stage": "Stage1",
+      "evolveFrom": "Pawmi",
+      "attacks": [
+        {
+          "cost": ["Lightning", "Lightning"],
+          "name": "Assault Bolt",
+          "effect": "If your opponent's Active Pokémon has a Pokémon Tool attached, this attack does 80 more damage.",
+          "damage": "50+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-025",
+      "localId": "025",
+      "name": "Pawmot",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_25_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 130,
+      "types": ["Lightning"],
+      "stage": "Stage2",
+      "evolveFrom": "Pawmo",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Dual Blow",
+          "effect": "This Pokémon may use attacks twice each turn. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Lightning", "Lightning"],
+          "name": "Mach Bolt",
+          "damage": 100
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-026",
+      "localId": "026",
+      "name": "Natu",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_26_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 50,
+      "types": ["Psychic"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Psychic"],
+          "name": "Intimidating Stare",
+          "effect": "During your opponent's next turn, attacks used by the Defending Pokémon do 30 less damage (before applying Weakness and Resistance)."
+        },
+        {
+          "cost": ["Psychic"],
+          "name": "Flap",
+          "damage": 10
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-027",
+      "localId": "027",
+      "name": "Xatu",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_27_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 100,
+      "types": ["Psychic"],
+      "stage": "Stage1",
+      "evolveFrom": "Natu",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Energy Leap",
+          "effect": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may use this Ability. Your opponent reveals their hand. Attach an Energy card you find there to 1 of your opponent's Pokémon."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Psychic", "Colorless"],
+          "name": "Psychic",
+          "effect": "This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon.",
+          "damage": "20+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-028",
+      "localId": "028",
+      "name": "Meditite",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_28_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Psychic"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Psychic"],
+          "name": "Chop",
+          "damage": 20
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-029",
+      "localId": "029",
+      "name": "Medicham",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_29_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 120,
+      "types": ["Psychic"],
+      "stage": "Stage1",
+      "evolveFrom": "Meditite",
+      "attacks": [
+        {
+          "cost": ["Psychic"],
+          "name": "Pure Power",
+          "effect": "Put 3 damage counters on your opponent's Pokémon in any way you like."
+        },
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Gutsy Fight",
+          "effect": "This Pokémon also does 20 damage to itself.",
+          "damage": 140
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-030",
+      "localId": "030",
+      "name": "Mega Absol Z ex",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_30_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 270,
+      "types": ["Psychic"],
+      "stage": "Basic",
+      "suffix": "ex",
+      "attacks": [
+        {
+          "cost": ["Psychic", "Psychic", "Colorless"],
+          "name": "Bloody Fear",
+          "effect": "During your opponent's next turn, they can't play any Special Energy or Stadium cards from their hand.",
+          "damage": 160
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-031",
+      "localId": "031",
+      "name": "Sigilyph ex",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_31_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 210,
+      "types": ["Psychic"],
+      "stage": "Basic",
+      "suffix": "ex",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Mega Protector",
+          "effect": "Prevent all damage done to this Pokémon by attacks from your opponent's Mega Evolution Pokémon ex."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Power Cyclone",
+          "effect": "Move an Energy from this Pokémon to 1 of your Benched Pokémon.",
+          "damage": 140
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-032",
+      "localId": "032",
+      "name": "Meloetta",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_32_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Psychic"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless"],
+          "name": "Welcome Song",
+          "effect": "Search your deck for up to 3 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+        },
+        {
+          "cost": ["Psychic", "Colorless"],
+          "name": "Perplex",
+          "effect": "Your opponent's Active Pokémon is now Confused.",
+          "damage": 30
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-033",
+      "localId": "033",
+      "name": "Oranguru",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_33_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 120,
+      "types": ["Psychic"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Psychic"],
+          "name": "Whap Down",
+          "damage": 20
+        },
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Sage's Command",
+          "effect": "This attack does 60 damage for each of your Benched Mega Evolution Pokémon ex.",
+          "damage": "60×"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 2
+    },
+    {
+      "id": "M7-034",
+      "localId": "034",
+      "name": "Hatenna",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_34_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 60,
+      "types": ["Psychic"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Psychic"],
+          "name": "Future Sight",
+          "effect": "Look at the top 3 cards of either player's deck and put them back in any order."
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-035",
+      "localId": "035",
+      "name": "Hattrem",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_35_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Psychic"],
+      "stage": "Stage1",
+      "evolveFrom": "Hatenna",
+      "attacks": [
+        {
+          "cost": ["Psychic"],
+          "name": "Slap Slap",
+          "effect": "Flip 2 coins. This attack does 30 damage for each heads.",
+          "damage": "30×"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 2
+    },
+    {
+      "id": "M7-036",
+      "localId": "036",
+      "name": "Hatterene",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_36_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 150,
+      "types": ["Psychic"],
+      "stage": "Stage2",
+      "evolveFrom": "Hattrem",
+      "attacks": [
+        {
+          "cost": ["Psychic"],
+          "name": "Psybeam",
+          "effect": "Your opponent's Active Pokémon is now Confused.",
+          "damage": 40
+        },
+        {
+          "cost": ["Psychic", "Psychic"],
+          "name": "Magic Tentacle",
+          "effect": "Discard the top card of each player's deck. This attack does 100 more damage for each Trainer card discarded in this way.",
+          "damage": "100+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Darkness",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Fighting",
+          "value": "-30"
+        }
+      ],
+      "retreat": 2
+    },
+    {
+      "id": "M7-037",
+      "localId": "037",
+      "name": "Machop",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_37_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 80,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Fighting"],
+          "name": "Light Punch",
+          "damage": 10
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-038",
+      "localId": "038",
+      "name": "Machoke",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_38_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 110,
+      "types": ["Fighting"],
+      "stage": "Stage1",
+      "evolveFrom": "Machop",
+      "attacks": [
+        {
+          "cost": ["Fighting"],
+          "name": "Knuckle Punch",
+          "damage": 30
+        },
+        {
+          "cost": ["Fighting", "Colorless", "Colorless"],
+          "name": "Hammer In",
+          "damage": 80
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-039",
+      "localId": "039",
+      "name": "Machamp",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_39_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 180,
+      "types": ["Fighting"],
+      "stage": "Stage2",
+      "evolveFrom": "Machoke",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Forged Arms",
+          "effect": "Damage from attacks used by this Pokémon isn't affected by Resistance or by any effects on your opponent's Active Pokémon."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Fighting", "Colorless", "Colorless", "Colorless"],
+          "name": "Gutsy Fight",
+          "effect": "This Pokémon also does 20 damage to itself.",
+          "damage": 250
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-040",
+      "localId": "040",
+      "name": "Hitmontop",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_40_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 100,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Fighting"],
+          "name": "Furious Kicks",
+          "effect": "Flip 3 coins. This attack does 10 damage for each heads.",
+          "damage": "10×"
+        },
+        {
+          "cost": ["Colorless", "Colorless"],
+          "name": "Gutsy Fight",
+          "effect": "This Pokémon also does 20 damage to itself.",
+          "damage": 60
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-041",
+      "localId": "041",
+      "name": "Trapinch",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_41_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Fighting", "Colorless"],
+          "name": "Mountain Munch",
+          "effect": "Discard the top card of your opponent's deck.",
+          "damage": 20
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Grass",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-042",
+      "localId": "042",
+      "name": "Barboach",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_42_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 60,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Fighting"],
+          "name": "Flop",
+          "damage": 20
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Grass",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-043",
+      "localId": "043",
+      "name": "Whiscash",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_43_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 130,
+      "types": ["Fighting"],
+      "stage": "Stage1",
+      "evolveFrom": "Barboach",
+      "attacks": [
+        {
+          "cost": ["Fighting", "Colorless"],
+          "name": "Big Sway",
+          "effect": "Discard a Stadium in play. If you can't, this attack does nothing.",
+          "damage": 180
+        },
+        {
+          "cost": ["Fighting", "Colorless", "Colorless"],
+          "name": "Mud Shot",
+          "damage": 100
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Grass",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-044",
+      "localId": "044",
+      "name": "Riolu",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_44_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 80,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless", "Colorless"],
+          "name": "Rear Kick",
+          "damage": 30
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-045",
+      "localId": "045",
+      "name": "Throh",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_45_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 130,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Fighting"],
+          "name": "Circle Throw",
+          "effect": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+          "damage": 20
+        },
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Gutsy Fight",
+          "effect": "This Pokémon also does 20 damage to itself.",
+          "damage": 110
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-046",
+      "localId": "046",
+      "name": "Hawlucha",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_46_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 80,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Overflowing Cheers",
+          "effect": "Gutsy Fight attacks used by your Pokémon cost {C} less."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Fighting", "Colorless"],
+          "name": "Corkscrew Punch",
+          "damage": 40
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-047",
+      "localId": "047",
+      "name": "Falinks",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_47_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Unity Squad",
+          "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. For each of your Benched Pokémon that has \"Falinks\" in its name, search your deck for a Basic {F} Energy card and attach it to that Pokémon. Then, shuffle your deck."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Fighting", "Fighting", "Fighting"],
+          "name": "Strong Attack",
+          "effect": "Discard an Energy from this Pokémon.",
+          "damage": 120
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-048",
+      "localId": "048",
+      "name": "Kubfu",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_48_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 80,
+      "types": ["Fighting"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Fighting", "Colorless"],
+          "name": "Jab",
+          "damage": 50
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-049",
+      "localId": "049",
+      "name": "Single Strike Urshifu",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_49_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 140,
+      "types": ["Fighting"],
+      "stage": "Stage1",
+      "evolveFrom": "Kubfu",
+      "attacks": [
+        {
+          "cost": ["Fighting", "Fighting", "Colorless"],
+          "name": "Darkness Brothers",
+          "effect": "You may discard 1 {D} Energy from this Pokémon. If you do, this attack does 140 more damage.",
+          "damage": "120+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-050",
+      "localId": "050",
+      "name": "Rapid Strike Urshifu",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_50_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 140,
+      "types": ["Fighting"],
+      "stage": "Stage1",
+      "evolveFrom": "Kubfu",
+      "attacks": [
+        {
+          "cost": ["Fighting", "Fighting", "Colorless"],
+          "name": "Surging Strikes",
+          "effect": "You may discard 1 {W} Energy from this Pokémon. If you do, this attack also does 40 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+          "damage": 120
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Psychic",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-051",
+      "localId": "051",
+      "name": "Inkay",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_51_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 60,
+      "types": ["Darkness"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless"],
+          "name": "Peck",
+          "damage": 10
+        },
+        {
+          "cost": ["Colorless", "Colorless"],
+          "name": "Tackle",
+          "damage": 20
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Grass",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-052",
+      "localId": "052",
+      "name": "Malamar",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_52_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 110,
+      "types": ["Darkness"],
+      "stage": "Stage1",
+      "evolveFrom": "Inkay",
+      "attacks": [
+        {
+          "cost": ["Colorless"],
+          "name": "Skill Control",
+          "effect": "Choose 1 of your opponent's Active Mega Evolution Pokémon ex's attacks and use it as this attack."
+        },
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Gentle Slap",
+          "damage": 80
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Grass",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-053",
+      "localId": "053",
+      "name": "Glimmet",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_53_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Darkness"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Darkness"],
+          "name": "Poison Spray",
+          "effect": "Your opponent's Active Pokémon is now Poisoned.",
+          "damage": 10
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-054",
+      "localId": "054",
+      "name": "Mega Glimmora ex",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_54_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 320,
+      "types": ["Darkness"],
+      "stage": "Stage1",
+      "evolveFrom": "Glimmet",
+      "suffix": "ex",
+      "attacks": [
+        {
+          "cost": ["Darkness", "Darkness"],
+          "name": "Toxic Gem",
+          "effect": "Choose 2 of your opponent's Pokémon. Put damage counters on each of them until its remaining HP is 60."
+        },
+        {
+          "cost": ["Darkness", "Darkness", "Colorless"],
+          "name": "Powerful Spin",
+          "effect": "During your next turn, this Pokémon can't use attacks.",
+          "damage": 250
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 3
+    },
+    {
+      "id": "M7-055",
+      "localId": "055",
+      "name": "Ting-Lu",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_55_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 140,
+      "types": ["Darkness"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Darkness", "Darkness", "Colorless"],
+          "name": "Wrack Down",
+          "damage": 80
+        },
+        {
+          "cost": ["Darkness", "Darkness", "Darkness", "Colorless"],
+          "name": "Heavy Slam",
+          "effect": "This attack does 50 less damage for each {C} in your opponent's Active Pokémon's Retreat Cost.",
+          "damage": "250-"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Grass",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 4
+    },
+    {
+      "id": "M7-056",
+      "localId": "056",
+      "name": "Mawile",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_56_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Metal"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Metal", "Metal", "Metal"],
+          "name": "Big Jaw",
+          "effect": "This attack does 30 damage for each card in your opponent's hand.",
+          "damage": "30×"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Grass",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-057",
+      "localId": "057",
+      "name": "Mega Lucario Z ex",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_57_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 330,
+      "types": ["Metal"],
+      "stage": "Stage1",
+      "evolveFrom": "Riolu",
+      "suffix": "ex",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Wave Seeker",
+          "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Metal", "Metal"],
+          "name": "Dancing Fist",
+          "effect": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 120 more damage.",
+          "damage": "120+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Grass",
+          "value": "-30"
+        }
+      ],
+      "retreat": 2
+    },
+    {
+      "id": "M7-058",
+      "localId": "058",
+      "name": "Escavalier",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_58_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 120,
+      "types": ["Metal"],
+      "stage": "Stage1",
+      "evolveFrom": "Karrablast",
+      "attacks": [
+        {
+          "cost": ["Colorless", "Colorless"],
+          "name": "Cavalry Thrust",
+          "effect": "This attack does 50 damage for each of your opponent's Basic Pokémon in play.",
+          "damage": "50×"
+        },
+        {
+          "cost": ["Metal", "Metal", "Colorless"],
+          "name": "Iron Lance",
+          "damage": 120
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Grass",
+          "value": "-30"
+        }
+      ],
+      "retreat": 2
+    },
+    {
+      "id": "M7-059",
+      "localId": "059",
+      "name": "Togedemaru ex",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_59_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 170,
+      "types": ["Metal"],
+      "stage": "Basic",
+      "suffix": "ex",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Double Type",
+          "effect": "As long as this Pokémon is in play, it is {L} and {M} type."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Metal", "Metal", "Colorless"],
+          "name": "Full Power Needle",
+          "effect": "During your next turn, this Pokémon's Full Power Needle attack's base damage is 60.",
+          "damage": 180
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Grass",
+          "value": "-30"
+        }
+      ],
+      "retreat": 1
+    },
+    {
+      "id": "M7-060",
+      "localId": "060",
+      "name": "Varoom",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_60_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 80,
+      "types": ["Metal"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Metal"],
+          "name": "Stampede",
+          "damage": 20
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Grass",
+          "value": "-30"
+        }
+      ],
+      "retreat": 2
+    },
+    {
+      "id": "M7-061",
+      "localId": "061",
+      "name": "Revavroom",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_61_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 140,
+      "types": ["Metal"],
+      "stage": "Stage1",
+      "evolveFrom": "Varoom",
+      "attacks": [
+        {
+          "cost": ["Metal"],
+          "name": "Suffocating Gas",
+          "damage": 30
+        },
+        {
+          "cost": ["Metal", "Metal", "Metal"],
+          "name": "Long Drive",
+          "effect": "Discard all Energy from this Pokémon. This attack also does 100 damage to 1 of your opponent's Benched Pokémon.",
+          "damage": 100
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Grass",
+          "value": "-30"
+        }
+      ],
+      "retreat": 2
+    },
+    {
+      "id": "M7-062",
+      "localId": "062",
+      "name": "Orthworm",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_62_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 150,
+      "types": ["Metal"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Metal"],
+          "name": "Dive and Resupply",
+          "effect": "Switch this Pokémon with 1 of your Benched Pokémon. If you do, attach a Basic {M} Energy card from your discard pile to this Pokémon."
+        },
+        {
+          "cost": ["Metal", "Metal", "Metal"],
+          "name": "Smashing Headbutt",
+          "effect": "Discard 2 Energy from this Pokémon.",
+          "damage": 130
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fire",
+          "value": "×2"
+        }
+      ],
+      "resistances": [
+        {
+          "type": "Grass",
+          "value": "-30"
+        }
+      ],
+      "retreat": 4
+    },
+    {
+      "id": "M7-063",
+      "localId": "063",
+      "name": "Vibrava",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_63_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 90,
+      "types": ["Dragon"],
+      "stage": "Stage1",
+      "evolveFrom": "Trapinch",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Quivering Feather",
+          "effect": "Once during your turn, if this Pokémon is in your hand, you may discard it. If you do, look at the top card of your deck and put it back."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Grass", "Fighting"],
+          "name": "Sand Spray",
+          "damage": 60
+        }
+      ],
+      "weaknesses": [],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-064",
+      "localId": "064",
+      "name": "Flygon",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_64_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 150,
+      "types": ["Dragon"],
+      "stage": "Stage2",
+      "evolveFrom": "Vibrava",
+      "attacks": [
+        {
+          "cost": ["Grass", "Fighting"],
+          "name": "Desert Wind",
+          "effect": "You may shuffle 2 Energy attached to your opponent's Active Pokémon into their deck.",
+          "damage": 90
+        },
+        {
+          "cost": ["Grass", "Fighting", "Colorless"],
+          "name": "Speed Dive",
+          "damage": 150
+        }
+      ],
+      "weaknesses": [],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-065",
+      "localId": "065",
+      "name": "Gible",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_65_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 70,
+      "types": ["Dragon"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Water", "Fighting"],
+          "name": "Dragon Pulse",
+          "effect": "Discard the top card of your deck.",
+          "damage": 40
+        }
+      ],
+      "weaknesses": [],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-066",
+      "localId": "066",
+      "name": "Gabite",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_66_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 100,
+      "types": ["Dragon"],
+      "stage": "Stage1",
+      "evolveFrom": "Gible",
+      "attacks": [
+        {
+          "cost": ["Water", "Fighting"],
+          "name": "Dragon Pulse",
+          "effect": "Discard the top 2 cards of your deck.",
+          "damage": 90
+        }
+      ],
+      "weaknesses": [],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-067",
+      "localId": "067",
+      "name": "Mega Garchomp Z ex",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_67_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 360,
+      "types": ["Dragon"],
+      "stage": "Stage2",
+      "evolveFrom": "Gabite",
+      "suffix": "ex",
+      "attacks": [
+        {
+          "cost": ["Water", "Fighting"],
+          "name": "Drago Avenger",
+          "effect": "This attack does 30 damage for each {N} Pokémon in your discard pile.",
+          "damage": "30×"
+        },
+        {
+          "cost": ["Water", "Fighting", "Colorless"],
+          "name": "Sonic Edge",
+          "effect": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon.",
+          "damage": 240
+        }
+      ],
+      "weaknesses": [],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-068",
+      "localId": "068",
+      "name": "Drampa",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_68_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 130,
+      "types": ["Dragon"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Fighting"],
+          "name": "Breath of Power",
+          "effect": "Search your deck for a Basic Energy card and attach it to 1 of your {N} Pokémon. Then, shuffle your deck.",
+          "damage": 30
+        },
+        {
+          "cost": ["Water", "Fighting", "Colorless"],
+          "name": "Boundless Power",
+          "effect": "During your next turn, this Pokémon can't use attacks.",
+          "damage": 150
+        }
+      ],
+      "weaknesses": [],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-069",
+      "localId": "069",
+      "name": "Meowth",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_69_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 80,
+      "types": ["Colorless"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless"],
+          "name": "Pay Day",
+          "effect": "Draw a card.",
+          "damage": 10
+        },
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Scratch",
+          "damage": 40
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 2
+    },
+    {
+      "id": "M7-070",
+      "localId": "070",
+      "name": "Persian",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_70_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 100,
+      "types": ["Colorless"],
+      "stage": "Stage1",
+      "evolveFrom": "Meowth",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Big Bonus",
+          "effect": "Once during your turn, if you have 2 or more Pokémon in play that have the Pay Day attack, you may use this Ability. Draw 2 cards."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Greedy Slash",
+          "effect": "This attack does 20 damage for each card in your hand.",
+          "damage": "20×"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-071",
+      "localId": "071",
+      "name": "Kecleon",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_71_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 80,
+      "types": ["Colorless"],
+      "stage": "Basic",
+      "abilities": [
+        {
+          "type": "Ability",
+          "name": "Synchronized Body",
+          "effect": "As long as this Pokémon is in play, it is every type of each of your Benched Pokémon in addition to its original type."
+        }
+      ],
+      "attacks": [
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Ambush",
+          "effect": "Flip a coin. If heads, this attack does 60 more damage.",
+          "damage": "60+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-072",
+      "localId": "072",
+      "name": "Munchlax",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_72_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 60,
+      "types": ["Colorless"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": [],
+          "name": "Heavy March",
+          "effect": "Search your deck for up to 3 Pokémon that have a Retreat Cost of 4, reveal them, and put them into your hand. Then, shuffle your deck."
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 1
+    },
+    {
+      "id": "M7-073",
+      "localId": "073",
+      "name": "Regigigas",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_73_R_JP",
+      "category": "Pokemon",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "hp": 160,
+      "types": ["Colorless"],
+      "stage": "Basic",
+      "attacks": [
+        {
+          "cost": ["Colorless", "Colorless", "Colorless"],
+          "name": "Iron Hammer of Destruction",
+          "effect": "You may discard up to 10 cards from the top of your deck. This attack does 10 more damage for each card you discarded in this way.",
+          "damage": "120+"
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "resistances": [],
+      "retreat": 4
+    },
+    {
+      "id": "M7-074",
+      "localId": "074",
+      "name": "Bonding Sash",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_74_R_JP",
+      "category": "Trainer",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "trainerType": "Tool",
+      "effect": "If the Mega Evolution Pokémon ex this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, search your deck for a card and put it into your hand. Then, shuffle your deck."
+    },
+    {
+      "id": "M7-075",
+      "localId": "075",
+      "name": "Korrina's Determination",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_75_R_JP",
+      "category": "Trainer",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "trainerType": "Supporter",
+      "effect": "During this turn, attacks used by your Mega Evolution Pokémon ex do 20 more damage to your opponent's Active Pokémon for each Prize card your opponent has taken (before applying Weakness and Resistance)."
+    },
+    {
+      "id": "M7-076",
+      "localId": "076",
+      "name": "Crasher Wake's Passion",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_76_R_JP",
+      "category": "Trainer",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "trainerType": "Supporter",
+      "effect": "Shuffle 1 of your {W} Pokémon in play and all attached cards into your deck."
+    },
+    {
+      "id": "M7-077",
+      "localId": "077",
+      "name": "Reporter",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_77_R_JP",
+      "category": "Trainer",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "trainerType": "Supporter",
+      "effect": "Draw 2 cards. Your opponent reveals their hand. Look at the top card of your opponent's deck."
+    },
+    {
+      "id": "M7-078",
+      "localId": "078",
+      "name": "Fighting Arena",
+      "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpc/M7/M7_78_R_JP",
+      "category": "Trainer",
+      "set": {
+        "id": "M7",
+        "name": "Aura Seeker",
+        "cardCount": {
+          "official": 78,
+          "total": 78
+        }
+      },
+      "legal": {
+        "standard": true,
+        "expanded": true
+      },
+      "regulationMark": "J",
+      "trainerType": "Stadium",
+      "effect": "Once during each player's turn, that player may heal 20 damage from each of their Pokémon that doesn't have a Rule Box."
+    }
+  ]
+}

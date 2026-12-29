@@ -89,6 +89,7 @@ fails when it is stale, so rerun the script after adding a decision.
 | 2026-11-25 | Crispin with one Energy found keeps it in the hand; an attach prompt's buttons beside the eye | decisions.md:1843 |
 | 2026-12-08 | Delta Reign is Standard: text from Limitless, the last me06 cards (ME06-B6) | decisions.md:1847 |
 | 2026-12-09 | Both halves of a Legendary Stadium on the table | decisions.md:1856 |
+| 2026-12-28 | Aura Seeker (M7), the Japanese set, from a file in the repo | decisions.md:1862 |
 
 ## Numbered decisions
 

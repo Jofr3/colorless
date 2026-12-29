@@ -373,6 +373,7 @@ describe("D578 Scovillain §6 — R-WT1: the Watchtower's {C} read stays PRINTED
     "sv05-118": ["Metal"],
     "me02.5-117": ["Fighting"],
     "me02.5-242": ["Fighting"],
+    "M7-059": ["Metal"],
   };
 
   it("every `typesInPlay` value, and every holder's printed types, exclude {C} — a retype can neither add nor remove {C}", () => {

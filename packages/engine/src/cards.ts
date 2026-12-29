@@ -290,6 +290,8 @@ export interface PreventedAttackerClass {
       compared, for `attackerMatchesStage`'s reason (continuous.ts): that is what
       makes "closed vocabulary" a compiler fact instead of a comment. */
   readonly stage?: "basic";
+  /** "Your opponent's **Mega Evolution** Pokémon ex" (Sigilyph ex). */
+  readonly megaEvolution?: true;
 }
 
 /**
@@ -306,7 +308,9 @@ export function preventsAttackerClass(
   if (suffix === null) return false;
   return classes.some(
     (cls) =>
-      cls.suffix === suffix && (cls.stage === undefined || matchesStage(attacker, cls.stage)),
+      cls.suffix === suffix &&
+      (cls.stage === undefined || matchesStage(attacker, cls.stage)) &&
+      (cls.megaEvolution !== true || isMegaEvolutionPokemonEx(attacker)),
   );
 }
 
@@ -437,6 +441,9 @@ export function matchesFilter(card: Card | undefined, filter: CardFilter): boole
       // attack"). Membership, not `attacks[0]`, because a card may print two attacks; exact
       // equality because the printed name asks for nothing else.
       return attacksOf(card).some((attack) => attack.name === filter.attack);
+    case "retreatCostPokemon":
+      // The printed Retreat Cost, so a discount in play does not matter.
+      return card.category === "Pokemon" && retreatCostOf(card) === filter.cost;
     case "pokemonNameContaining":
       // "Pokémon in play that has "Koffing" or "Weezing" in its name": unanchored, case-sensitive
       // containment, deliberately not `startsWith`, since the fragment can sit at a non-zero offset

@@ -193,6 +193,8 @@ export function candidateActions(state: GameState, seat: Seat): GameAction[] {
       for (const target of targets) out.push({ type: "attachEnergy", seat, uid, target });
     if (card.category === "Pokemon") {
       out.push({ type: "playBasicToBench", seat, uid });
+      if (programFor(card.id)?.discardFromHandAbility !== undefined)
+        out.push({ type: "useHandAbility", seat, uid });
       for (const target of targets) out.push({ type: "evolve", seat, uid, target });
     }
     if (card.category === "Trainer") {

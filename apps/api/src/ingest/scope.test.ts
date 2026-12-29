@@ -4,7 +4,7 @@ import { CATALOG_SCOPE, ingestScope } from "./scope";
 describe("ingestScope", () => {
   it("fetches the whole catalog when neither flag is given", () => {
     expect(ingestScope({})).toEqual({
-      scope: { series: ["sv", "me"], sets: ["swsh10.5"] },
+      scope: { series: ["sv", "me"], sets: ["swsh10.5", "M7"] },
     });
     expect(ingestScope({})).toEqual({ scope: CATALOG_SCOPE });
   });

@@ -38,7 +38,7 @@ export const ID_FORMS: readonly { name: string; re: RegExp }[] = [
     re: /\bP[0-9]-(?:[0-9]+|M[0-9])\b|\bP[0-9] (?:increment|milestone|task|[0-9][a-z])/,
   },
   { name: "program phase", re: /\bPhase [0-9]\b/ },
-  { name: "milestone", re: /\bM[1-9]\b/ },
+  { name: "milestone", re: /\bM[1-9]\b(?!\|)/ },
   { name: "milestone", re: /\b(?:milestone|increment) [0-9]+\b/i },
   { name: "date", re: /\b20[0-9]{2}-[01][0-9]-[0-3][0-9]\b/ },
 ];

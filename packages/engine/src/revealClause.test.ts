@@ -377,6 +377,11 @@ const REVEALING: readonly [id: string, printed: string][] = [
     "me06-090",
     "Adventure Lantern (Item) — 'a Basic {R} Energy card and a Basic {L} Energy card, reveal them'",
   ],
+  ["M7-057", "Mega Lucario Z ex 'Wave Seeker' (Ability) — 'a Supporter card, reveal it'"],
+  [
+    "M7-072",
+    "Munchlax 'Heavy March' (attack 0) — 'up to 3 Pokémon that have a Retreat Cost of 4, reveal them'",
+  ],
 ];
 
 const NOT_REVEALING: readonly [id: string, why: string][] = [
@@ -478,6 +483,10 @@ const NOT_REVEALING: readonly [id: string, why: string][] = [
     "me02-090",
     "Grimsley's Move (Supporter) — 'put a {D} Pokémon you find there onto your Bench', no reveal printed (a bench move)",
   ],
+  [
+    "M7-074",
+    "Bonding Sash — 'search your deck for a card and put it into your hand', no reveal printed",
+  ],
 ];
 
 describe("D225 — which registry rows carry the rider", () => {
@@ -487,7 +496,7 @@ describe("D225 — which registry rows carry the rider", () => {
       expect(ops, `${id} (${printed}) has no search op`).toHaveLength(1);
       expect(ops[0], `${id} (${printed}) lost its printed reveal`).toMatchObject({ reveal: true });
     }
-    expect(REVEALING).toHaveLength(65);
+    expect(REVEALING).toHaveLength(67);
   });
 
   it("D556 — Team Rocket's Great Ball's TAILS arm (the `otherwise` `searchOps` does not descend) reveals too", () => {
@@ -505,7 +514,7 @@ describe("D225 — which registry rows carry the rider", () => {
       expect(ops, `${id} (${why}) has no search op`).toHaveLength(1);
       expect(ops[0], `${id} (${why}) grew a reveal it does not print`).not.toHaveProperty("reveal");
     }
-    expect(NOT_REVEALING).toHaveLength(32);
+    expect(NOT_REVEALING).toHaveLength(33);
   });
 
   it("SWEEPS THE REGISTRY for search ops nobody classified — a DISCOVERED census", () => {
@@ -520,7 +529,7 @@ describe("D225 — which registry rows carry the rider", () => {
       if (!classified.has(program)) unclassified.add(id);
     }
     expect([...unclassified].sort(), "a deck search nobody decided the reveal for").toEqual([]);
-    expect(classified.size).toBe(97);
-    expect(swept.size).toBe(232);
+    expect(classified.size).toBe(100);
+    expect(swept.size).toBe(235);
   });
 });

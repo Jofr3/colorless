@@ -961,7 +961,11 @@ function formatInstalledEffectEvent(
     case "HAND_PLAY_BLOCKED":
       return row(event.seat, [
         plain("can't play "),
-        strong(event.bars === "evolve" ? "Pokémon to evolve" : `${event.bars} cards`),
+        strong(
+          event.bars === "evolve"
+            ? "Pokémon to evolve"
+            : `${event.bars === "SpecialEnergy" ? "Special Energy" : event.bars} cards`,
+        ),
         plain(" next turn"),
       ]);
     // The attack-installed damage block (§11), active voice. The class filter is named because

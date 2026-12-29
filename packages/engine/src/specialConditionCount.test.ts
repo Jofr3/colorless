@@ -163,7 +163,7 @@ describe("D518 §1 — the printed data, measured live over the legal column", (
     expect(unbuilt.map(([, s]) => s)).toEqual([COST_WAIVER]);
   });
 
-  it("the ADDITIVE spelling of this noun is printed ZERO times — the zero is MEASURED", () => {
+  it("the ADDITIVE spelling of this noun is printed ZERO times in the sv column; Sceptile ex (M7-008) prints it", () => {
     const additive = legalAttackCorpus().filter(([, s]) =>
       /more damage for each Special Condition/.test(s),
     );
@@ -173,9 +173,10 @@ describe("D518 §1 — the printed data, measured live over the legal column", (
       /for each Special Condition affecting this Pokémon/.test(s),
     );
     expect(self).toEqual([]);
-    // The two constructed near-misses are therefore constructed, and both are refused —
-    // by the ANCHOR, which is the only thing standing between them and this member.
-    expect(resolvedByAnyReader(UNPRINTED_ADDITIVE)).toBe(false);
+    // The additive one is Sceptile ex's sentence, read as a bonus; the self one is refused by the
+    // anchor.
+    expect(resolvedByAnyReader(UNPRINTED_ADDITIVE)).toBe(true);
+    expect(deriveAttackDamageMultiplier(UNPRINTED_ADDITIVE)).toBeNull();
     expect(resolvedByAnyReader(UNPRINTED_SELF)).toBe(false);
   });
 
@@ -367,9 +368,9 @@ describe("D518 §4 — SHAPE × NOUN × SEAT × FOLD, 16 points, and the flip ta
     expect(new Set(POINTS.map((p) => p.t)).size).toBe(16);
   });
 
-  it("the BUILT set is 7 of 16, and the printed row is the one this slice lit", () => {
+  it("the BUILT set is 8 of 16, with Sceptile ex's additive row lit", () => {
     const built = POINTS.filter((p) => lit(p.t)).map((p) => p.key.join(""));
-    expect(built.sort()).toEqual(["0000", "0001", "0010", "0011", "0110", "1001", "1111"]);
+    expect(built.sort()).toEqual(["0000", "0001", "0010", "0011", "0110", "0111", "1001", "1111"]);
     expect(text(0, 1, 1, 0)).toBe(PRINTED);
     expect(text(1, 1, 1, 1)).toBe(INDICATOR.replace("120", "100"));
   });
@@ -385,7 +386,7 @@ describe("D518 §4 — SHAPE × NOUN × SEAT × FOLD, 16 points, and the flip ta
     expect(trailing).toBe(0);
   });
 
-  it("the POST flip table is `5 · 5 · 3 · 3` of 8, with zero inert and zero free axes", () => {
+  it("the POST flip table is `4 · 4 · 4 · 2` of 8, with zero inert and zero free axes", () => {
     const flips = [0, 1, 2, 3].map((axis) => {
       let n = 0;
       for (const p of POINTS) {
@@ -397,7 +398,7 @@ describe("D518 §4 — SHAPE × NOUN × SEAT × FOLD, 16 points, and the flip ta
       }
       return n;
     });
-    expect(flips).toEqual([5, 5, 3, 3]);
+    expect(flips).toEqual([4, 4, 4, 2]);
   });
 
   it("the BUILT set now CONTAINS the PRINTED set — no literal refuses a printed row", () => {

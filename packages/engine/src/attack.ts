@@ -15,6 +15,7 @@ import {
   cardOfUid,
   costMet,
   hasRuleBox,
+  isMegaEvolutionPokemonEx,
   isTeraPokemon,
   matchesFilter,
   parseAttackDamage,
@@ -1684,7 +1685,10 @@ function dealAttackDamage(
         );
   // Resistance has its own suppression flag because some attacks suppress Resistance alone.
   const resistance =
-    damageSuppression?.resistance === true ? null : resistanceOf(attacker, defenderCard);
+    damageSuppression?.resistance === true ||
+    passivesOf(next, attackerBody).ignoresResistanceOnAttack
+      ? null
+      : resistanceOf(attacker, defenderCard);
   // Clamped at this step, not only at the end, because an attack never does negative damage; with
   // additive old-era Weakness the two placements differ.
   const preWR = Math.max(0, scaledBase + scaledTotal + bonus - debuff);
@@ -1843,6 +1847,7 @@ function copySources(
   const card = topCardOf(state, body);
   if (card === undefined) return [];
   if (copy.from === "opponentActiveTera" && !isTeraPokemon(card)) return [];
+  if (copy.from === "opponentActiveMegaEx" && !isMegaEvolutionPokemonEx(card)) return [];
   const attacks = usableCopies(state, seat, body, card);
   return attacks.length === 0 ? [] : [{ body, card, ref: null, attacks }];
 }

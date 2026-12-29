@@ -1065,6 +1065,8 @@ describe("the non-attack columns, partitioned over the live registry (D273)", ()
       ...CENSUS_ME_POKEMON_ME06_B4,
       ...CENSUS_ME_POKEMON_ME06_B5,
       ...CENSUS_ME_TRAINER_ME06_B6,
+      ...CENSUS_POKEMON_M7,
+      ...CENSUS_TRAINER_M7,
     ];
     // No id classified twice — otherwise a column could borrow from another and
     // the sizes would still add up.
@@ -1529,22 +1531,22 @@ describe("the `specialEnergy` column, by card (D308)", () => {
 
 /** The `me` serie's legal pool, per column (the statement above, `:serie = 'me'`). */
 const POPULATION_ME = {
-  legalRows: 1413,
-  attackUnits: 1162,
-  abilityUnits: 265,
-  trainerUnits: 210,
+  legalRows: 1491,
+  attackUnits: 1228,
+  abilityUnits: 279,
+  trainerUnits: 215,
   specialEnergyUnits: 13,
 } as const;
 
 const POPULATION_D581 = {
-  legalRows: 3434,
-  attackUnits: 2894,
-  abilityUnits: 641,
-  trainerUnits: 474,
+  legalRows: 3512,
+  attackUnits: 2960,
+  abilityUnits: 655,
+  trainerUnits: 479,
   specialEnergyUnits: 24,
 } as const;
 
-const ME_ID = /^(me\d|mep-|mee-|30th)/;
+const ME_ID = /^(me\d|mep-|mee-|30th|M7-)/;
 
 /** The 42 `me` Pokémon keys with a non-attack program (41 print one Ability each; Terapagos ex
     `me02.5-179` prints none and carries `sv07-128`'s `attackGate`). */
@@ -2054,6 +2056,21 @@ const CENSUS_ME_TRAINER_ME06_B6: readonly string[] = [
   ...["me06-100", "me06-101", "me06-102", "me06-130", "me06-103", "me06-131", "me06-140"],
 ];
 
+/** The 14 Aura Seeker Pokémon with an Ability, all keyed. */
+const CENSUS_POKEMON_M7: readonly string[] = [
+  ...["M7-003", "M7-013", "M7-016", "M7-025", "M7-027", "M7-031", "M7-039"],
+  ...["M7-046", "M7-047", "M7-057", "M7-059", "M7-063", "M7-070", "M7-071"],
+];
+
+/** The 5 Aura Seeker Trainers. */
+const CENSUS_TRAINER_M7: readonly string[] = ["M7-074", "M7-075", "M7-076", "M7-077", "M7-078"];
+
+/** The 11 attack-only Aura Seeker keys. */
+const KEYED_ATTACK_M7: readonly string[] = [
+  ...["M7-018", "M7-020", "M7-030", "M7-034", "M7-036"],
+  ...["M7-050", "M7-054", "M7-062", "M7-064", "M7-072", "M7-073"],
+];
+
 /** The `me` printings that play a built program as reprints once the ingest gave them their text or
     a shared print_key: Emcee's Hype ×2, Pokémon Catcher, Bubbly Water / Growing Grass / Nitro Fire
     Energy, and the Magmortar, Enamorus and Kommo-o promos. */
@@ -2099,6 +2116,47 @@ const ME_REGISTRY_ATTACKS: readonly (readonly [string, string])[] = [
     "30th-157",
     "This attack does 50 damage to each of your opponent's Pokémon ex. (Don't apply Weakness and Resistance for Benched Pokémon.)",
   ],
+  [
+    "M7-018",
+    "You may reveal a Crasher Wake's Passion card from your hand. If you do, this attack does 120 more damage.",
+  ],
+  [
+    "M7-020",
+    "You may reveal any number of Crasher Wake's Passion cards from your hand. This attack does 100 more damage for each card you revealed in this way. Then, shuffle the revealed cards into your deck.",
+  ],
+  [
+    "M7-030",
+    "During your opponent's next turn, they can't play any Special Energy or Stadium cards from their hand.",
+  ],
+  ["M7-034", "Look at the top 3 cards of either player's deck and put them back in any order."],
+  [
+    "M7-036",
+    "Discard the top card of each player's deck. This attack does 100 more damage for each Trainer card discarded in this way.",
+  ],
+  [
+    "M7-050",
+    "You may discard 1 {W} Energy from this Pokémon. If you do, this attack also does 40 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+  ],
+  [
+    "M7-054",
+    "Choose 2 of your opponent's Pokémon. Put damage counters on each of them until its remaining HP is 60.",
+  ],
+  [
+    "M7-062",
+    "Switch this Pokémon with 1 of your Benched Pokémon. If you do, attach a Basic {M} Energy card from your discard pile to this Pokémon.",
+  ],
+  [
+    "M7-064",
+    "You may shuffle 2 Energy attached to your opponent's Active Pokémon into their deck.",
+  ],
+  [
+    "M7-072",
+    "Search your deck for up to 3 Pokémon that have a Retreat Cost of 4, reveal them, and put them into your hand. Then, shuffle your deck.",
+  ],
+  [
+    "M7-073",
+    "You may discard up to 10 cards from the top of your deck. This attack does 10 more damage for each card you discarded in this way.",
+  ],
 ];
 
 /**
@@ -2141,16 +2199,16 @@ describe("the census at HEAD", () => {
     for (const { name, read } of ATTACK_READERS) expect(read.name).toBe(name);
   });
 
-  it("the committed corpora are the legal attack columns: sv 640 / 1,732, me 472 / 1,162", () => {
+  it("the committed corpora are the legal attack columns: sv 640 / 1,732, me 504 / 1,228", () => {
     const sv = legalAttackCorpus();
     expect(sv.length).toBe(640);
     expect(sv.reduce((sum, [units]) => sum + units, 0)).toBe(POPULATION.attackUnits);
     expect(sv.reduce((sum, [, text]) => sum + [...text].length, 0)).toBe(60467);
     expect(new Set(sv.map(([, text]) => text)).size).toBe(sv.length);
     const me = meAttackCorpus();
-    expect(me.length).toBe(472);
+    expect(me.length).toBe(504);
     expect(me.reduce((sum, [n]) => sum + n, 0)).toBe(POPULATION_ME.attackUnits);
-    expect(me.reduce((sum, [, text]) => sum + text.length, 0)).toBe(45103);
+    expect(me.reduce((sum, [, text]) => sum + text.length, 0)).toBe(48310);
     expect(POPULATION.attackUnits + POPULATION_ME.attackUnits).toBe(POPULATION_D581.attackUnits);
   });
 
@@ -2293,6 +2351,9 @@ describe("the census at HEAD", () => {
         ...CENSUS_ME_POKEMON_ME06_B4,
         ...CENSUS_ME_POKEMON_ME06_B5,
         ...CENSUS_ME_TRAINER_ME06_B6,
+        ...CENSUS_POKEMON_M7,
+        ...CENSUS_TRAINER_M7,
+        ...KEYED_ATTACK_M7,
         ...CENSUS_ME_REPRINTS_REINGEST,
       ]
         .filter((id) => !RETIRED_ATTACK_KEYS_D612.includes(id))
@@ -2395,12 +2456,13 @@ const CENSUS_HISTORY: readonly {
     specialEnergy: 24,
   },
   { decision: "ME06-B6", attack: 2894, ability: 641, trainer: 474, specialEnergy: 24 },
+  { decision: "M7", attack: 2960, ability: 655, trainer: 479, specialEnergy: 24 },
 ];
 
 describe("CENSUS_HISTORY", () => {
   it("the last recorded slice is the census at HEAD", () => {
     expect(CENSUS_HISTORY.at(-1)).toEqual({
-      decision: "ME06-B6",
+      decision: "M7",
       attack: liveAttackBuilt(),
       ability: POPULATION_D581.abilityUnits,
       trainer: POPULATION_D581.trainerUnits,

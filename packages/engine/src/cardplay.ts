@@ -6,6 +6,7 @@ import type {
   RareCandyAction,
   ResolveEffectAction,
   UseAbilityAction,
+  UseHandAbilityAction,
   UseStadiumAbilityAction,
   Rejection,
 } from "./actions";
@@ -72,6 +73,7 @@ import {
   gustTargets,
   offeredBranches,
   ownDevolveAvailable,
+  returnOwnTargets,
   swapBodies,
   swapDiscardCards,
   switchActiveTargets,
@@ -850,6 +852,49 @@ export function useAbility(state: GameState, action: UseAbilityAction): ApplyRes
 }
 
 /**
+ * §9: Vibrava "Quivering Feather": an Ability used from the hand. The card is discarded and its
+ * program runs. An in-play Ability lock does not reach a card in hand.
+ */
+export function useHandAbility(state: GameState, action: UseHandAbilityAction): ApplyResult {
+  const rejected = turnGate(state, action);
+  if (rejected !== null) return rejected;
+  const side = state.players[action.seat];
+  if (!side.hand.includes(action.uid)) {
+    return err("CARD_NOT_IN_HAND", `${action.uid} is not in ${action.seat}'s hand`);
+  }
+  const card = cardOfUid(state, action.uid);
+  const ability = card === undefined ? undefined : programFor(card.id)?.discardFromHandAbility;
+  if (ability === undefined) {
+    return err("NO_SUCH_ABILITY", "that card has no Ability to use from the hand");
+  }
+  const usedKey = abilityUsedKey(action.uid, { ...ability, oncePerTurn: true });
+  if (abilityUsedThisTurn(state, usedKey)) {
+    return err("ABILITY_ALREADY_USED", `${ability.name} was already used this turn (§9)`);
+  }
+  const events: GameEvent[] = [
+    { type: "ABILITY_USED", seat: action.seat, uid: action.uid, ability: ability.name },
+    { type: "CARD_DISCARDED_FROM_HAND", seat: action.seat, uid: action.uid, actor: action.seat },
+  ];
+  const discarded = withSide(spendAbilityUse(state, usedKey), action.seat, {
+    ...side,
+    hand: without(side.hand, action.uid),
+    discard: [...side.discard, action.uid],
+  });
+  return settleProgram(
+    runProgram(
+      discarded,
+      ability.program,
+      { seat: action.seat, sourceUid: action.uid, invokedBy: "ability" },
+      {},
+      events,
+    ),
+    action.seat,
+    {},
+    events,
+  );
+}
+
+/**
  * §7.3: use the shared Stadium's "once during each player's turn" ability. No target; `turnGate`
  * admits only the turn's player, who uses it off their own allowance. Not affected by Pokémon
  * Ability locks. A hand cost (Academy at Night) is checked like the Trainer and Ability paths, so
@@ -1145,7 +1190,9 @@ const ONLY_WHIFFS: { readonly [K in PlayableOpName]: WhiffCheck<K> } = {
   // A hand return the Milotic lock wholly blocks can only whiff (Scoop Up Cyclone with every own
   // body locked). Own board only.
   returnBenched: (state, op, seat) =>
-    op.dest === "hand" && op.whose === "self" && inPlayToHandBlocked(state, seat),
+    (op.dest === "hand" && op.whose === "self" && inPlayToHandBlocked(state, seat)) ||
+    // No Pokémon of the printed type in play (Crasher Wake's Passion).
+    (op.filter !== undefined && returnOwnTargets(state, seat, op).length === 0),
   // Rocket Brain with no damaged own Team Rocket's body, or no other own body to move a counter
   // onto, can only whiff.
   moveCounterOwnChosen: (state, op, seat) =>

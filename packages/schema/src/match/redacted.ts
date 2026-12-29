@@ -190,6 +190,10 @@ export const redactedAbilitySchema = z.object({
 });
 export type RedactedAbility = z.infer<typeof redactedAbilitySchema>;
 
+/** An Ability the acting viewer uses from the hand by discarding card `uid` (Vibrava). */
+export const redactedHandAbilitySchema = z.object({ uid: z.string(), abilityName: z.string() });
+export type RedactedHandAbility = z.infer<typeof redactedHandAbilitySchema>;
+
 /**
  * A Trainer playable from the acting viewer's hand (Item, Supporter, Stadium or Rare Candy).
  * `disabled` folds every gate; `reason` is the tooltip for a greyed row. A Rare Candy row
@@ -498,6 +502,8 @@ export const redactedPhaseSchema = z.discriminatedUnion("kind", [
      * for the non-acting viewer.
      */
     abilities: z.array(redactedAbilitySchema),
+    /** Absent when the hand holds none. */
+    handAbilities: z.array(redactedHandAbilitySchema).optional(),
     trainers: z.array(redactedTrainerSchema),
     /** The legal Rare Candy pairings behind the `rareCandy`-flagged Trainer row
         (increment 3b-ii); [] for the non-acting viewer, and [] when no pairing is

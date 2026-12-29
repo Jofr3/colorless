@@ -87,6 +87,7 @@ import {
   queueStadiumLeaveTrims,
   queueTakePrize,
   returnBenched,
+  returnOwnTargets,
   returnSelf,
   shedOwnBody,
   shuffleBenchedRefsIntoDeck,
@@ -1218,6 +1219,23 @@ function stepOp(
     case "counterEachAll":
       return { done: counterEachAll(state, op, ctx, events) };
     case "counterUntilRemainingHp":
+      if (op.target === "opponentChosen") {
+        const offered = oppAnyRefs(state, ctx.seat);
+        const take = Math.min(op.count ?? 1, offered.length);
+        if (offered.length <= take)
+          return { done: counterUntilRemainingHp(state, op, ctx, events, offered) };
+        return {
+          park: {
+            kind: "choosePokemonMulti",
+            candidates: offered,
+            min: take,
+            max: take,
+            declinable: false,
+            unit: "counters",
+            note: `Choose ${take} of your opponent's Pokémon. Put damage counters on each of them until its remaining HP is ${op.remainingHp}.`,
+          },
+        };
+      }
       return { done: counterUntilRemainingHp(state, op, ctx, events) };
     case "damageActive":
       // `per`: the amount once per card in the controller's hand, read at resolve.
@@ -2069,7 +2087,8 @@ function stepOp(
       // single-card window over a longer deck still differs between the arms.
       const armsDiffer =
         op.otherwise !== undefined && top.length === 1 && state.players[owner].deck.length >= 2;
-      if (top.length < 2 && !armsDiffer) return { done: state };
+      const shows = op.look === true && top.length === 1;
+      if (top.length < 2 && !armsDiffer && !shows) return { done: state };
       return {
         park: {
           kind: "orderCards",
@@ -2095,6 +2114,21 @@ function stepOp(
       return { park: { kind: "attachCards", candidates, targets, max, note: attachNote(op) } };
     }
     case "discardDeckTop": {
+      if (op.upTo === true) {
+        const most = Math.min(op.count, state.players[ctx.seat].deck.length);
+        if (most === 0 || state.players[ctx.seat].active === null) {
+          recordMoved(record, op.recordAs, []);
+          return { done: state };
+        }
+        return {
+          park: {
+            kind: "choosePokemon",
+            candidates: [{ seat: ctx.seat, spot: { spot: "active" } }],
+            upTo: most,
+            note: `Discard up to ${op.count} cards from the top of your deck? Set the amount, then pick this Pokémon. Skip to discard none.`,
+          },
+        };
+      }
       // Mill: the top `count` of `whose` deck into that player's discard, top first. A self-mill
       // can empty the attacker's deck; they lose at their next draw, not immediately.
       const victims = ((): readonly Seat[] => {
@@ -2289,6 +2323,10 @@ function stepOp(
         const offer = attachFromHandOffer(state, owner, op);
         if (offer.candidates.length === 0 || offer.targets.length === 0 || offer.max <= 0)
           return { done: state };
+        if (op.chooser === "you")
+          return {
+            park: { kind: "attachCards", ...offer, mandatory: true, note: attachFromHandNote(op) },
+          };
         return {
           park: { kind: "attachCards", ...offer, note: attachFromHandNote(op) },
           decider: owner.seat,
@@ -2544,7 +2582,7 @@ function stepOp(
           kind: "chooseCards",
           candidates,
           min: 0,
-          max: candidates.length,
+          max: Math.min(op.max ?? candidates.length, candidates.length),
           dest: "reveal",
           note: op.note,
         },
@@ -2844,7 +2882,7 @@ function stepOp(
       if (op.includeActive === true && op.whose === "self") {
         return parkOrForce(
           state,
-          ownInPlayRefs(state, ctx.seat),
+          returnOwnTargets(state, ctx.seat, op),
           (ref) => returnBenched(state, ref, op, ctx, events),
           returnBenchedNote(op),
         );
@@ -3754,6 +3792,30 @@ export function answerOp(
       const [picked] = choice.kind === "cards" ? choice.uids : [];
       return { done: switchWithDeckCard(state, picked, ctx, events) };
     }
+    case "counterUntilRemainingHp":
+      return {
+        done:
+          choice.kind === "pokemonMulti"
+            ? counterUntilRemainingHp(state, op, ctx, events, choice.refs)
+            : state,
+      };
+    case "discardDeckTop":
+      // The number picked runs the plain mill next; a decline discards none.
+      if (!pickedPokemon(choice)) {
+        recordMoved(record, op.recordAs, []);
+        return { done: state };
+      }
+      return {
+        done: state,
+        schedule: [
+          {
+            op: "discardDeckTop",
+            whose: op.whose,
+            count: choice.take ?? op.count,
+            ...(op.recordAs === undefined ? {} : { recordAs: op.recordAs }),
+          },
+        ],
+      };
     case "damageChosen":
       // Per-target fold: the multiplier is the chosen body's own counters, so the pick is walked
       // ref by ref with `snipeAmount`, as `stepOp`'s forced branch does.
@@ -3843,12 +3905,15 @@ export function answerOp(
       // Pleasing Present's first half: applied out of the opponent's hand onto their board, under
       // their seat.
       if (op.whose === "opponent") {
+        const owner = { ...ctx, seat: otherSeat(ctx.seat) };
         return {
           done: attachFromZoneApply(
             state,
-            choice.assignments,
+            op.chooser === "you" && choice.assignments.length === 0
+              ? handTopUp(state, owner, op)
+              : choice.assignments,
             "hand",
-            { ...ctx, seat: otherSeat(ctx.seat) },
+            owner,
             events,
           ).state,
         };

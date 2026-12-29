@@ -355,7 +355,10 @@ describe("§3 — a NEW `EffectOp` inhabitant, and the record version does not m
       if (card.trainer !== undefined) authored.push(card.trainer);
     }
     expect(authored.length).toBeGreaterThan(0);
-    expect(authored.flat().filter((o) => o.op === "counterUntilRemainingHp")).toHaveLength(0);
+    // Mega Glimmora ex's Toxic Gem is the one authored member; its chosen target is a row, not a reader.
+    expect(authored.flat().filter((o) => o.op === "counterUntilRemainingHp")).toEqual([
+      expect.objectContaining({ target: "opponentChosen", count: 2 }),
+    ]);
     for (const index of [IDX.bench, IDX.deep, IDX.shallow]) {
       const { state } = attack(fielded(30 + index, { theirs: ["fix-bigbody"] }), index);
       expect(state.phase.kind, `index ${index}`).not.toBe("effect:choose");
