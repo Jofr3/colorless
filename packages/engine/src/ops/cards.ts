@@ -675,6 +675,8 @@ export function payFromHandApply(
     paid.push(uid);
   }
   if (paid.length === 0) return { state, paid };
+  if (op.reveal === true)
+    events.push({ type: "HAND_CARDS_REVEALED", seat: ctx.seat, uids: [...paid] });
   const hand = side.hand.filter((uid) => !spent.has(uid));
   // An attack's hand discard is its effect, not a cost.
   const asEffect = ctx.invokedBy === "attack" ? { effect: true as const } : {};

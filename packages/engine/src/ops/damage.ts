@@ -4,6 +4,7 @@ import {
   activeTop,
   afterWeaknessResistance,
   cardOfUid,
+  hasRuleBox,
   matchesFilter,
   resistanceOf,
   topCardOf,
@@ -27,10 +28,11 @@ import {
   opposingToolAttackDebuff,
   passivesOf,
   remainingHpWithin,
+  seatBenchDamageBonus,
   seatRemovesWeakness,
-  stadiumEffectsOf,
   seatWeaknessRewrite,
   sideAttackBonusThisTurn,
+  stadiumEffectsOf,
   weaknessAmountOverride,
   withWatchedRecoil,
   withWeaknessAmount,
@@ -121,7 +123,8 @@ export function spreadDamage(
         opposingAttackDebuff(state, attackerTop.active) +
         // Gloomy Garbage: nothing here ignores effects on the target, so every holder counts.
         opposingToolAttackDebuff(state, attackerTop.active);
-  const spread = Math.max(0, amount - attackerDebuff);
+  const benchBonus = benchAttackBonus(state, victim, attackerTop?.active ?? null, ctx);
+  const spread = Math.max(0, amount + benchBonus - attackerDebuff);
   // A fold because the coin-flip shield consumes rng: a spread into three holders is three flips,
   // each drawn from the state the last left.
   const bench: InPlayPokemon[] = [];
@@ -158,6 +161,7 @@ export function spreadDamage(
         afterWR: spread,
         row: {
           base: amount,
+          bonus: benchBonus > 0 ? benchBonus : undefined,
           debuff: attackerDebuff > 0 ? attackerDebuff : undefined,
           weakness: null,
           resistance: null,
@@ -174,6 +178,18 @@ export function spreadDamage(
     bench,
     discard: [...side.discard, ...consumed],
   });
+}
+
+/** "Attacks used by your … Pokémon do more damage to your opponent's Benched Pokémon": attacks only. */
+function benchAttackBonus(
+  state: GameState,
+  victim: Seat,
+  attacker: InPlayPokemon | null,
+  ctx: EffectContext,
+): number {
+  return ctx.invokedBy === "attack" && victim !== ctx.seat
+    ? seatBenchDamageBonus(state, ctx.seat, attacker)
+    : 0;
 }
 
 /** Flips `count` coins for `ctx.seat`, announcing each before any is read. */
@@ -418,7 +434,8 @@ export function placeSnipe(
       (attackerTop === null
         ? 0
         : opposingToolAttackDebuff(next, attackerTop.active, ignoreWR ? pokemon : undefined));
-    const preWR = Math.max(0, amount - attackerDebuff);
+    const benchBonus = benchAttackBonus(next, benchVictim, attackerTop?.active ?? null, ctx);
+    const preWR = Math.max(0, amount + benchBonus - attackerDebuff);
     const landed = landAttackHit(
       { ...next, rngState: rng },
       {
@@ -436,6 +453,7 @@ export function placeSnipe(
         afterWR: preWR,
         row: {
           base: amount,
+          bonus: benchBonus > 0 ? benchBonus : undefined,
           debuff: attackerDebuff > 0 ? attackerDebuff : undefined,
           weakness: null,
           resistance: null,
@@ -557,7 +575,12 @@ export function snipeActive(
           weaknessAmountOverride(state),
         );
   const resistance =
-    ignoreWR || wrOnly || attacker === null ? null : resistanceOf(attacker.card, target.card);
+    ignoreWR ||
+    wrOnly ||
+    attacker === null ||
+    passivesOf(state, attacker.active).ignoresResistanceOnAttack
+      ? null
+      : resistanceOf(attacker.card, target.card);
   // The pre-W/R clamp is attack.ts's, for its reason verbatim: an attack does not
   // do negative damage, and the printed parenthetical puts the subtraction here.
   const preWR = Math.max(0, amount + bonus - debuff);
@@ -869,6 +892,10 @@ export function healEach(
       const card = topCardOf(state, pokemon);
       if (!matchesFilter(card, { kind: "basicPokemon" })) return pokemon;
     }
+    if (op.noRuleBox === true) {
+      const card = topCardOf(state, pokemon);
+      if (card === undefined || hasRuleBox(card)) return pokemon;
+    }
     if (pokemonType !== undefined) {
       // The in-play types (`inPlayCardOf`).
       const card = inPlayCardOf(state, pokemon);
@@ -991,6 +1018,7 @@ export function counterUntilRemainingHp(
   op: OpOf<"counterUntilRemainingHp">,
   ctx: EffectContext,
   events: GameEvent[],
+  picked: readonly PokemonRef[] = [],
 ): GameState {
   if (op.remainingHp <= 0) return state;
   const victim = otherSeat(ctx.seat);
@@ -1021,6 +1049,17 @@ export function counterUntilRemainingHp(
   if (op.target === "opponentActive") {
     if (board.active === null) return state;
     return withActive(state, victim, fillOne(board.active));
+  }
+  // Toxic Gem: the picked bodies.
+  if (op.target === "opponentChosen") {
+    const isPicked = (spot: PokemonTarget): boolean =>
+      picked.some((ref) => refKeyOf(ref) === refKeyOf({ seat: victim, spot }));
+    const active =
+      board.active !== null && isPicked({ spot: "active" }) ? fillOne(board.active) : board.active;
+    const bench = board.bench.map((body, index) =>
+      isPicked({ spot: "bench", index }) ? fillOne(body) : body,
+    );
+    return withSide(state, victim, { ...board, active, bench });
   }
   return withSide(state, victim, { ...board, bench: board.bench.map(fillOne) });
 }

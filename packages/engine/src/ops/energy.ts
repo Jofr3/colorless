@@ -209,7 +209,8 @@ export function attachEnergyTargets(
       riders.stage2Only === true ||
       riders.ownerPokemon !== undefined ||
       riders.targetNames !== undefined ||
-      riders.targetBanner !== undefined
+      riders.targetBanner !== undefined ||
+      riders.targetNameContains !== undefined
     ) {
       // Read the in-play card so `targetType` sees the types the body has.
       const card = inPlayCardOf(state, pokemon);
@@ -235,6 +236,12 @@ export function attachEnergyTargets(
       if (
         riders.targetNames !== undefined &&
         (card === undefined || !riders.targetNames.includes(card.name))
+      ) {
+        return false;
+      }
+      if (
+        riders.targetNameContains !== undefined &&
+        !matchesFilter(card, { kind: "pokemonNameContaining", fragment: riders.targetNameContains })
       ) {
         return false;
       }

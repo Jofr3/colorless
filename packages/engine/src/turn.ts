@@ -18,7 +18,7 @@ import {
   isFossilTop,
   topUid,
 } from "./cards";
-import { isBasicPokemon } from "./cardClasses";
+import { isBasicEnergy, isBasicPokemon } from "./cardClasses";
 import {
   aceSpecPlayBarred,
   benchLimitOf,
@@ -77,22 +77,23 @@ import type {
 import {
   abilityUsedKey,
   abilityUsedThisTurn,
-  spendAbilityUse,
-  bodyAt,
-  inPlayOf,
   BENCH_CEILING,
+  bodyAt,
+  clearedAttackEffects,
   discardFromStack,
   drawToHand,
   evolveOnto,
+  inPlayOf,
   isFirstTurnOf,
   isImmobilized,
-  clearedAttackEffects,
   makeInPlay,
   noConditions,
   otherSeat,
   presentStatuses,
-  withSide,
+  specialEnergyPlayBarred,
+  spendAbilityUse,
   without,
+  withSide,
 } from "./types";
 
 // In-turn actions (§5). Ending a turn seeds a staged tail that `advance` drains; attacks feed the
@@ -173,6 +174,12 @@ export function attachEnergy(state: GameState, action: AttachEnergyAction): Appl
     return err(
       "HAND_PLAY_BLOCKED",
       "your opponent prevents you from playing ACE SPEC cards from your hand",
+    );
+  }
+  if (!isBasicEnergy(card) && specialEnergyPlayBarred(state, action.seat)) {
+    return err(
+      "HAND_PLAY_BLOCKED",
+      "an attack prevents you from playing Special Energy cards from your hand this turn",
     );
   }
   if (!isPokemonTarget(action.target)) {

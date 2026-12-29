@@ -195,9 +195,9 @@ describe("the manifest is internally consistent", () => {
     ]);
     expect(M.sixSet.sets.reduce((sum, set) => sum + (M.sets[set] ?? 0), 0)).toBe(M.sixSet.rows);
     expect(M.sixSet.rows).toBe(978);
-    expect(Object.keys(M.sets).length).toBe(31);
+    expect(Object.keys(M.sets).length).toBe(32);
     expect(
-      Object.keys(M.sets).filter((set) => !/^(sv|me|mee$|mep$|30th|mfb$|swsh10\.5$)/.test(set)),
+      Object.keys(M.sets).filter((set) => !/^(sv|me|mee$|mep$|30th|mfb$|M7$|swsh10\.5$)/.test(set)),
     ).toEqual([]);
   });
 

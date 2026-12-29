@@ -161,6 +161,13 @@ export interface UseAbilityAction {
   abilityName: string;
 }
 
+/** §9: use an Ability printed on a card in the actor's hand by discarding it (Vibrava). */
+export interface UseHandAbilityAction {
+  type: "useHandAbility";
+  seat: Seat;
+  uid: string;
+}
+
 export interface UseStadiumAbilityAction {
   type: "useStadiumAbility";
   seat: Seat;
@@ -247,6 +254,7 @@ export type GameAction =
   | PlayTrainerAction
   | AttachToolAction
   | UseAbilityAction
+  | UseHandAbilityAction
   | UseStadiumAbilityAction
   | ResolveEffectAction
   | TakePrizesAction

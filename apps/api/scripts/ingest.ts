@@ -33,6 +33,7 @@ import {
   typelessEnergies,
   weaklessLegalPokemon,
 } from "../src/ingest";
+import { isLocalPayload, withLocalSets } from "../src/ingest/localSets";
 import { createPayloadCache, type PayloadKind } from "../src/ingest/payloadCache";
 import { ruleBoxMismatches } from "../src/ingest/ruleBoxes";
 import {
@@ -95,7 +96,7 @@ const refresh = args.refresh ?? false;
 // before it can reach a mapper. Both transports pace themselves identically —
 // the SDK adds no politeness of its own.
 
-const source = createSource(transport, { delayMs: DELAY_MS });
+const source = withLocalSets(createSource(transport, { delayMs: DELAY_MS }));
 const payloads = createPayloadCache({
   dir: join(API_ROOT, ".wrangler", "tcgdex-cache"),
   maxAgeMs: PAYLOAD_MAX_AGE_MS,
@@ -110,7 +111,10 @@ async function fetchValidated<Schema extends z.ZodType>(
   fetchRaw: (id: string) => Promise<unknown>,
   schema: Schema,
 ): Promise<z.ZodSafeParseResult<z.output<Schema>>> {
-  if (!refresh) {
+  // A local set is read from the repository each run, so an edit to it is never masked by a cached
+  // payload.
+  const local = isLocalPayload(id);
+  if (!refresh && !local) {
     const cached = schema.safeParse(payloads.read(kind, id));
     if (cached.success) {
       cachedPayloads += 1;
@@ -119,7 +123,7 @@ async function fetchValidated<Schema extends z.ZodType>(
   }
   const raw = await fetchRaw(id);
   const result = schema.safeParse(raw);
-  if (result.success) payloads.write(kind, id, raw);
+  if (result.success && !local) payloads.write(kind, id, raw);
   return result;
 }
 

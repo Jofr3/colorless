@@ -905,6 +905,7 @@ describe("§6 — `MATCH_RECORD_VERSION` STAYS 29, driven at all THREE addresses
       },
       ownerPokemon: { kind: "ownerPokemon", owner: "Team Rocket" },
       abilityPokemon: { kind: "abilityPokemon" },
+      retreatCostPokemon: { kind: "retreatCostPokemon", cost: 4 },
       attackNamePokemon: { kind: "attackNamePokemon", attack: "Round" },
       pokemonNameContaining: { kind: "pokemonNameContaining", fragment: "Weezing" },
       suffixPokemon: { kind: "suffixPokemon", suffix: "ex" },
@@ -928,7 +929,7 @@ describe("§6 — `MATCH_RECORD_VERSION` STAYS 29, driven at all THREE addresses
       providesEnergy: { kind: "providesEnergy", energyType: "Grass" },
       pokemonWithResistance: { kind: "pokemonWithResistance", type: "Fighting" },
     };
-    expect(Object.keys(EVERY_KIND)).toHaveLength(30);
+    expect(Object.keys(EVERY_KIND)).toHaveLength(31);
     const CAST = [
       "fix-attacker-ex",
       "fix-roundbody",

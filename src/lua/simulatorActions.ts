@@ -109,6 +109,11 @@ export function cardActions(
     } else if (p.kind === "turn:action") {
       if (card.category === "Pokemon") {
         act(uid, "Bench", { type: "playBasicToBench", seat, uid });
+        for (const a of p.handAbilities ?? [])
+          if (a.uid === uid)
+            act(uid, a.abilityName, { type: "useHandAbility", seat, uid }, "red", {
+              group: "ability",
+            });
         for (const { card: targetCard, target } of targets)
           act(uid, `Evolve ${targetCard.name}`, { type: "evolve", seat, uid, target }, "green", {
             targetUid: targetCard.id,

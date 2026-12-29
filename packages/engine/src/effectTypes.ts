@@ -53,6 +53,8 @@ export type CardFilter =
   | { kind: "abilityPokemon" }
   /** A Pokémon with a printed attack of exactly this name ("that has the Round attack"). */
   | { kind: "attackNamePokemon"; attack: string }
+  /** "Pokémon that have a Retreat Cost of 4": the printed cost, exactly. */
+  | { kind: "retreatCostPokemon"; cost: number }
   /**
    * A Pokémon whose printed name contains `fragment` (case-sensitive). `suffix` additionally
    * requires a rule-box suffix ("a Pokémon ex that has Ogerpon in its name").
@@ -196,7 +198,7 @@ export type StampedPokemonPlayAct = Extract<PokemonPlayAct, "evolve">;
  * The key set of `GameState.handPlayLockedTurn`: everything a resolved attack can stamp for a turn,
  * across both hand-play and Pokémon-play bars.
  */
-export type StampedPlayLockKey = StampedHandPlayClass | StampedPokemonPlayAct;
+export type StampedPlayLockKey = StampedHandPlayClass | StampedPokemonPlayAct | "SpecialEnergy";
 
 export interface AttackerClass {
   /**
@@ -448,6 +450,8 @@ export type BoardCondition =
    * Pokémon that used the attack and then retreated still counts.
    */
   | { kind: "yourPokemonUsedAttackLastTurn"; attack: string }
+  /** At least `count` of your Pokémon in play print an attack of this name (Persian). */
+  | { kind: "yourPokemonWithAttackInPlayAtLeast"; attack: string; count: number }
   /**
    * "You have `count` or more `owner`'s Pokémon in play." Counts the top cards of your Active and
    * Bench.
@@ -588,6 +592,8 @@ export type BoardCondition =
  * restriction.
  */
 export interface AttachTargetRiders {
+  /** Only Pokémon with this text in their name (Falinks). */
+  targetNameContains?: string;
   /**
    * Only Pokémon whose top card has this type. A list is a union: a Pokémon qualifies if it has any
    * of the listed types.
@@ -888,7 +894,14 @@ export type EffectOp =
    * an opponent's Active matching `target`. `attacker` limits which attackers get it. It applies to
    * the whole side, not one Pokémon, and as a Trainer effect Ability locks do not suppress it.
    */
-  | { op: "boostSideAttacksThisTurn"; amount: number; target: CardFilter; attacker?: CardFilter }
+  | {
+      op: "boostSideAttacksThisTurn";
+      amount: number;
+      target: CardFilter;
+      attacker?: CardFilter;
+      /** `amount` for each Prize card the opponent has taken when the op runs. */
+      perOpponentPrizeTaken?: true;
+    }
   /**
    * "Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that
    * Pokémon can't use that attack." Parks on a `chooseAttack` prompt (no attacks is a no-op, one
@@ -937,6 +950,8 @@ export type EffectOp =
        * whole Bench.
        */
       benchOnly?: true;
+      /** "each of your Pokémon that doesn't have a Rule Box" (Fighting Arena). */
+      noRuleBox?: true;
       /** "each of your Evolution Pokémon", Active and Bench, matched on the top card. */
       evolutionOnly?: true;
       /**
@@ -983,7 +998,9 @@ export type EffectOp =
    */
   | {
       op: "counterUntilRemainingHp";
-      target: "opponentActive" | "opponentBench";
+      /** `"opponentChosen"`: the controller picks `count` of the opponent's Pokémon (Toxic Gem). */
+      target: "opponentActive" | "opponentBench" | "opponentChosen";
+      count?: number;
       remainingHp: number;
       source: "ability" | "attack";
     }
@@ -1600,6 +1617,8 @@ export type EffectOp =
        * its spot empty for the normal promotion path.
        */
       includeActive?: true;
+      /** "1 of your {W} Pokémon": narrows the candidates by in-play card. Own board only. */
+      filter?: CardFilter;
     }
   /**
    * "Choose 3 of your opponent's Benched Pokémon. If you do, shuffle all of your opponent's Benched
@@ -1888,6 +1907,10 @@ export type EffectOp =
   | {
       op: "reorderTop";
       n: number;
+      /**
+       * "Look at the top card of …": a one-card window parks too, since seeing it is the effect.
+       */
+      look?: true;
       side?: "opponent";
       /** Which end of the deck the window sits at. Absent means the top. */
       from?: "bottom";
@@ -1929,6 +1952,8 @@ export type EffectOp =
       op: "discardDeckTop";
       whose: "self" | "opponent" | "eachPlayer";
       count: number;
+      /** "You may discard up to `count` cards": the controller picks how many, or none. Own deck. */
+      upTo?: true;
       recordAs?: EffectSlot;
     }
   /**
@@ -1968,6 +1993,8 @@ export type EffectOp =
       op: "attachFromDeck";
       filter: CardFilter;
       max: number;
+      /** Only Pokémon with this text in their name (Falinks). */
+      targetNameContains?: string;
       /** A list allows a two-type target. */
       targetType?: string | readonly string[];
       benchOnly?: true;
@@ -2031,6 +2058,11 @@ export type EffectOp =
   | {
       op: "attachFromHand";
       filter: CardFilter;
+      /**
+       * With `whose: "opponent"`, the controller answers instead of the hand's owner: 1 card of the
+       * filter, mandatory (Xatu). The program reveals the hand first.
+       */
+      chooser?: "you";
       /**
        * The printed "to this Pokémon": the sole target is the effect's source. With no source in
        * play the op files an empty record and does nothing.
@@ -2219,6 +2251,7 @@ export type EffectOp =
   | {
       op: "payFromHand";
       count: number;
+      reveal?: never;
       /**
        * Where the paid cards go. `"deckBottom"` keeps the picked order; `"deckTop"` is Academy at
        * Night's top-of-deck payment.
@@ -2245,6 +2278,8 @@ export type EffectOp =
    */
   | {
       op: "payFromHand";
+      /** The cards are shown to both players as they go (Hustle Screw). */
+      reveal?: true;
       /** The declinable quantifier — `discardEnergy.count`'s word for the same fact. */
       count: "any";
       /** The printed "up to N" ceiling, or `"any"` for "any number of cards". */
@@ -2267,6 +2302,8 @@ export type EffectOp =
   | {
       op: "revealFromHand";
       filter: CardFilter;
+      /** "Reveal a … card" rather than any number of them. */
+      max?: number;
       note: string;
       recordAs: EffectSlot;
     }
@@ -2502,7 +2539,7 @@ export type OpponentEnergyZone = "active" | "board";
  * Imitate's coin, taken after the choice.
  */
 export interface AttackCopy {
-  from: "opponentActive" | "opponentActiveTera" | "benchOwner";
+  from: "opponentActive" | "opponentActiveTera" | "opponentActiveMegaEx" | "benchOwner";
   /** The printed owner prefix, `benchOwner` only ("N"). */
   owner?: "N";
   flip?: true;

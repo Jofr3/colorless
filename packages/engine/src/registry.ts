@@ -8224,6 +8224,400 @@ const ZINNIAS_TRUST: CardProgram = {
   ],
 };
 
+// The Aura Seeker cards; their texts are in the ingest's localSets folder.
+
+/** Victreebel — "Acid Trap". */
+const ACID_TRAP: CardProgram = {
+  abilities: [
+    activated({
+      name: "Acid Trap",
+      playableIf: { kind: "yourStadiumInPlay" },
+      program: [
+        { op: "applyStatus", target: "defender", status: "burned" },
+        { op: "applyStatus", target: "defender", status: "poisoned" },
+      ],
+    }),
+  ],
+};
+
+/** Ninetales — "Illusion": no Prize cards while its owner holds exactly 5 cards. */
+const ILLUSION: CardProgram = {
+  triggered: [
+    {
+      name: "Illusion",
+      trigger: "onKnockOut",
+      program: [],
+      onKoPrizeGuard: "ownerHandFivePrevent",
+    },
+  ],
+};
+
+/** Blastoise — "Gushing Pump". */
+const GUSHING_PUMP: CardProgram = {
+  passive: {
+    seatBenchDamageBonus: {
+      amount: 30,
+      beneficiary: { kind: "typedPokemon", pokemonType: "Water" },
+      ability: "Gushing Pump",
+    },
+  },
+};
+
+const CRASHER_WAKES_PASSION_CARD = { kind: "byName", name: "Crasher Wake's Passion" } as const;
+
+/** Quagsire — Hot-Blooded Head: 20, or 140 for 1 revealed Crasher Wake's Passion. */
+const HOT_BLOODED_HEAD: CardProgram = {
+  attack: {
+    0: [
+      {
+        op: "revealFromHand",
+        filter: CRASHER_WAKES_PASSION_CARD,
+        max: 1,
+        note: "You may reveal a Crasher Wake's Passion card from your hand. If you do, this attack does 120 more damage.",
+        recordAs: "revealed",
+      },
+      { op: "damageDefender", base: 20, per: 120, count: "revealed" },
+    ],
+  },
+};
+
+/** Floatzel ex — Hustle Screw. The revealed cards go straight under the deck the last op shuffles. */
+const HUSTLE_SCREW: CardProgram = {
+  attack: {
+    0: [
+      {
+        op: "payFromHand",
+        count: "any",
+        cap: "any",
+        to: "deckBottom",
+        filter: CRASHER_WAKES_PASSION_CARD,
+        reveal: true,
+        recordAs: "revealed",
+      },
+      { op: "damageDefender", base: 40, per: 100, count: "revealed" },
+      { op: "recordGate", slot: "revealed", ops: [{ op: "shuffleDeck" }] },
+    ],
+  },
+};
+
+/** Pawmot — "Dual Blow": its attacks may be used twice each turn. */
+const DUAL_BLOW: CardProgram = {
+  passive: { attackTwiceIf: { kind: "yourActiveNamed", name: "Pawmot" } },
+};
+
+/** Xatu — "Energy Leap". */
+const ENERGY_LEAP: CardProgram = {
+  triggered: [
+    {
+      name: "Energy Leap",
+      trigger: "onEvolve",
+      program: [
+        {
+          op: "optional",
+          note: "Look at your opponent's hand and attach an Energy card you find there to 1 of their Pokémon?",
+          ops: [
+            { op: "revealOpponentHand" },
+            {
+              op: "attachFromHand",
+              filter: { kind: "anyEnergy" },
+              whose: "opponent",
+              chooser: "you",
+              one: true,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+/** Mega Absol Z ex — Bloody Fear. */
+const BLOODY_FEAR: CardProgram = {
+  attack: {
+    0: [
+      { op: "preventHandPlay", bars: "SpecialEnergy" },
+      { op: "preventHandPlay", bars: "Stadium" },
+    ],
+  },
+};
+
+/** Sigilyph ex — "Mega Protector". */
+const MEGA_PROTECTOR: CardProgram = {
+  passive: { preventDamageFromAttackerClass: { suffix: "ex", megaEvolution: true } },
+};
+
+/** Hatenna — Future Sight, on either player's deck. */
+const FUTURE_SIGHT_EITHER_DECK: CardProgram = {
+  attack: {
+    0: [
+      {
+        op: "optional",
+        note: "Look at the top 3 cards of which player's deck?",
+        labels: { yes: "Your deck", no: "Opponent's deck" },
+        ops: [{ op: "reorderTop", n: 3 }],
+        otherwise: [{ op: "reorderTop", n: 3, side: "opponent" }],
+      },
+    ],
+  },
+};
+
+/** Hatterene — Magic Tentacle. */
+const MAGIC_TENTACLE: CardProgram = {
+  attack: {
+    1: [
+      { op: "discardDeckTop", whose: "eachPlayer", count: 1, recordAs: "discarded" },
+      {
+        op: "damageDefender",
+        base: 100,
+        per: 100,
+        count: "discarded",
+        countFilter: { kind: "trainerCard" },
+      },
+    ],
+  },
+};
+
+/** Machamp — "Forged Arms". */
+const FORGED_ARMS: CardProgram = {
+  passive: { suppressTargetEffectsOnAttack: true, ignoresResistanceOnAttack: true },
+};
+
+/** Hawlucha — "Overflowing Cheers". */
+const OVERFLOWING_CHEERS: CardProgram = {
+  passive: { seatAttackCostDiscount: { attack: "Gutsy Fight", amount: 1 } },
+};
+
+/** Falinks — "Unity Squad". */
+const UNITY_SQUAD: CardProgram = {
+  abilities: [
+    {
+      name: "Unity Squad",
+      oncePerTurn: true,
+      activeOnly: true,
+      playableIf: { kind: "yourBenchHasNameContaining", fragment: "Falinks" },
+      program: [
+        {
+          op: "attachFromDeck",
+          filter: { kind: "basicEnergy", energyType: "Fighting" },
+          max: 1,
+          each: true,
+          benchOnly: true,
+          targetNameContains: "Falinks",
+        },
+        { op: "shuffleDeck" },
+      ],
+    },
+  ],
+};
+
+/** Rapid Strike Urshifu — Surging Strikes. Asked only while the {W} Energy can be paid. */
+const SURGING_STRIKES: CardProgram = {
+  attack: {
+    0: [
+      {
+        op: "conditionGate",
+        cond: { kind: "yourActiveEnergyAtLeast", count: 1, energy: "Water" },
+        ops: [
+          {
+            op: "optional",
+            note: "Discard 1 {W} Energy from this Pokémon to also do 40 damage to each of your opponent's Benched Pokémon?",
+            ops: [
+              {
+                op: "discardEnergy",
+                from: "yourActive",
+                filter: { kind: "providesEnergy", energyType: "Water" },
+                count: 1,
+              },
+              { op: "spreadDamage", target: "opponentBench", amount: 40 },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+};
+
+/** Mega Glimmora ex — Toxic Gem. */
+const TOXIC_GEM: CardProgram = {
+  attack: {
+    0: [
+      {
+        op: "counterUntilRemainingHp",
+        target: "opponentChosen",
+        count: 2,
+        remainingHp: 60,
+        source: "attack",
+      },
+    ],
+  },
+};
+
+/** Mega Lucario Z ex — "Wave Seeker". */
+const WAVE_SEEKER: CardProgram = {
+  abilities: [
+    {
+      name: "Wave Seeker",
+      oncePerTurn: true,
+      activeOnly: true,
+      program: searchThenShuffle({
+        filter: { kind: "supporter" },
+        max: 1,
+        dest: "hand",
+        reveal: true,
+      }),
+    },
+  ],
+};
+
+/** Togedemaru ex — "Double Type". */
+const DOUBLE_TYPE_LIGHTNING_METAL: CardProgram = {
+  passive: { typesInPlay: ["Lightning", "Metal"] },
+};
+
+/** Orthworm — Dive and Resupply. */
+const DIVE_AND_RESUPPLY: CardProgram = {
+  attack: {
+    0: [
+      { op: "switchActive", recordAs: "moved" },
+      {
+        op: "recordGate",
+        slot: "moved",
+        ops: [
+          {
+            op: "attachEnergyFrom",
+            source: "discard",
+            energyType: "Metal",
+            toSelf: true,
+          },
+        ],
+      },
+    ],
+  },
+};
+
+/** Vibrava — "Quivering Feather". */
+const QUIVERING_FEATHER: CardProgram = {
+  discardFromHandAbility: {
+    name: "Quivering Feather",
+    program: [{ op: "reorderTop", n: 1, look: true }],
+  },
+};
+
+/** Flygon — Desert Wind. */
+const DESERT_WIND: CardProgram = {
+  attack: {
+    0: [
+      {
+        op: "optional",
+        note: "Shuffle 2 Energy attached to your opponent's Active Pokémon into their deck?",
+        ops: [
+          {
+            op: "discardEnergy",
+            from: "opponentActive",
+            filter: { kind: "anyEnergy" },
+            count: 2,
+            to: "deck",
+          },
+          { op: "shuffleDeck", whose: "opponent" },
+        ],
+      },
+    ],
+  },
+};
+
+/** Persian — "Big Bonus". */
+const BIG_BONUS: CardProgram = {
+  abilities: [
+    activated({
+      name: "Big Bonus",
+      playableIf: { kind: "yourPokemonWithAttackInPlayAtLeast", attack: "Pay Day", count: 2 },
+      program: [{ op: "drawCards", count: 2 }],
+    }),
+  ],
+};
+
+/** Kecleon — "Synchronized Body". */
+const SYNCHRONIZED_BODY: CardProgram = { passive: { typesInPlayFromBench: true } };
+
+/** Munchlax — Heavy March. */
+const HEAVY_MARCH: CardProgram = {
+  attack: {
+    0: searchThenShuffle({
+      filter: { kind: "retreatCostPokemon", cost: 4 },
+      max: 3,
+      dest: "hand",
+      reveal: true,
+    }),
+  },
+};
+
+/** Regigigas — Iron Hammer of Destruction. */
+const IRON_HAMMER_OF_DESTRUCTION: CardProgram = {
+  attack: {
+    0: [
+      { op: "discardDeckTop", whose: "self", count: 10, upTo: true, recordAs: "discarded" },
+      { op: "damageDefender", base: 120, per: 10, count: "discarded" },
+    ],
+  },
+};
+
+/** Bonding Sash (Tool). */
+const BONDING_SASH: CardProgram = {
+  triggered: [
+    {
+      name: "Bonding Sash",
+      trigger: "onHolderKnockedOut",
+      holder: { kind: "megaEvolutionEx" },
+      program: searchThenShuffle({ filter: { kind: "anyCard" }, max: 1, dest: "hand" }),
+    },
+  ],
+};
+
+/** Korrina's Determination (Supporter). */
+const KORRINAS_DETERMINATION: CardProgram = {
+  trainer: [
+    {
+      op: "boostSideAttacksThisTurn",
+      amount: 20,
+      perOpponentPrizeTaken: true,
+      target: { kind: "anyPokemon" },
+      attacker: { kind: "megaEvolutionEx" },
+    },
+  ],
+};
+
+/** Crasher Wake's Passion (Supporter). */
+const CRASHER_WAKES_PASSION: CardProgram = {
+  trainer: [
+    {
+      op: "returnBenched",
+      whose: "self",
+      dest: "deck",
+      includeActive: true,
+      filter: { kind: "typedPokemon", pokemonType: "Water" },
+    },
+  ],
+};
+
+/** Reporter (Supporter). */
+const REPORTER: CardProgram = {
+  trainer: [
+    { op: "drawCards", count: 2 },
+    { op: "revealOpponentHand" },
+    { op: "reorderTop", n: 1, side: "opponent", look: true },
+  ],
+};
+
+/** Fighting Arena (Stadium). */
+const FIGHTING_ARENA: CardProgram = {
+  stadium: {
+    ability: {
+      label: "Heal 20 damage from each of your Pokémon without a Rule Box",
+      program: [{ op: "healEach", amount: 20, noRuleBox: true }],
+    },
+  },
+};
+
 const REGISTRY: Readonly<Record<string, CardProgram>> = {
   // Professor's Research (SV base prints)
   "sv01-189": PROFESSORS_RESEARCH,
@@ -9031,6 +9425,37 @@ const REGISTRY: Readonly<Record<string, CardProgram>> = {
   "sv10-145": X_BOOT, // Steven's Metagross ex — "X-Boot"
   "sv10.5b-081": ENERGY_COIN, // Energy Coin — two-coin gate, then search a Basic Energy and attach it
   "sv09-107": AUTO_HEAL, // Magearna — "Auto Heal", the self direction's first printing
+  // Aura Seeker
+  "M7-003": ACID_TRAP, // Victreebel
+  "M7-013": ILLUSION, // Ninetales
+  "M7-016": GUSHING_PUMP, // Blastoise
+  "M7-018": HOT_BLOODED_HEAD, // Quagsire
+  "M7-020": HUSTLE_SCREW, // Floatzel ex
+  "M7-025": DUAL_BLOW, // Pawmot
+  "M7-027": ENERGY_LEAP, // Xatu
+  "M7-030": BLOODY_FEAR, // Mega Absol Z ex
+  "M7-031": MEGA_PROTECTOR, // Sigilyph ex
+  "M7-034": FUTURE_SIGHT_EITHER_DECK, // Hatenna
+  "M7-036": MAGIC_TENTACLE, // Hatterene
+  "M7-039": FORGED_ARMS, // Machamp
+  "M7-046": OVERFLOWING_CHEERS, // Hawlucha
+  "M7-047": UNITY_SQUAD, // Falinks
+  "M7-050": SURGING_STRIKES, // Rapid Strike Urshifu
+  "M7-054": TOXIC_GEM, // Mega Glimmora ex
+  "M7-057": WAVE_SEEKER, // Mega Lucario Z ex
+  "M7-059": DOUBLE_TYPE_LIGHTNING_METAL, // Togedemaru ex
+  "M7-062": DIVE_AND_RESUPPLY, // Orthworm
+  "M7-063": QUIVERING_FEATHER, // Vibrava
+  "M7-064": DESERT_WIND, // Flygon
+  "M7-070": BIG_BONUS, // Persian
+  "M7-071": SYNCHRONIZED_BODY, // Kecleon
+  "M7-072": HEAVY_MARCH, // Munchlax
+  "M7-073": IRON_HAMMER_OF_DESTRUCTION, // Regigigas
+  "M7-074": BONDING_SASH, // Bonding Sash
+  "M7-075": KORRINAS_DETERMINATION, // Korrina's Determination
+  "M7-076": CRASHER_WAKES_PASSION, // Crasher Wake's Passion
+  "M7-077": REPORTER, // Reporter
+  "M7-078": FIGHTING_ARENA, // Fighting Arena
 };
 
 Object.freeze(REGISTRY);

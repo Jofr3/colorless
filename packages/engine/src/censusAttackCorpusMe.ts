@@ -14,10 +14,12 @@ const CORPUS_ME = `
 7 Attach up to 3 Basic {F} Energy cards from your discard pile to your Benched Pokémon in any way you like.
 5 Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon.
 2 Choose 1 of your Benched N's Pokémon's attacks and use it as this attack.
+1 Choose 1 of your opponent's Active Mega Evolution Pokémon ex's attacks and use it as this attack.
 1 Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack.
 2 Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack.
 2 Choose 1 of your opponent's Active Tera Pokémon's attacks and use it as this attack.
 2 Choose 1 of your opponent's Pokémon and flip a coin for each of your Pokémon in play that has "Tauros" in its name. This attack does 50 damage to the chosen Pokémon for each heads. (Don't apply Weakness and Resistance for Benched Pokémon.)
+1 Choose 2 of your opponent's Pokémon. Put damage counters on each of them until its remaining HP is 60.
 2 Choose Basic {L} Energy cards from your discard pile up to the amount of Energy attached to all of your opponent's Pokémon and attach them to your {L} Pokémon in any way you like.
 3 Choose a Pokémon in play (yours or your opponent's) that has the least HP remaining, except for this Pokémon, and it is Knocked Out.
 1 Choose a random card from your opponent's hand, and your opponent reveals that card and shuffles it into their deck.
@@ -27,13 +29,14 @@ const CORPUS_ME = `
 1 Discard 2 Energy from this Pokémon, and this attack does 120 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 2 Discard 2 Energy from this Pokémon, and this attack does 60 damage to each of 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 1 Discard 2 Energy from this Pokémon, and your opponent's Active Pokémon is now Paralyzed.
-18 Discard 2 Energy from this Pokémon.
+19 Discard 2 Energy from this Pokémon.
 1 Discard 2 {F} Energy from this Pokémon.
 1 Discard 2 {L} Energy from this Pokémon.
 3 Discard 3 Energy from this Pokémon, and this attack does 280 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 5 Discard 3 Energy from this Pokémon.
 2 Discard 4 Basic {R} Energy cards from your hand. If you can't discard 4 cards in this way, this attack does nothing.
 2 Discard a Stadium in play.
+1 Discard a Stadium in play. If you can't, this attack does nothing.
 6 Discard a random card from your opponent's hand.
 3 Discard a random card from your opponent's hand. Discard the top card of your opponent's deck.
 1 Discard a {L} Energy from this Pokémon.
@@ -45,22 +48,24 @@ const CORPUS_ME = `
 1 Discard all Energy from this Pokémon, and this attack does 90 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 16 Discard all Energy from this Pokémon.
 1 Discard all Energy from this Pokémon. Heal all damage from 1 of your Benched Pokémon.
+1 Discard all Energy from this Pokémon. This attack also does 100 damage to 1 of your opponent's Benched Pokémon.
 2 Discard all Energy from this Pokémon. Your opponent's Active Pokémon is now Paralyzed.
 3 Discard all Pokémon Tools and Special Energy from all of your opponent's Pokémon.
 1 Discard all {L} Energy from this Pokémon, and this attack does 90 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
-16 Discard an Energy from this Pokémon.
+17 Discard an Energy from this Pokémon.
 4 Discard an Energy from your opponent's Active Pokémon.
 2 Discard any amount of Basic Energy from this Pokémon, and this attack does 60 damage for each card you discarded in this way.
 6 Discard any amount of {R} Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way.
 1 Discard random cards from your opponent's hand until they have 5 cards in their hand.
-2 Discard the top 2 cards of your deck.
+3 Discard the top 2 cards of your deck.
 5 Discard the top 2 cards of your opponent's deck.
 2 Discard the top 3 cards of your deck and put 1 of them into your hand.
 2 Discard the top 6 cards of your deck, and this attack does 100 damage for each Basic {W} Energy card that you discarded in this way.
 1 Discard the top 6 cards of your deck, and this attack does 60 damage for each Basic {W} Energy card you discarded in this way.
+1 Discard the top card of each player's deck. This attack does 100 more damage for each Trainer card discarded in this way.
 1 Discard the top card of your deck, and if that card is a Supporter card, use the effect of that card as the effect of this attack.
-2 Discard the top card of your deck.
-4 Discard the top card of your opponent's deck.
+3 Discard the top card of your deck.
+5 Discard the top card of your opponent's deck.
 1 Discard up to 2 Basic {M} Energy cards from your hand, and this attack does 40 damage for each card you discarded in this way.
 3 Discard up to 2 Energy cards from this Pokémon, and this attack does 120 damage for each card you discarded in this way.
 1 Discard up to 2 Energy cards from your hand, and this attack does 60 damage for each card you discarded in this way.
@@ -68,7 +73,7 @@ const CORPUS_ME = `
 1 Double the number of damage counters on each of your opponent's Pokémon.
 12 Draw 2 cards.
 1 Draw 3 cards.
-17 Draw a card.
+19 Draw a card.
 2 Draw cards until you have 7 cards in your hand.
 1 During your next turn, attacks used by this Pokémon do 120 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).
 2 During your next turn, attacks used by this Pokémon do 150 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).
@@ -85,11 +90,12 @@ const CORPUS_ME = `
 1 During your next turn, this Pokémon can't use Impact Blow.
 7 During your next turn, this Pokémon can't use Mega Brave.
 2 During your next turn, this Pokémon can't use Slashing Strike.
-15 During your next turn, this Pokémon can't use attacks.
+17 During your next turn, this Pokémon can't use attacks.
+1 During your next turn, this Pokémon's Full Power Needle attack's base damage is 60.
 1 During your next turn, this Pokémon's Mochi Rush attack does 50 more damage (before applying Weakness and Resistance).
 1 During your opponent's next turn, Energy can't be attached from your opponent's hand to the Defending Pokémon.
 2 During your opponent's next turn, attacks used by the Defending Pokémon do 20 less damage (before applying Weakness and Resistance).
-2 During your opponent's next turn, attacks used by the Defending Pokémon do 30 less damage (before applying Weakness and Resistance).
+3 During your opponent's next turn, attacks used by the Defending Pokémon do 30 less damage (before applying Weakness and Resistance).
 2 During your opponent's next turn, attacks used by the Defending Pokémon do 50 less damage (before applying Weakness and Resistance).
 1 During your opponent's next turn, if the Defending Pokémon tries to use an attack, your opponent flips 2 coins. If either of them is tails, that attack doesn't happen.
 2 During your opponent's next turn, if the Defending Pokémon tries to use an attack, your opponent flips a coin. If tails, that attack doesn't happen.
@@ -104,6 +110,7 @@ const CORPUS_ME = `
 1 During your opponent's next turn, the Defending Pokémon can't retreat. During your next turn, the Defending Pokémon takes 100 more damage from attacks (after applying Weakness and Resistance).
 6 During your opponent's next turn, the Defending Pokémon can't use attacks.
 3 During your opponent's next turn, they can't play any Item cards from their hand.
+1 During your opponent's next turn, they can't play any Special Energy or Stadium cards from their hand.
 1 During your opponent's next turn, this Pokémon takes 100 less damage from attacks from Evolution Pokémon (after applying Weakness and Resistance).
 1 During your opponent's next turn, this Pokémon takes 100 more damage from attacks (after applying Weakness and Resistance).
 1 During your opponent's next turn, this Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance).
@@ -121,14 +128,14 @@ const CORPUS_ME = `
 1 Flip 2 coins. If both of them are heads, this attack does 150 more damage.
 5 Flip 2 coins. This attack does 10 damage for each heads.
 1 Flip 2 coins. This attack does 20 damage for each heads.
-1 Flip 2 coins. This attack does 30 damage for each heads.
+2 Flip 2 coins. This attack does 30 damage for each heads.
 3 Flip 2 coins. This attack does 70 damage for each heads.
 1 Flip 3 coins. Attach an amount of Basic Energy up to the number of heads from your discard pile to your Benched Pokémon in any way you like.
 1 Flip 3 coins. For each heads, discard an Energy from your opponent's Active Pokémon.
 2 Flip 3 coins. For each heads, search your deck for up to 2 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck.
 1 Flip 3 coins. If all of them are heads, Knock Out 1 of your opponent's Pokémon.
 2 Flip 3 coins. If any of them are heads, your opponent reveals their hand. For each heads, choose a card you find there and shuffle it into your opponent's deck.
-3 Flip 3 coins. This attack does 10 damage for each heads.
+4 Flip 3 coins. This attack does 10 damage for each heads.
 3 Flip 3 coins. This attack does 20 damage for each heads.
 2 Flip 3 coins. This attack does 50 damage for each heads.
 1 Flip 4 coins. This attack does 10 damage for each heads.
@@ -144,7 +151,7 @@ const CORPUS_ME = `
 1 Flip a coin until you get tails. Search your deck for an amount of Basic Energy up to the number of heads and attach it to this Pokémon. Then, shuffle your deck.
 1 Flip a coin until you get tails. Search your deck for an amount of Basic {L} Energy up to the number of heads and attach it to this Pokémon. Then, shuffle your deck.
 1 Flip a coin until you get tails. This attack does 100 more damage for each heads.
-2 Flip a coin until you get tails. This attack does 20 damage for each heads.
+3 Flip a coin until you get tails. This attack does 20 damage for each heads.
 1 Flip a coin until you get tails. This attack does 30 damage for each heads.
 2 Flip a coin until you get tails. This attack does 30 more damage for each heads.
 4 Flip a coin until you get tails. This attack does 50 more damage for each heads.
@@ -152,7 +159,7 @@ const CORPUS_ME = `
 1 Flip a coin. If heads, choose a Special Condition. Your opponent's Active Pokémon is now affected by that Special Condition.
 4 Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon.
 1 Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks.
-11 Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon.
+12 Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon.
 1 Flip a coin. If heads, during your opponent's next turn, the Defending Pokémon can't retreat.
 2 Flip a coin. If heads, search your deck for a Pokémon and switch it with this Pokémon. Any attached cards, damage counters, Special Conditions, turns in play, and any other effects remain on the new Pokémon. If you switched a Pokémon in this way, put this card into your deck. Then, shuffle your deck.
 1 Flip a coin. If heads, search your deck for a card and put it into your hand. Then, shuffle your deck.
@@ -161,11 +168,12 @@ const CORPUS_ME = `
 16 Flip a coin. If heads, this attack does 20 more damage.
 2 Flip a coin. If heads, this attack does 30 more damage.
 1 Flip a coin. If heads, this attack does 50 more damage.
+1 Flip a coin. If heads, this attack does 60 more damage.
 1 Flip a coin. If heads, this attack does 70 more damage.
 1 Flip a coin. If heads, this attack does 80 more damage.
-21 Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.
+22 Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.
 4 Flip a coin. If tails, during your next turn, this Pokémon can't use attacks.
-9 Flip a coin. If tails, this attack does nothing.
+10 Flip a coin. If tails, this attack does nothing.
 1 Flip a coin. If tails, this attack does nothing. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon.
 6 For each of your Benched Pokémon, search your deck for a Basic {P} Energy card and attach it to that Pokémon. Then, shuffle your deck.
 5 For each of your opponent's Pokémon, flip a coin. If heads, this attack does 150 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
@@ -174,7 +182,7 @@ const CORPUS_ME = `
 7 Heal 20 damage from this Pokémon.
 2 Heal 30 damage from 1 of your Pokémon.
 3 Heal 30 damage from each Pokémon (both yours and your opponent's).
-14 Heal 30 damage from this Pokémon.
+15 Heal 30 damage from this Pokémon.
 1 Heal 50 damage from each of your Pokémon.
 3 Heal 50 damage from this Pokémon.
 1 Heal 80 damage from 1 of your Benched Pokémon.
@@ -253,12 +261,13 @@ const CORPUS_ME = `
 1 If your opponent's Active Pokémon already has any damage counters on it, this attack does 80 more damage.
 1 If your opponent's Active Pokémon already has any damage counters on it, this attack does 90 more damage.
 2 If your opponent's Active Pokémon already has any damage counters on it, this attack's base damage is 30.
+1 If your opponent's Active Pokémon has a Pokémon Tool attached, this attack does 80 more damage.
 3 If your opponent's Active Pokémon has exactly 6 damage counters on it, that Pokémon is Knocked Out.
 1 If your opponent's Active Pokémon has no Retreat Cost, this attack does 80 more damage.
 2 If your opponent's Active Pokémon is Burned, this attack does 160 more damage.
 1 If your opponent's Active Pokémon is Poisoned, this attack does 50 more damage.
 3 If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage.
-1 If your opponent's Active Pokémon is a Pokémon ex, this attack does 120 more damage.
+2 If your opponent's Active Pokémon is a Pokémon ex, this attack does 120 more damage.
 2 If your opponent's Active Pokémon is a Pokémon ex, this attack does 80 more damage.
 1 If your opponent's Active Pokémon is a Pokémon ex, this attack does 90 more damage.
 1 If your opponent's Active Pokémon is a Stage 2 Pokémon, this attack does 140 more damage.
@@ -273,11 +282,12 @@ const CORPUS_ME = `
 3 If your opponent's Pokémon is Knocked Out by damage from this attack, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon.
 1 If your opponent's Pokémon is Knocked Out by damage from this attack, take 1 more Prize card.
 2 Knock Out each of your opponent's Pokémon that has 50 HP or less remaining.
+1 Look at the top 3 cards of either player's deck and put them back in any order.
 1 Look at the top 6 cards of your deck, and you may reveal any number of Pokémon you find there and put them into your hand. Shuffle the other cards back into your deck.
 1 Look at the top 9 cards of your deck, and you may put any number of Pokémon you find there onto your Bench. Shuffle the other cards back into your deck.
 1 Move a {W} Energy from this Pokémon to 1 of your Benched Pokémon.
 1 Move all damage counters from 1 of your Benched Pokémon to your opponent's Active Pokémon.
-6 Move an Energy from this Pokémon to 1 of your Benched Pokémon.
+7 Move an Energy from this Pokémon to 1 of your Benched Pokémon.
 1 Place 1 damage counter on 1 of your opponent's Pokémon.
 1 Place 1 damage counter on your opponent's Active Pokémon.
 2 Place 13 damage counters on 1 of your opponent's Pokémon.
@@ -287,6 +297,7 @@ const CORPUS_ME = `
 1 Place 5 damage counters on 1 of your opponent's Pokémon.
 1 Place damage counters on your opponent's Active Pokémon until its remaining HP is 50.
 1 Put 2 {R} Energy attached to this Pokémon into your hand.
+1 Put 3 damage counters on your opponent's Pokémon in any way you like.
 1 Put 6 damage counters on your opponent's Benched Pokémon in any way you like.
 1 Put an Energy attached to this Pokémon into your hand.
 6 Put this Pokémon and all attached cards into your hand.
@@ -297,11 +308,12 @@ const CORPUS_ME = `
 2 Reveal any number of Pokémon from your hand, and this attack does 30 damage for each different type of Pokémon you revealed in this way.
 6 Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards.
 1 Reveal the top 5 cards of your opponent's deck. You may choose any number of Basic Pokémon you find there and put those Pokémon onto their Bench. Your opponent shuffles the other cards back into their deck.
+1 Search your deck for a Basic Energy card and attach it to 1 of your {N} Pokémon. Then, shuffle your deck.
 1 Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck.
 2 Search your deck for a Basic {G} Energy card and attach it to this Pokémon. Then, shuffle your deck.
 1 Search your deck for a Pokémon Tool card, reveal it, and put it into your hand. Then, shuffle your deck.
-6 Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
-5 Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck.
+7 Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.
+6 Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck.
 3 Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck.
 2 Search your deck for an Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck.
 1 Search your deck for an Energy card and attach it to 1 of your Benched {G} Pokémon. Then, shuffle your deck.
@@ -320,8 +332,10 @@ const CORPUS_ME = `
 2 Search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck.
 1 Search your deck for up to 3 Basic Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck.
 1 Search your deck for up to 3 Basic Energy cards of different types and attach them to your Tera Pokémon in any way you like. Then, shuffle your deck.
+1 Search your deck for up to 3 Basic Pokémon and put them onto your Bench. Then, shuffle your deck.
 1 Search your deck for up to 3 Basic {P} Pokémon and put them onto your Bench. Then, shuffle your deck.
 1 Search your deck for up to 3 Lampent and put them onto your Bench. Then, shuffle your deck.
+1 Search your deck for up to 3 Pokémon that have a Retreat Cost of 4, reveal them, and put them into your hand. Then, shuffle your deck.
 4 Search your deck for up to 3 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.
 1 Search your deck for up to 3 in any combination of {G} Pokémon and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck.
 3 Search your deck for up to 4 Basic {P} Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck.
@@ -331,13 +345,14 @@ const CORPUS_ME = `
 5 Shuffle your hand into your deck. Then, draw 6 cards.
 3 Switch in 1 of your opponent's Benched Pokémon to the Active Spot.
 1 Switch in 1 of your opponent's Benched Pokémon to the Active Spot. This attack does 40 damage to the new Active Pokémon.
-8 Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)
+9 Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)
 13 Switch this Pokémon with 1 of your Benched Pokémon.
+1 Switch this Pokémon with 1 of your Benched Pokémon. If you do, attach a Basic {M} Energy card from your discard pile to this Pokémon.
 1 Switch this Pokémon with 1 of your Benched Pokémon. If you do, switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)
 2 Switch this Pokémon with 1 of your Benched {L} Pokémon.
 1 The Defending Pokémon's Weakness is now {L} until the end of your next turn. (Apply Weakness as ×2.)
 14 This Pokémon also does 10 damage to itself.
-2 This Pokémon also does 20 damage to itself.
+6 This Pokémon also does 20 damage to itself.
 14 This Pokémon also does 30 damage to itself.
 2 This Pokémon also does 50 damage to itself.
 7 This Pokémon also does 60 damage to itself.
@@ -361,6 +376,7 @@ const CORPUS_ME = `
 2 This attack also does 60 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 2 This attack does 10 damage for each card in your hand.
 2 This attack does 10 damage for each damage counter on all of your Benched Cynthia's Pokémon. This attack's damage isn't affected by Weakness.
+1 This attack does 10 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 2 This attack does 10 less damage for each damage counter on this Pokémon.
 1 This attack does 10 more damage for each damage counter on all of your opponent's Pokémon.
 3 This attack does 10 more damage for each damage counter on this Pokémon.
@@ -370,12 +386,14 @@ const CORPUS_ME = `
 1 This attack does 180 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 1 This attack does 20 damage for each Basic {W} Energy card in your discard pile. Then, shuffle those cards into your deck.
 2 This attack does 20 damage for each Energy attached to all of your opponent's Pokémon.
+1 This attack does 20 damage for each card in your hand.
 1 This attack does 20 damage for each card in your opponent's hand.
 3 This attack does 20 damage for each damage counter on this Pokémon.
-3 This attack does 20 damage for each damage counter on your opponent's Active Pokémon.
+4 This attack does 20 damage for each damage counter on your opponent's Active Pokémon.
 4 This attack does 20 damage for each of your Pokémon in play.
 1 This attack does 20 damage to 1 of your opponent's Pokémon for each {G} Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 1 This attack does 20 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
+1 This attack does 20 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 1 This attack does 20 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Your opponent's Active Pokémon is now Asleep.
 4 This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's).
 1 This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon.
@@ -386,10 +404,12 @@ const CORPUS_ME = `
 2 This attack does 30 damage for each Basic {R} Energy card in your discard pile. Then, shuffle those cards into your deck.
 2 This attack does 30 damage for each Energy attached to all Pokémon.
 1 This attack does 30 damage for each Pokémon Tool attached to all of your Pokémon.
+1 This attack does 30 damage for each card in your opponent's hand.
 1 This attack does 30 damage for each of your Benched Pokémon that has a maximum HP of 30.
 2 This attack does 30 damage for each of your Pokémon in play.
 1 This attack does 30 damage for each of your Team Rocket's Pokémon in play.
 1 This attack does 30 damage for each {C} in your opponent's Active Pokémon's Retreat Cost.
+1 This attack does 30 damage for each {N} Pokémon in your discard pile.
 2 This attack does 30 damage for each {P} Energy attached to all of your Pokémon.
 1 This attack does 30 damage for each {W} Energy attached to this Pokémon. Switch this Pokémon with 1 of your Benched Pokémon.
 3 This attack does 30 damage to 1 of your opponent's Pokémon for each damage counter on that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
@@ -410,12 +430,14 @@ const CORPUS_ME = `
 2 This attack does 40 damage for each of your Pokémon in play that has the Round attack.
 1 This attack does 40 damage for each of your Pokémon that has "Tauros" in its name that has any damage counters on it.
 1 This attack does 40 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
-5 This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon.
+6 This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon.
 3 This attack does 40 more damage for each damage counter on this Pokémon.
 2 This attack does 40 more damage for each of your Benched Pokémon that has any {R} Energy attached.
 1 This attack does 40 more damage for each {P} Energy attached to this Pokémon.
 1 This attack does 40 more damage for each {R} Energy attached to this Pokémon.
 3 This attack does 50 damage for each card in your opponent's hand.
+1 This attack does 50 damage for each of your opponent's Basic Pokémon in play.
+1 This attack does 50 damage for each of your opponent's Evolution Pokémon in play.
 3 This attack does 50 damage for each type of Basic Energy attached to all of your Pokémon.
 6 This attack does 50 damage for each {P} Energy attached to all of your Pokémon.
 3 This attack does 50 damage for each {R} Energy and each {L} Energy attached to all of your Pokémon.
@@ -423,10 +445,13 @@ const CORPUS_ME = `
 2 This attack does 50 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 3 This attack does 50 damage to each of your opponent's Pokémon ex. (Don't apply Weakness and Resistance for Benched Pokémon.)
 1 This attack does 50 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) This Pokémon also does 130 damage to itself.
+1 This attack does 50 less damage for each {C} in your opponent's Active Pokémon's Retreat Cost.
+1 This attack does 50 more damage for each Special Condition affecting your opponent's Active Pokémon.
 2 This attack does 50 more damage for each of your Benched Pokémon that has any damage counters on it.
 1 This attack does 50 more damage for each of your opponent's Pokémon in play that has an Ability.
 3 This attack does 50 more damage for each {C} in your opponent's Active Pokémon's Retreat Cost.
 3 This attack does 50 more damage for each {G} Energy attached to this Pokémon.
+1 This attack does 60 damage for each of your Benched Mega Evolution Pokémon ex.
 4 This attack does 60 damage for each {L} Energy attached to this Pokémon.
 3 This attack does 60 damage to each of 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 1 This attack does 60 less damage for each Energy attached to your opponent's Active Pokémon.
@@ -440,13 +465,16 @@ const CORPUS_ME = `
 2 This attack does 80 more damage for each Energy attached to your opponent's Active Pokémon.
 5 This attack's damage isn't affected by Resistance.
 5 This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon.
-8 This attack's damage isn't affected by any effects on your opponent's Active Pokémon.
+9 This attack's damage isn't affected by any effects on your opponent's Active Pokémon.
 3 You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like.
+1 You may discard 1 {D} Energy from this Pokémon. If you do, this attack does 140 more damage.
+1 You may discard 1 {W} Energy from this Pokémon. If you do, this attack also does 40 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)
 3 You may discard 2 {L} Energy from this Pokémon and make your opponent's Active Pokémon Paralyzed.
 1 You may discard 3 {M} Energy from this Pokémon and have this attack do 150 more damage.
 2 You may discard all Energy from this Pokémon and have this attack do 130 more damage.
 1 You may discard any number of Supporter cards that have "Team Rocket" in their name from your hand, and this attack does 60 damage for each card you discarded in this way.
 1 You may discard any number of cards from your hand.
+1 You may discard up to 10 cards from the top of your deck. This attack does 10 more damage for each card you discarded in this way.
 2 You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way.
 4 You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way.
 1 You may draw cards until you have 5 cards in your hand.
@@ -454,9 +482,12 @@ const CORPUS_ME = `
 1 You may have this Pokémon also do 60 damage to itself and make your opponent's Active Pokémon Paralyzed.
 1 You may move an Energy from your opponent's Active Pokémon to 1 of their Benched Pokémon.
 5 You may put a {W} Energy attached to this Pokémon into your hand and have this attack do 80 more damage.
+1 You may reveal a Crasher Wake's Passion card from your hand. If you do, this attack does 120 more damage.
+1 You may reveal any number of Crasher Wake's Passion cards from your hand. This attack does 100 more damage for each card you revealed in this way. Then, shuffle the revealed cards into your deck.
 1 You may search your deck for a card and put it into your hand. Then, shuffle your deck.
 1 You may search your deck for any number of Pokémon that have "Rotom" in their name and put them onto your Bench. Then, shuffle your deck.
 2 You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck.
+1 You may shuffle 2 Energy attached to your opponent's Active Pokémon into their deck.
 1 You may shuffle all Energy attached to this Pokémon into your deck and have this attack do 80 more damage.
 2 You may shuffle this Pokémon and all attached cards into your deck.
 8 You may switch this Pokémon with 1 of your Benched Pokémon.
@@ -466,15 +497,16 @@ const CORPUS_ME = `
 3 Your opponent reveals their hand, and you discard a card you find there.
 1 Your opponent reveals their hand, and you put an Item card you find there on the bottom of your opponent's deck.
 1 Your opponent reveals their hand.
+1 Your opponent reveals their hand. Put up to 3 Basic Pokémon you find there onto your opponent's Bench.
 2 Your opponent shuffles their hand into their deck and draws 4 cards.
 4 Your opponent's Active Pokémon is now Asleep and Poisoned.
 6 Your opponent's Active Pokémon is now Asleep.
 3 Your opponent's Active Pokémon is now Burned and Confused.
 2 Your opponent's Active Pokémon is now Burned and Poisoned. Switch this Pokémon with 1 of your Benched Pokémon.
-9 Your opponent's Active Pokémon is now Burned.
+10 Your opponent's Active Pokémon is now Burned.
 3 Your opponent's Active Pokémon is now Confused and Poisoned.
-10 Your opponent's Active Pokémon is now Confused.
-8 Your opponent's Active Pokémon is now Poisoned.
+12 Your opponent's Active Pokémon is now Confused.
+10 Your opponent's Active Pokémon is now Poisoned.
 3 Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, place 16 damage counters on that Pokémon instead of 1.
 1 Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, place 4 damage counters on that Pokémon instead of 1.
 2 Your opponent's Active Pokémon is now Poisoned. During your opponent's next turn, that Pokémon can't retreat.

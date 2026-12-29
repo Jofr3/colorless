@@ -126,8 +126,12 @@ export function returnBenchedNote(op: OpOf<"returnBenched">): string {
     return "Shuffle which of your opponent's Benched Pokémon into their deck?";
   }
   // Scoop Up Cyclone: Active included.
-  if (op.includeActive === true)
-    return "Put which of your Pokémon and all attached cards into your hand?";
+  if (op.includeActive === true) {
+    const returned = op.filter === undefined ? "Pokémon" : retrieveNoun(op.filter).plural;
+    return op.dest === "deck"
+      ? `Shuffle which of your ${returned} and all attached cards into your deck?`
+      : `Put which of your ${returned} and all attached cards into your hand?`;
+  }
   return op.dest === "deck"
     ? "Shuffle which of your Benched Pokémon into your deck?"
     : "Put which of your Benched Pokémon into your hand?";
@@ -266,6 +270,10 @@ export function handCostAction(op: OpOf<"payFromHand">, other: boolean): string 
     played Trainer has already left the hand by the time this is asked, so every
     offered card IS another one and the printed "other" is not repeated here. */
 export function payFromHandNote(op: OpOf<"payFromHand">): string {
+  // Hustle Screw: the cards are revealed on their way into the deck.
+  if (op.reveal === true && op.filter !== undefined) {
+    return `Reveal any number of ${retrieveNoun(op.filter).plural} from your hand and shuffle them into your deck.`;
+  }
   const action = handCostAction(op, false);
   return `${action.charAt(0).toUpperCase()}${action.slice(1)}.`;
 }
@@ -568,6 +576,8 @@ export function attachTargetNoun(riders: AttachTargetRiders): string {
   // it with a type or owner.
   if (riders.stage2Only === true) return `${zone}Stage 2 Pokémon`;
   if (riders.targetNames !== undefined) return `${zone}${riders.targetNames.join(" and ")}`;
+  if (riders.targetNameContains !== undefined)
+    return `${zone}Pokémon that has "${riders.targetNameContains}" in its name`;
   if (riders.targetToolNamed !== undefined)
     return `${zone}Pokémon that has a ${riders.targetToolNamed} attached`;
   // No type: the bare noun.
@@ -676,6 +686,10 @@ export function attachEachFromDiscardNote(op: OpOf<"attachFromDiscard">): string
  * is dropped because the prompt itself is the offer.
  */
 export function attachFromHandNote(op: OpOf<"attachFromHand">): string {
+  // Energy Leap: the controller picks from the revealed opposing hand.
+  if (op.whose === "opponent" && op.chooser === "you") {
+    return `Attach ${retrieveNoun(op.filter).singular} from your opponent's hand to 1 of their Pokémon.`;
+  }
   // The printed "to this Pokémon": a single target row cannot convey that the destination is not a
   // choice, and "in any way you like" would describe a split the validator cannot produce.
   if (op.toSelf === true) {
@@ -964,6 +978,11 @@ export function retrieveNoun(filter: CardFilter): { singular: string; plural: st
       return {
         singular: `a Pokémon that has the ${filter.attack} attack`,
         plural: `Pokémon that have the ${filter.attack} attack`,
+      };
+    case "retreatCostPokemon":
+      return {
+        singular: `a Pokémon that has a Retreat Cost of ${String(filter.cost)}`,
+        plural: `Pokémon that have a Retreat Cost of ${String(filter.cost)}`,
       };
     case "pokemonNameContaining":
       // The printed "Pokémon … that has "Koffing" in its name". The quotation marks are printed;

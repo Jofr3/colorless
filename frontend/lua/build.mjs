@@ -56,6 +56,29 @@ mkdirSync(stage);
 // Vite's public dir: served at /love/ by the dev server and copied into
 // dist/love/ by the production build. Generated, so gitignored.
 const output = join(root, "public/love");
+
+/**
+ * love.js strips the input folder from each path with a regular expression, which a Windows path's
+ * backslashes break; there the packed names and folders are made relative to the game here.
+ * @param {string} gameJs
+ */
+function withGamePaths(gameJs) {
+  if (sep === "/") return gameJs;
+  const root = stage.split(sep).join("/");
+  return gameJs
+    .replaceAll(`FS_createPath']('${root}', `, "FS_createPath']('/', ")
+    .replaceAll(`FS_createPath']('${root}/`, "FS_createPath']('/")
+    .replace(
+      /"filename":("(?:[^"\\]|\\.)*")/g,
+      (/** @type {string} */ _, /** @type {string} */ name) => {
+        const path = JSON.parse(name).split(sep).join("/");
+        if (!path.startsWith(`${root}/`))
+          throw new Error(`love.js packed ${path} from outside ${root}`);
+        return `"filename":${JSON.stringify(path.slice(root.length))}`;
+      },
+    );
+}
+
 /** Copies the finished build into `to`. A running Vite that sees a file unlinked can miss its
     re-add and serve index.html for it, and one written in place can be read half-written, so each
     changed file is renamed over the old one; an unchanged file is not touched. versions.json goes
@@ -227,7 +250,7 @@ try {
   const gameData = readFileSync(join(built, "game.data"));
   writeFileSync(join(built, "game.data.gz"), gzipSync(gameData, { level: 9 }));
   const loader = "function fetchRemotePackage(packageName, packageSize, callback, errback) {";
-  const gameJs = readFileSync(join(built, "game.js"), "utf8");
+  const gameJs = withGamePaths(readFileSync(join(built, "game.js"), "utf8"));
   if (gameJs.split(loader).length !== 2)
     throw new Error(`love.js's game.js no longer has exactly one \`${loader}\`; update build.mjs`);
   writeFileSync(

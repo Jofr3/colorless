@@ -1,6 +1,6 @@
 import type { ApplyResult } from "./actions";
 import { ok } from "./actions";
-import { topCardOf, topUid } from "./cards";
+import { matchesFilter, topCardOf, topUid } from "./cards";
 import { disabledAbilityUids, toolsInEffect } from "./continuous";
 import type { GameEvent } from "./events";
 import { recoverStatuses, settleProgram } from "./flow";
@@ -343,7 +343,11 @@ export function koHolderToolTriggersOf(state: GameState, body: InPlayPokemon): s
     const id = state.cardIdByUid[toolUid];
     return (
       id !== undefined &&
-      (programFor(id)?.triggered ?? []).some((ability) => ability.trigger === "onHolderKnockedOut")
+      (programFor(id)?.triggered ?? []).some(
+        ({ trigger, holder }) =>
+          trigger === "onHolderKnockedOut" &&
+          (holder === undefined || matchesFilter(topCardOf(state, body), holder)),
+      )
     );
   });
 }

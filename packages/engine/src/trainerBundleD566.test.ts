@@ -812,6 +812,8 @@ describe("§4 — Team Rocket's Watchtower: the first Stadium-sourced Ability lo
       "damageReductionAfterWRIfType",
       "preventDamageFromType",
       "typesInPlay",
+      // Kecleon is printed {C} and keeps its printed type, so the Watchtower's read holds for it.
+      "typesInPlayFromBench",
       "typesInPlayWhileToolNamed",
     ]);
   });

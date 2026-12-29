@@ -26,6 +26,7 @@ import {
   isAssetOriginUrl,
   isCardAssetFile,
   MAX_ASSET_BYTES,
+  originImageType,
   sniffImageType,
 } from "./files";
 
@@ -63,10 +64,10 @@ function assetResponse(
  * status below 500 is logged, since nothing else shows it. The R2 write goes to `later`, which
  * runs it after the response and drops its failure.
  *
- * What is stored stays for good, so only an image of `contentType` from the asset origin is: the
- * URL and the final URL after redirects must be https on ASSET_ORIGIN's host, the response must
- * say `image/*`, its bytes must start with `contentType`'s magic number, and it must fit in
- * MAX_ASSET_BYTES. Anything else is refused as missing and logged.
+ * What is stored stays for good, so only an image of the origin's type (`originImageType`) from an
+ * asset origin is: the URL and the final URL after redirects must pass `isAssetOriginUrl`, the
+ * response must say `image/*`, its bytes must start with that type's magic number, and it must fit
+ * in MAX_ASSET_BYTES. Anything else is refused as missing and logged.
  */
 export async function serveMirroredAsset(
   env: Pick<Env, "ASSETS">,
@@ -82,7 +83,7 @@ export async function serveMirroredAsset(
     return null;
   });
   if (cached) {
-    return assetResponse(cached.body, contentType, "hit");
+    return assetResponse(cached.body, cached.httpMetadata?.contentType ?? contentType, "hit");
   }
   const originUrl = await resolveOriginUrl();
   if (originUrl === null) {
@@ -114,10 +115,11 @@ export async function serveMirroredAsset(
     limit.clear();
   }
   if (bytes === null) return refused("too_large");
-  if (sniffImageType(bytes) !== contentType) return refused("magic");
+  const imageType = originImageType(originUrl, contentType);
+  if (sniffImageType(bytes) !== imageType) return refused("magic");
   const stored = bytes.slice(0);
-  await later(() => env.ASSETS.put(key, stored, { httpMetadata: { contentType } }));
-  return assetResponse(bytes, contentType, "miss");
+  await later(() => env.ASSETS.put(key, stored, { httpMetadata: { contentType: imageType } }));
+  return assetResponse(bytes, imageType, "miss");
 }
 
 /** The answer for an origin response whose body the mirror will not read, or undefined when it

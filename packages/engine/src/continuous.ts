@@ -891,6 +891,8 @@ export function inPlayCardOf(state: GameState, pokemon: InPlayPokemon): Card | u
   const top = topCardOf(state, pokemon);
   if (top === undefined) return undefined;
   const typesInPlay = programFor(top.id)?.passive?.typesInPlay;
+  if (programFor(top.id)?.passive?.typesInPlayFromBench === true)
+    return benchTypedView(state, pokemon, top);
   if (typesInPlay === undefined) return top;
   const uid = topUid(pokemon);
   if (uid !== undefined && disabledAbilityUids(state).has(uid)) return top; // §9: printed Iron Treads "Dual Core": only while an attached Tool (`pokemon.tools`, not `toolsInEffect`) has this exact name. Checked before the cache, which is keyed by top card while this condition is per body.
@@ -904,6 +906,36 @@ export function inPlayCardOf(state: GameState, pokemon: InPlayPokemon): Card | u
   if (cached !== undefined) return cached;
   const view: Card = { ...top, types: [...typesInPlay] };
   retypedViews.set(top, view);
+  return view;
+}
+
+/** `benchTypedView`'s views, per card and per set of types. */
+const benchTypedViews = new WeakMap<Card, Map<string, Card>>();
+
+/**
+ * Kecleon "Synchronized Body": `top` with the in-play types of its controller's Bench added. A
+ * Benched Pokémon with the same Ability gives only its printed types: both read one Bench, so
+ * following it would add nothing and never end.
+ */
+function benchTypedView(state: GameState, pokemon: InPlayPokemon, top: Card): Card {
+  const uid = topUid(pokemon);
+  if (uid === undefined || disabledAbilityUids(state).has(uid)) return top; // §9
+  const seat = seatOfPokemon(state, pokemon);
+  if (seat === undefined) return top;
+  const types = new Set(top.types ?? []);
+  for (const body of state.players[seat].bench) {
+    const card = topCardOf(state, body);
+    if (card === undefined) continue;
+    const follows = programFor(card.id)?.passive?.typesInPlayFromBench === true;
+    for (const type of (follows ? card : inPlayCardOf(state, body))?.types ?? []) types.add(type);
+  }
+  const key = [...types].join(",");
+  const views = benchTypedViews.get(top) ?? new Map<string, Card>();
+  benchTypedViews.set(top, views);
+  const cached = views.get(key);
+  if (cached !== undefined) return cached;
+  const view: Card = { ...top, types: [...types] };
+  views.set(key, view);
   return view;
 }
 
@@ -1105,6 +1137,8 @@ export interface PokemonPassives {
    * switches it off.
    */
   suppressTargetEffectsOnAttack: boolean;
+  /** §8.5: this Pokémon's attack damage isn't affected by Resistance (Machamp "Forged Arms"). */
+  ignoresResistanceOnAttack: boolean;
   /**
    * §8.1: does this Pokémon survive a Knock Out at full HP on 10 HP (Pikachu ex "Resolute Heart",
    * Crustle "Sturdy")? Clamps the stored total rather than changing `dealt`. Consumed only by
@@ -1152,6 +1186,7 @@ function emptyPassives(): PokemonPassives {
     statusImmunities: [],
     statusRecovery: [],
     suppressTargetEffectsOnAttack: false,
+    ignoresResistanceOnAttack: false,
     survivesKoAtFullHp: false,
     survivesKoOnCoinFlip: null,
   };
@@ -1395,6 +1430,7 @@ function foldPreventions(
     out.koPrizeReductions.push(passive.onKoPrizeReduction);
   // Attacker-side suppression ("Azure Seas").
   if (passive.suppressTargetEffectsOnAttack === true) out.suppressTargetEffectsOnAttack = true;
+  if (passive.ignoresResistanceOnAttack === true) out.ignoresResistanceOnAttack = true;
   // §8.1 KO survival ("Resolute Heart", "Sturdy"). Survival Brace uses
   // `survivesKoAtFullHpFromOpponentThenDiscard` instead because it needs the Tool's uid.
   if (passive.survivesKoAtFullHp === true) out.survivesKoAtFullHp = true;
@@ -3582,6 +3618,55 @@ export function selfAttackCostDiscount(
 }
 
 /**
+ * §8.2: the {C} subtracted from one named attack by every live Hawlucha "Overflowing Cheers" on the
+ * attacker's side, the attacker included.
+ */
+function seatAttackCostDiscount(
+  state: GameState,
+  pokemon: InPlayPokemon,
+  attackName: string | undefined,
+): number {
+  if (attackName === undefined) return 0;
+  const seat = seatOfPokemon(state, pokemon);
+  if (seat === undefined) return 0;
+  let discount = 0;
+  for (const holder of inPlayOf(state.players[seat])) {
+    const term = livePassiveOf(state, holder)?.seatAttackCostDiscount;
+    if (term?.attack === attackName) discount += term.amount;
+  }
+  return discount;
+}
+
+/**
+ * §8.5: the seat-wide bonus an attack by `attackerBody` gets against the opponent's Benched Pokémon
+ * (Blastoise "Gushing Pump"). Each Ability name counts once.
+ */
+export function seatBenchDamageBonus(
+  state: GameState,
+  seat: Seat,
+  attackerBody: InPlayPokemon | null,
+): number {
+  if (attackerBody === null) return 0;
+  const attacker = inPlayCardOf(state, attackerBody);
+  const byAbility = new Map<string, number>();
+  for (const holder of inPlayOf(state.players[seat])) {
+    const term = livePassiveOf(state, holder)?.seatBenchDamageBonus;
+    if (term !== undefined && matchesFilter(attacker, term.beneficiary))
+      byAbility.set(term.ability, term.amount);
+  }
+  return [...byAbility.values()].reduce((sum, amount) => sum + amount, 0);
+}
+
+/** The printed passive of a body's top card, or undefined while a §9 lock silences its Ability. */
+function livePassiveOf(state: GameState, body: InPlayPokemon): PassiveEffects | undefined {
+  const uid = topUid(body);
+  const top = topCardOf(state, body);
+  if (uid === undefined || top === undefined) return undefined;
+  const passive = programFor(top.id)?.passive;
+  return passive === undefined || disabledAbilityUids(state).has(uid) ? undefined : passive;
+}
+
+/**
  * §8.5: Kingambit "Supreme Overlord": the printed pre-Weakness/Resistance bonus times the Prizes
  * the opponent has taken.
  */
@@ -3728,7 +3813,10 @@ export function effectiveAttackCost(
     stadiumFilteredCostSurcharge(state, top);
   const added =
     stadium + opposingAttackCostSurcharge(state, pokemon) + installedCostTaxOf(state, pokemon);
-  const net = added - selfAttackCostDiscount(state, pokemon, attackName);
+  const net =
+    added -
+    selfAttackCostDiscount(state, pokemon, attackName) -
+    seatAttackCostDiscount(state, pokemon, attackName);
   // Sparkling Crystal's any-type discount is applied last, on the Colorless-adjusted cost.
   const anyType = toolAnyTypeCostDiscount(state, pokemon);
   // Sniper's Eye removes every {C}, including surcharges.

@@ -65,6 +65,7 @@ function hasCards(path: string): boolean {
 
 /** The path a generated file records: from `D1_DIR` on, so it reads the same on every machine. */
 export function shownD1Path(path: string): string {
-  const at = path.indexOf(D1_DIR);
-  return at === -1 ? path : path.slice(at);
+  const posix = path.replaceAll("\\", "/");
+  const at = posix.indexOf(D1_DIR);
+  return at === -1 ? path : posix.slice(at);
 }

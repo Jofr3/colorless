@@ -1051,6 +1051,19 @@ function planPrizes(
       }
       continue;
     }
+    // Illusion: exactly 5 cards in the owner's hand, whatever the Knock Out's cause.
+    if (ability?.onKoPrizeGuard === "ownerHandFivePrevent") {
+      if (next.players[ref.seat].hand.length === 5) {
+        const denied: GameEvent[] = [
+          { type: "ABILITY_TRIGGERED", seat: ref.seat, uid: ref.uid, ability: ability.name },
+          { type: "PRIZE_PREVENTED", seat: ref.seat, uid: ref.uid },
+        ];
+        push(0, denied, true);
+      } else {
+        push(baseCount, []);
+      }
+      continue;
+    }
     if (ability?.onKoPrizeGuard !== "coinFlipPrevent") {
       push(baseCount, []);
       continue;

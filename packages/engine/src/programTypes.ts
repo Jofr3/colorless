@@ -122,12 +122,17 @@ export interface TriggeredAbility {
    * `onKnockOut` only: a coin-flip Prize denial (Glimmora — Shattering Crystal), resolved by the KO
    * sweep rather than the interpreter.
    */
-  onKoPrizeGuard?: "coinFlipPrevent" | "pokemonExAttackPrevent";
+  onKoPrizeGuard?: "coinFlipPrevent" | "pokemonExAttackPrevent" | "ownerHandFivePrevent";
   /**
    * `onKnockOut` only: the program runs only if the Knock Out was by damage from an opponent's
    * attack (Pecharunt — Final Chain).
    */
   byOpponentAttack?: true;
+  /**
+   * `onHolderKnockedOut` only: the Tool pays for a holder matching this filter (Bonding Sash: "the
+   * Mega Evolution Pokémon ex this card is attached to").
+   */
+  holder?: CardFilter;
   /** `onKnockOut` only: a cause-conditioned Prize reduction (Munkidori ex — Oh No You Don't). */
   onKoPrizeReduction?: KoPrizeReduction;
 }
@@ -254,6 +259,11 @@ export interface PassiveEffects {
     coinFlip?: true;
     noStack?: true;
   };
+  /**
+   * §8.5 seat-wide bonus to attack damage dealt to the opponent's Benched Pokémon (Blastoise —
+   * Gushing Pump). `ability` keys the no-stack rule.
+   */
+  seatBenchDamageBonus?: { amount: number; beneficiary: CardFilter; ability: string };
   /** Flat HP added to the attack damage this Pokémon DEALS to the opponent's
       Active, applied BEFORE Weakness and Resistance (Vitality Band). Only
       attacks that already do damage get it (a 0-damage attack stays 0). */
@@ -479,6 +489,8 @@ export interface PassiveEffects {
    * Pokémon. Read off the attacker through `passivesOf`, so an Ability lock silences it.
    */
   suppressTargetEffectsOnAttack?: true;
+  /** §8.5 damage from this Pokémon's attacks isn't affected by Resistance (Machamp). */
+  ignoresResistanceOnAttack?: true;
   /**
    * §8.5 Prevent all attack damage this Pokémon takes from an opponent's Pokémon ex or Pokémon V
    * (not VMAX/VSTAR). The attacker's class is checked at the read sites. No Active Spot clause, so
@@ -693,6 +705,8 @@ export interface PassiveEffects {
    * attack. Never scopes an attached Tool's discount.
    */
   attackCostDiscountAttack?: string;
+  /** §8.2 seat-wide {C} discount on one named attack, one per live holder (Hawlucha). */
+  seatAttackCostDiscount?: { attack: string; amount: number };
   /**
    * §8.2 If the opponent has exactly this many cards in hand, ignore all {C} in this Pokémon's
    * attack costs, surcharges included.
@@ -770,6 +784,11 @@ export interface PassiveEffects {
    * printed card.
    */
   typesInPlayWhileToolNamed?: string;
+  /**
+   * §9 While in play this Pokémon is also every type of each of its controller's Benched Pokémon
+   * (Kecleon — Synchronized Body).
+   */
+  typesInPlayFromBench?: true;
   /**
    * Relicanth "Memory Dive": each of the seat's evolved Pokémon can also use the attacks of the
    * cards under its top card (the cards in the stack only, so a stage skipped by Rare Candy adds
@@ -1077,6 +1096,11 @@ export interface CardProgram {
    * `abilities` reader is an in-play surface. In-play Ability locks do not reach it.
    */
   benchFromHand?: { name: string; playableIf: BoardCondition };
+  /**
+   * Vibrava "Quivering Feather": an Ability used from the hand by discarding this card, whose
+   * `program` then runs. A card key for `benchFromHand`'s reason.
+   */
+  discardFromHandAbility?: { name: string; program: EffectOp[] };
   /**
    * Cinderace "Explosiveness": during setup this non-Basic Pokémon may be placed face down as the
    * Active. A hand with no Basic still mulligans.

@@ -14,6 +14,7 @@ import {
   rareCandy,
   resolveEffect,
   useAbility,
+  useHandAbility,
   useStadiumAbility,
 } from "./cardplay";
 import { advance, concede } from "./flow";
@@ -62,6 +63,7 @@ export type {
   SetupReadyAction,
   TakePrizesAction,
   UseAbilityAction,
+  UseHandAbilityAction,
   UseStadiumAbilityAction,
 } from "./actions";
 export {
@@ -312,6 +314,8 @@ function dispatchAction(state: GameState, action: GameAction): ApplyResult {
       return attachTool(state, action);
     case "useAbility":
       return useAbility(state, action);
+    case "useHandAbility":
+      return useHandAbility(state, action);
     case "useStadiumAbility":
       return useStadiumAbility(state, action);
     case "resolveEffect":

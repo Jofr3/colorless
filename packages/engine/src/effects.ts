@@ -308,6 +308,8 @@ const DISCARD_PILE_NOUNS: ReadonlyMap<string, CardFilter> = new Map<string, Card
   ["Ethan's Adventure card", { kind: "byName", name: "Ethan's Adventure" }],
   // `bannerCard` counts Ancient cards of any category, including Ancient Trainers.
   ["Ancient card", { kind: "bannerCard", banner: "Ancient" }],
+  // The card's printed type, since no in-play retype reaches a discard pile.
+  ["{N} Pokémon", { kind: "typedPokemon", pokemonType: "Dragon" }],
 ]);
 
 /**
@@ -6826,6 +6828,10 @@ const RETREAT_COST_SCALE =
 const OPPONENT_COUNTER_SCALE =
   /^This attack does (\d+) more damage for each damage counter on your opponent['’]s Active Pokémon\.$/;
 
+/** "This attack does N more damage for each Special Condition affecting your opponent's Active …" */
+const OPPONENT_CONDITION_COUNT_SCALE =
+  /^This attack does (\d+) more damage for each Special Condition affecting your opponent['’]s Active Pokémon\.$/;
+
 /**
  * "This attack does N more damage for each damage counter on all of your opponent's Pokémon."
  * Counts the opponent's Active and Bench.
@@ -6955,6 +6961,11 @@ export function deriveAttackDamageBonus(text: string): AttackDamageBonus | null 
   if (opponentBoardCounters !== null) {
     const per = positiveInt(opponentBoardCounters[1]);
     if (per !== null) return { per, count: { kind: "damageCountersOnOpponentBoard" } };
+  }
+  const conditionsMore = OPPONENT_CONDITION_COUNT_SCALE.exec(effect);
+  if (conditionsMore !== null) {
+    const per = positiveInt(conditionsMore[1]);
+    if (per !== null) return { per, count: { kind: "specialConditionsOnOpponentActive" } };
   }
   const bothBench = BOTH_BENCH_SCALE.exec(effect);
   if (bothBench !== null) {
@@ -7194,6 +7205,10 @@ const OPPONENT_BENCH_MULTIPLY =
 
 const YOUR_BENCH_MULTIPLY = /^This attack does (\d+) damage for each of your Benched Pokémon\.$/;
 
+/** "…for each of your Benched Mega Evolution Pokémon ex." (Oranguru). */
+const YOUR_BENCH_MEGA_EX_MULTIPLY =
+  /^This attack does (\d+) damage for each of your Benched Mega Evolution Pokémon ex\.$/;
+
 // "This attack does N [more] damage for each of your <noun> in play." The noun is resolved by
 // `inPlayBodyFilter`. The `(?!opponent)` lookahead is load-bearing: without it the capture would
 // swallow "opponent's Pokémon ex" and score the opponent's sentence off the attacker's board. The
@@ -7359,6 +7374,12 @@ export function deriveAttackDamageMultiplier(text: string): AttackDamageBonus | 
   if (yourBench !== null) {
     const per = positiveInt(yourBench[1]);
     if (per !== null) return { per, count: { kind: "yourBenchCount" } };
+  }
+  const yourBenchMegas = YOUR_BENCH_MEGA_EX_MULTIPLY.exec(effect);
+  if (yourBenchMegas !== null) {
+    const per = positiveInt(yourBenchMegas[1]);
+    if (per !== null)
+      return { per, count: { kind: "yourBenchCount", filter: { kind: "megaEvolutionEx" } } };
   }
   const inPlayBodies = IN_PLAY_BODY_MULTIPLY.exec(effect);
   if (inPlayBodies !== null) {
@@ -8798,6 +8819,9 @@ const ATTACK_COPY_OPPONENT_ACTIVE =
 const ATTACK_COPY_OPPONENT_ACTIVE_TERA =
   /^Choose 1 of your opponent['’]s Active Tera Pokémon['’]s attacks and use it as this attack\.$/;
 
+const ATTACK_COPY_OPPONENT_ACTIVE_MEGA_EX =
+  /^Choose 1 of your opponent['’]s Active Mega Evolution Pokémon ex['’]s attacks and use it as this attack\.$/;
+
 const ATTACK_COPY_BENCHED_N =
   /^Choose 1 of your Benched N['’]s Pokémon['’]s attacks and use it as this attack\.$/;
 
@@ -8822,6 +8846,7 @@ export function deriveAttackCopy(
   const trimmed = text.trim();
   if (ATTACK_COPY_OPPONENT_ACTIVE.test(trimmed)) return { from: "opponentActive" };
   if (ATTACK_COPY_OPPONENT_ACTIVE_TERA.test(trimmed)) return { from: "opponentActiveTera" };
+  if (ATTACK_COPY_OPPONENT_ACTIVE_MEGA_EX.test(trimmed)) return { from: "opponentActiveMegaEx" };
   if (ATTACK_COPY_BENCHED_N.test(trimmed)) return { from: "benchOwner", owner: "N" };
   if (ATTACK_COPY_FLIP_OPPONENT_ACTIVE.test(trimmed)) return { from: "opponentActive", flip: true };
   if (ATTACK_COPY_OPPONENT_DECK_TOP.test(trimmed))

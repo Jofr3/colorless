@@ -58,6 +58,7 @@ const TYPES: readonly string[] = [
   "attachTool",
   "playTrainer",
   "useAbility",
+  "useHandAbility",
   "useStadiumAbility",
   "rareCandy",
   "concede",

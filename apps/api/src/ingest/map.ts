@@ -16,7 +16,7 @@ export type SeriesRow = Required<typeof series.$inferInsert>;
 export type SetRow = Required<typeof sets.$inferInsert>;
 export type CardRow = Required<typeof cards.$inferInsert>;
 
-/** An upstream asset base URL, kept only on the asset origin: the /assets mirror fetches from it
+/** An upstream asset base URL, kept only on an asset origin: the /assets mirror fetches from it
     and stores what it gets for good, so any other host or scheme is dropped as no image. */
 function assetBase(url: string | undefined): string | null {
   return url !== undefined && isAssetOriginUrl(url) ? url : null;

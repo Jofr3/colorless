@@ -84,7 +84,8 @@ migrations.
 **Images are NOT mirrored at ingest time.** The Worker's `GET /assets/cards/*`
 route (§6) mirrors lazily, cache-aside: R2 hit → serve; miss → resolve the
 origin base URL from D1, fetch the original from tcgdex, store it in R2,
-respond. Only `assets.tcgdex.net` over https is fetched, and only an `image/*`
+respond. Only `assets.tcgdex.net` over https is fetched, plus Limitless's Japanese card folder for a
+local set (its PNGs are stored and served as `image/png` under the same key), and only an `image/*`
 body of the file's type (by magic bytes) up to 5 MB is stored; the allowlist
 is the files a client uses (`high.webp` for cards). Only an origin 404 or 410
 is a missing image (404, cached an hour); any other non-200 (a 429, 403 or 408
@@ -120,8 +121,10 @@ bun scripts/ingest.ts                        # the whole catalog
 
 The whole catalog is `CATALOG_SCOPE` (`apps/api/src/ingest/scope.ts`): the
 `sv` and `me` series (Mega Evolution since D581) and the set `swsh10.5`
-(Pokémon GO, for its reprints). A new serie or set joins it there. For
-production, run it through the deploy token:
+(Pokémon GO, for its reprints). A new serie or set joins it there. A set
+tcgdex does not carry yet is a file in `apps/api/src/ingest/localSets/`, in
+tcgdex's payload shape, listed in `localSets.ts` (Aura Seeker, `M7`); the ingest
+reads it without a request. For production, run it through the deploy token:
 
 ```sh
 bun scripts/with-deploy-token.ts bun scripts/ingest.ts --remote

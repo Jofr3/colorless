@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resetLogThrottle } from "../http/log";
-import { MAX_ASSET_BYTES } from "./files";
+import { LOCAL_SET_ASSET_ORIGIN, MAX_ASSET_BYTES } from "./files";
 import { ORIGIN_TIMEOUT_MS, serveMirroredAsset } from "./routes";
 
 /** An empty R2 stand-in that records puts; `failPut` makes every put throw. */
@@ -50,6 +50,29 @@ describe("serveMirroredAsset on an R2 miss", () => {
     expect(res?.status).toBe(200);
     expect(res?.headers.get("x-colorless-cache")).toBe("miss");
     expect(puts).toEqual(["cards/x/high.webp"]);
+  });
+
+  it("keeps a local set's PNG as a PNG, on the miss and on the hit after it", async () => {
+    const png = Uint8Array.of(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3, 4);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => image(png, { "Content-Type": "image/png" })),
+    );
+    let stored: { body: ArrayBuffer; httpMetadata: R2HTTPMetadata } | null = null;
+    const bucket = {
+      get: async () => stored,
+      put: async (_: string, body: ArrayBuffer, options: { httpMetadata: R2HTTPMetadata }) => {
+        stored = { body, httpMetadata: options.httpMetadata };
+      },
+    };
+    const env = { ASSETS: bucket as unknown as R2Bucket };
+    const url = `${LOCAL_SET_ASSET_ORIGIN}M7/M7_1_R_JP_LG.png`;
+    for (const cache of ["miss", "hit"]) {
+      const res = await serve(env, url);
+      expect(res?.headers.get("Content-Type")).toBe("image/png");
+      expect(res?.headers.get("x-colorless-cache")).toBe(cache);
+      expect(new Uint8Array((await res?.arrayBuffer()) ?? [])).toEqual(png);
+    }
   });
 
   it("answers before the R2 write, which it hands to the deferred runner", async () => {

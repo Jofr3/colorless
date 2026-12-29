@@ -1099,10 +1099,15 @@ export type Phase =
     }
   | { kind: "gameOver"; outcome: GameOutcome };
 
+/** One seat's stamped hand-play locks. `SpecialEnergy` is present only once stamped. */
+export type HandPlayLocks = Record<Exclude<StampedPlayLockKey, "SpecialEnergy">, number | null> & {
+  SpecialEnergy?: number;
+};
+
 /** No hand-play lock live on either seat — `createGame`'s initialiser, written
     once here rather than spelled at the literal (the `freshAllowances` idiom).
     Every class present with `null`; see `GameState.handPlayLockedTurn`. */
-export function freshHandPlayLocks(): Record<Seat, Record<StampedPlayLockKey, number | null>> {
+export function freshHandPlayLocks(): Record<Seat, HandPlayLocks> {
   return {
     p1: { Item: null, Supporter: null, Stadium: null, evolve: null },
     p2: { Item: null, Supporter: null, Stadium: null, evolve: null },
@@ -1152,7 +1157,7 @@ export interface GameState {
    * from hand (or evolve) because of an opponent's attack, or `null`. A stamp of `state.turn + 1`,
    * so it expires by turn comparison.
    */
-  handPlayLockedTurn: Record<Seat, Record<StampedPlayLockKey, number | null>>;
+  handPlayLockedTurn: Record<Seat, HandPlayLocks>;
   /**
    * §8.1: the once-per-game effects this seat has already used, keyed by effect name so reprints
    * share one entry. Only ever grows.
@@ -1290,6 +1295,11 @@ function stampedPlayLockBarred(state: GameState, seat: Seat, key: StampedPlayLoc
 export function stampedBarFor(state: GameState, seat: Seat, klass: HandPlayClass): boolean {
   // No attack stamps a Tool bar.
   return klass === "Tool" ? false : stampedPlayLockBarred(state, seat, klass);
+}
+
+/** §6.2: is `seat` barred from attaching a Special Energy from its hand this turn (Bloody Fear)? */
+export function specialEnergyPlayBarred(state: GameState, seat: Seat): boolean {
+  return stampedPlayLockBarred(state, seat, "SpecialEnergy");
 }
 
 /**

@@ -121,6 +121,8 @@ export function onlineGate(action: GameAction, v: RedactedGame): boolean {
       return p.abilities.some(
         (a) => same(a.target, action.target) && a.abilityName === action.abilityName && !a.disabled,
       );
+    case "useHandAbility":
+      return (p.handAbilities ?? []).some((a) => a.uid === action.uid);
     case "useStadiumAbility":
       return !!p.stadiumAbility && !p.stadiumAbility.disabled;
     case "retreat":
